@@ -30,6 +30,7 @@
                 <td>Amount</td>
             </tr>
         </thead>
+        <tbody>
         % for payment_line in object.payment_line_ids:
             <tr>
                 <td>${payment_line.communication}</td>
@@ -37,6 +38,7 @@
                 <td>${format_amount(payment_line.amount_currency, payment_line.currency_id)}</td>
             </tr>
         % endfor
+        </tbody>
     </table>
     <p>Do not hesitate to contact us if you have any questions.</p>
 </div>
