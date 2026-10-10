@@ -46,13 +46,9 @@
                 <attribute
                     name="required"
                 >bank_account_required and move_type in ['in_invoice', 'in_refund']</attribute>
-                <attribute name="readonly">state != 'draft'</attribute>
-                <attribute
-                    name="invisible"
-                >move_type not in ['in_invoice', 'in_refund', 'in_receipt']</attribute>
             </xpath>
             <xpath
-                expr="//page[@id='other_tab']//field[@name='partner_bank_id']"
+                expr="//page[@id='other_tab']//field[@name='partner_bank_id'][@invisible=&quot;move_type != 'out_invoice'&quot;]"
                 position="attributes"
             >
                 <attribute name="context">
