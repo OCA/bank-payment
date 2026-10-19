@@ -3,6 +3,7 @@
 
 from unittest.mock import patch
 
+from odoo import SUPERUSER_ID
 from odoo.tests import tagged
 
 from odoo.addons.account.models.account_payment_method import AccountPaymentMethod
@@ -126,3 +127,13 @@ class TestAccountPayment(AccountTestInvoicingCommon):
         ).ids
         self.assertNotIn(self.inbound_payment_method_01.id, payment_methods)
         self.assertNotIn(self.inbound_payment_method_02.id, payment_methods)
+
+    def test_payment_line_create_view_declares_dynamic_domain(self):
+        """The field used by the move line domain is available in the view."""
+        view_arch = (
+            self.env.ref("account_payment_order.account_payment_line_create_form")
+            .with_user(SUPERUSER_ID)
+            .arch
+        )
+        self.assertIn('name="move_line_domain"', view_arch)
+        self.assertIn('name="move_line_domain" invisible="1"', view_arch)
