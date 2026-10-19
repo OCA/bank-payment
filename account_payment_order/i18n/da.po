@@ -211,7 +211,7 @@ msgid "Bank Account Required"
 msgstr "Bankkonto påkrævet"
 
 #. module: account_payment_order
-#: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__partner_bank_acc_type
+#: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__partner_bank_account_type
 msgid "Bank Account Type"
 msgstr "Bankkontotype"
 
@@ -227,7 +227,7 @@ msgid "Bank account on which we should pay the supplier"
 msgstr "Bankkonto, som leverandøren skal betales til"
 
 #. module: account_payment_order
-#: model:ir.model.fields,help:account_payment_order.field_account_payment_line__partner_bank_acc_type
+#: model:ir.model.fields,help:account_payment_order.field_account_payment_line__partner_bank_account_type
 msgid ""
 "Bank account type: Normal or IBAN. Inferred from the bank account number."
 msgstr "Bankkontotype: Normal eller IBAN. Udledt fra bankkontonummeret."

@@ -31,6 +31,8 @@
                     />
                     <field name="payment_mode" />
                     <field name="target_move" widget="radio" />
+                    <!-- Keep this hidden field: move_line_ids uses it for its dynamic domain. -->
+                    <field name="move_line_domain" invisible="1" />
                     <field name="invoice" />
                     <label
                         for="populate"

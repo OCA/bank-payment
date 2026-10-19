@@ -11,6 +11,11 @@ from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 @tagged("-at_install", "post_install")
 class TestAccountPayment(AccountTestInvoicingCommon):
+    _test_user_groups = (
+        "account.group_account_manager",
+        "account_payment_order.group_account_payment",
+    )
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()

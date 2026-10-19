@@ -7,6 +7,7 @@ from datetime import date, timedelta
 
 from freezegun import freeze_time
 
+from odoo import fields
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import Form, tagged
 from odoo.tools import mute_logger
@@ -86,6 +87,11 @@ class TestPaymentOrderInboundBase(AccountTestInvoicingCommon):
 
 @tagged("-at_install", "post_install")
 class TestPaymentOrderInbound(TestPaymentOrderInboundBase):
+    _test_user_groups = (
+        "account.group_account_manager",
+        "account_payment_order.group_account_payment",
+    )
+
     def test_constrains_type(self):
         with self.assertRaises(ValidationError):
             order = self.env["account.payment.order"].create(
@@ -95,7 +101,7 @@ class TestPaymentOrderInbound(TestPaymentOrderInboundBase):
 
     def test_constrains_date(self):
         with self.assertRaises(ValidationError):
-            self.inbound_order.date_scheduled = date.today() - timedelta(days=1)
+            self.inbound_order.date_scheduled = fields.Date.today() - timedelta(days=1)
 
     def test_invoice_communication_01(self):
         self.assertEqual(
