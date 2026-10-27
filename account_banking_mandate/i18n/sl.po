@@ -621,21 +621,3 @@ msgid ""
 msgstr ""
 "Mandat ponastavite v osnutek le, če ste ga pomotoma preklicali. Želite "
 "nadaljevati?"
-
-#~ msgid "Last Modified on"
-#~ msgstr "Zadnjič spremenjeno"
-
-#~ msgid "Bank Payment Lines"
-#~ msgstr "Postavke bančnih plačil"
-
-#~ msgid "Invoice"
-#~ msgstr "Račun"
-
-#~ msgid "One-Off"
-#~ msgstr "Enkratna"
-
-#~ msgid "Recurrent"
-#~ msgstr "Ponavljajoče se"
-
-#~ msgid "Sepa Mandate"
-#~ msgstr "SEPA mandat"
