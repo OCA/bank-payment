@@ -4,16 +4,19 @@
 # License AGPL-3 - See http://www.gnu.org/licenses/agpl-3.0.html
 
 from odoo import Command
-from odoo.tests import Form, TransactionCase, tagged
+from odoo.tests import Form, tagged
 from odoo.tools import mute_logger
+
+from odoo.addons.base.tests.common import BaseCommon
 
 
 @tagged("-at_install", "post_install")
-class TestAccountPaymentPurchase(TransactionCase):
+class TestAccountPaymentPurchase(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
         cls.journal = cls.env["account.journal"].create(
             {"name": "Test journal", "code": "TEST", "type": "general"}
         )
@@ -35,14 +38,14 @@ class TestAccountPaymentPurchase(TransactionCase):
         cls.bank = cls.env["res.partner.bank"].create(
             {
                 "bank_name": "Test bank",
-                "acc_number": "1234567890",
+                "account_number": "1234567890",
                 "partner_id": cls.partner.id,
             }
         )
         cls.bank2 = cls.env["res.partner.bank"].create(
             {
                 "bank_name": "Test bank #2",
-                "acc_number": "0123456789",
+                "account_number": "0123456789",
                 "partner_id": cls.partner.id,
             }
         )
