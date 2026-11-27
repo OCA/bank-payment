@@ -4,6 +4,7 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.tools import escape_psql
 
 
 class AccountPaymentMode(models.Model):
@@ -74,6 +75,33 @@ class AccountPaymentMode(models.Model):
     def _onchange_company_id(self):
         self.variable_journal_ids = False
         self.fixed_journal_id = False
+
+    @api.constrains("name", "company_id", "active")
+    def _check_name_unique(self):
+        # Not a SQL constraint: name is translatable (jsonb) and the check
+        # must ignore case and archived records.
+        for mode in self.filtered("active"):
+            if self.sudo().search_count(
+                [
+                    ("id", "!=", mode.id),
+                    ("company_id", "=", mode.company_id.id),
+                    ("name", "=ilike", escape_psql(mode.name)),
+                ],
+                limit=1,
+            ):
+                raise ValidationError(
+                    _(
+                        "The payment mode %(name)s already exists in this company.",
+                        name=mode.name,
+                    )
+                )
+
+    def copy_data(self, default=None):
+        vals_list = super().copy_data(default=default)
+        if "name" not in (default or {}):
+            for mode, vals in zip(self, vals_list, strict=True):
+                vals["name"] = _("%(name)s (copy)", name=mode.name)
+        return vals_list
 
     @api.constrains("bank_account_link", "fixed_journal_id", "payment_method_id")
     def bank_account_link_constrains(self):
