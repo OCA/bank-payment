@@ -131,3 +131,18 @@ class TestAccountPaymentMode(BaseCommon):
                     "fixed_journal_id": self.journal_c1.id,
                 }
             )
+
+    def test_name_unique(self):
+        vals = {
+            "name": "Boleto",
+            "bank_account_link": "variable",
+            "payment_method_id": self.manual_out.id,
+            "company_id": self.company.id,
+        }
+        mode = self.payment_mode_model.create(vals)
+        with self.assertRaises(ValidationError):
+            self.payment_mode_model.create(dict(vals, name="BOLETO"))
+        self.payment_mode_model.create(dict(vals, company_id=self.company_2.id))
+        self.assertEqual(mode.copy().name, "Boleto (copy)")
+        mode.action_archive()
+        self.payment_mode_model.create(vals)
