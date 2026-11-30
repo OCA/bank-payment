@@ -195,6 +195,21 @@ class TestPaymentOrderApi(AccountTestInvoicingCommon):
         self.assertEqual(self.order.api_batch_ids.state, "sent")
         self.assertFalse(self.order.api_can_send)
 
+    def test_send_stops_when_another_session_sent_the_order(self):
+        """Two sends of the same order at once: the second one finds the batch the
+        first committed, which its own transaction does not see, and stops."""
+        self.assertFalse(self.order.api_batch_ids)
+        # The other session's batch, written without passing through this
+        # transaction's cache, as a concurrent commit would be.
+        self.env.cr.execute(
+            "INSERT INTO account_payment_api_batch (order_id, company_id, batch_key, "
+            "state) VALUES (%s, %s, 'other', 'sending')",
+            (self.order.id, self.order.company_id.id),
+        )
+        with self.assertRaisesRegex(UserError, "in the meantime"):
+            self.order._api_send_to_bank()
+        self.assertEqual(self.bank.calls, [])
+
     def test_unknown_outcome_is_checked_not_sent_again(self):
         self.bank.send_answer = PaymentApiResultUnknown("timeout")
         self.order.action_api_send()

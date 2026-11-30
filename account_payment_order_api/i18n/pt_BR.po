@@ -684,3 +684,25 @@ msgstr "ex.: 123456"
 #: code:addons/account_payment_order_api/wizard/account_payment_api_second_factor.py:0
 msgid "unknown"
 msgstr "desconhecido"
+
+#. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_api_batch.py:0
+msgid "Payment batch %s is being sent to the bank right now."
+msgstr "O lote de pagamento %s está sendo enviado ao banco neste momento."
+
+#. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_order.py:0
+msgid "Payment order %s is being sent to the bank right now."
+msgstr "A ordem de pagamento %s está sendo enviada ao banco neste momento."
+
+#. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_order.py:0
+msgid ""
+"Payment order %s was sent to the bank in the meantime, by another user or "
+"session: reload it."
+msgstr ""
+"A ordem de pagamento %s foi enviada ao banco nesse meio tempo, por outro "
+"usuário ou sessão: recarregue a página."

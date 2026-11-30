@@ -6,6 +6,10 @@ from odoo.exceptions import UserError
 
 from .account_payment_api_line import FINAL_STATES
 
+# First key of the advisory lock that serializes the sends of one payment order
+# (the second key is the order id).
+SEND_LOCK = 0x41504153  # "APAS": account payment API send
+
 
 class AccountPaymentOrder(models.Model):
     _inherit = "account.payment.order"
@@ -201,7 +205,35 @@ class AccountPaymentOrder(models.Model):
         for payline in self.payment_line_ids:
             key = batch_model._api_batch_key(self.api_provider, payline)
             groups.setdefault(key, []).append(payline.id)
+        seen = set(self.api_batch_ids.ids)
         with self.env.registry.cursor() as cr:
+            # Two sends of the same order at once (double click, two users, a
+            # retry): only one creates the batches. The advisory lock does not
+            # compete with the row locks of the caller's transaction.
+            cr.execute("SELECT pg_try_advisory_xact_lock(%s, %s)", (SEND_LOCK, self.id))
+            if not cr.fetchone()[0]:
+                raise UserError(
+                    _(
+                        "Payment order %s is being sent to the bank right now.",
+                        self.name,
+                    )
+                )
+            # New batches are only made when the order has none in flight; one
+            # here that this transaction did not see, or one already past the
+            # draft, means another session sent the order meanwhile.
+            cr.execute(
+                "SELECT id, state FROM account_payment_api_batch WHERE order_id = %s",
+                (self.id,),
+            )
+            rows = cr.fetchall()
+            if any(bid not in seen or state != "failed" for bid, state in rows):
+                raise UserError(
+                    _(
+                        "Payment order %s was sent to the bank in the meantime, by "
+                        "another user or session: reload it.",
+                        self.name,
+                    )
+                )
             env = self.env(cr=cr)
             batch_ids = [
                 env["account.payment.api.batch"]

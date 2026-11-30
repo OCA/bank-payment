@@ -4,6 +4,8 @@
 import logging
 from datetime import timedelta
 
+from psycopg2.errors import LockNotAvailable, SerializationFailure
+
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
@@ -116,7 +118,24 @@ class AccountPaymentApiBatch(models.Model):
         not see it (it can be created after the caller's snapshot)."""
         self.ensure_one()
         with self.env.registry.cursor() as cr:
+            # A draft batch taken by two sends at once: the second one waits for
+            # nothing and stops, the first one marks it as sending.
+            try:
+                with cr.savepoint(flush=False):
+                    cr.execute(
+                        "SELECT id FROM account_payment_api_batch "
+                        "WHERE id = %s FOR UPDATE NOWAIT",
+                        (self.id,),
+                    )
+            except (LockNotAvailable, SerializationFailure) as error:
+                raise UserError(
+                    _(
+                        "Payment batch %s is being sent to the bank right now.",
+                        self.name,
+                    )
+                ) from error
             batch = self.with_env(self.env(cr=cr))
+            batch.invalidate_recordset(["state"])
             if batch.state != "draft":
                 return
             vals = {"state": "sending", "date_sent": fields.Datetime.now()}
