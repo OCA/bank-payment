@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!--
   © 2013-2016 Akretion (Alexis de Lattre <alexis.delattre@akretion.com>)
   License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
@@ -15,7 +15,7 @@
                     domain="[('partner_id', '=', commercial_partner_id), ('state', '=', 'valid')]"
                     required="mandate_required and move_type in ('out_invoice', 'out_refund')"
                     invisible="not mandate_required or move_type not in ('out_invoice', 'out_refund')"
-                    readonly="has_reconciled_items"
+                    readonly="state != 'draft'"
                 />
                 <field name="mandate_required" invisible="1" />
             </field>

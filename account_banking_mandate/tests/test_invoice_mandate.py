@@ -13,6 +13,13 @@ from odoo.addons.base.tests.common import BaseCommon
 
 @tagged("post_install", "-at_install")
 class TestInvoiceMandate(BaseCommon):
+    _test_user_groups = (
+        "account.group_account_manager",
+        "account_payment_order.group_account_payment",
+        "base.group_partner_manager",
+        "base.group_multi_company",
+    )
+
     def test_post_invoice_01(self):
         self.assertEqual(self.invoice.mandate_id, self.mandate)
 
@@ -41,9 +48,10 @@ class TestInvoiceMandate(BaseCommon):
         partner_2.customer_payment_mode_id = self.mode_inbound_acme
         bank_account = self.env["res.partner.bank"].create(
             {
-                "acc_number": "0023032234211",
+                "account_number": "0023032234211",
                 "partner_id": partner_2.id,
-                "bank_id": self.acme_bank.id,
+                "bank_name": "ACME Bank",
+                "bank_bic": "GEBABEBB03B",
                 "company_id": self.company_2.id,
             }
         )
@@ -90,9 +98,10 @@ class TestInvoiceMandate(BaseCommon):
         partner_2.customer_payment_mode_id = self.mode_inbound_acme
         bank_account = self.env["res.partner.bank"].create(
             {
-                "acc_number": "0023032234211",
+                "account_number": "0023032234211",
                 "partner_id": partner_2.id,
-                "bank_id": self.acme_bank.id,
+                "bank_name": "ACME Bank",
+                "bank_bic": "GEBABEBB03B",
                 "company_id": self.company.id,
             }
         )
@@ -124,7 +133,7 @@ class TestInvoiceMandate(BaseCommon):
 
         def _get_payment_method_information(self):
             res = Method_get_payment_method_information(self)
-            res["test"] = {"mode": "multi", "domain": [("type", "=", "bank")]}
+            res["test"] = {"mode": "multi", "type": ("bank",)}
             return res
 
         invoice = self.env["account.move"].new(
@@ -165,9 +174,10 @@ class TestInvoiceMandate(BaseCommon):
         partner_2.customer_payment_mode_id = self.mode_inbound_acme
         bank_account = self.env["res.partner.bank"].create(
             {
-                "acc_number": "0023032234211",
+                "account_number": "0023032234211",
                 "partner_id": partner_2.id,
-                "bank_id": self.acme_bank.id,
+                "bank_name": "ACME Bank",
+                "bank_bic": "GEBABEBB03B",
                 "company_id": self.company_2.id,
             }
         )
@@ -197,31 +207,24 @@ class TestInvoiceMandate(BaseCommon):
         return cls.env["res.partner"].create({"name": name})
 
     @classmethod
-    def _create_res_bank(cls, name, bic, city, country):
-        return cls.env["res.bank"].create(
-            {"name": name, "bic": bic, "city": city, "country": country.id}
-        )
-
-    @classmethod
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.env.ref("base.main_company")
 
         cls.partner = cls._create_res_partner("Peter with ACME Bank")
-        cls.acme_bank = cls._create_res_bank(
-            "ACME Bank", "GEBABEBB03B", "Charleroi", cls.env.ref("base.be")
-        )
 
         bank_account = cls.env["res.partner.bank"].create(
             {
-                "acc_number": "0023032234211123",
+                "account_number": "0023032234211123",
                 "partner_id": cls.partner.id,
-                "bank_id": cls.acme_bank.id,
+                "bank_name": "ACME Bank",
+                "bank_bic": "GEBABEBB03B",
                 "company_id": cls.company.id,
             }
         )
 
         cls.company_2 = cls.env["res.company"].create({"name": "Company 2"})
+        cls._test_user.company_ids += cls.company_2
 
         cls.mandate = cls.env["account.banking.mandate"].create(
             {

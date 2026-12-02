@@ -9,3 +9,4 @@
 - Andrea Stirpe \<<a.stirpe@onestein.nl>\>
 - Manuel Regidor \<<manuel.regidor@sygel.es>\>
 - Giovanni Francesco Capalbo \<<giovanni@therp.nl>\>
+- Aktiv Software \<<odoo@aktivsoftware.com>\>

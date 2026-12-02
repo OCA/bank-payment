@@ -4,6 +4,8 @@
 # Copyright 2020 Tecnativa - Carlos Dauden
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
+from typing import ClassVar
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
@@ -16,10 +18,13 @@ class AccountBankingMandate(models.Model):
 
     _name = "account.banking.mandate"
     _description = "A generic banking mandate"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit: ClassVar = ["mail.thread", "mail.activity.mixin"]
     _order = "signature_date desc"
     _check_company_auto = True
-    _rec_names_search = ["unique_mandate_reference", "partner_bank_id.acc_number"]
+    _rec_names_search: ClassVar = [
+        "unique_mandate_reference",
+        "partner_bank_id.account_number",
+    ]
 
     def _get_default_partner_bank_id_domain(self):
         if "default_partner_id" in self.env.context:
@@ -57,7 +62,6 @@ class AccountBankingMandate(models.Model):
     )
     company_id = fields.Many2one(
         comodel_name="res.company",
-        string="Company",
         required=True,
         default=lambda self: self.env.company,
     )
@@ -93,13 +97,13 @@ class AccountBankingMandate(models.Model):
         "A Mandate with the same reference already exists for this company!",
     )
 
-    @api.depends("unique_mandate_reference", "partner_bank_id.acc_number")
+    @api.depends("unique_mandate_reference", "partner_bank_id.account_number")
     def _compute_display_name(self):
         for mandate in self:
             name = mandate.unique_mandate_reference
-            acc_number = mandate.partner_bank_id.acc_number
-            if acc_number:
-                name = f"{name} [...{acc_number[-4:]}]"
+            account_number = mandate.partner_bank_id.account_number
+            if account_number:
+                name = f"{name} [...{account_number[-4:]}]"
             mandate.display_name = name
 
     @api.depends("payment_line_ids")

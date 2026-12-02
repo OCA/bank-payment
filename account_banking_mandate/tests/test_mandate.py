@@ -12,33 +12,33 @@ from odoo.addons.base.tests.common import BaseCommon
 
 @tagged("post_install", "-at_install")
 class TestMandate(BaseCommon):
+    _test_user_groups = (
+        "account.group_account_manager",
+        "account_payment_order.group_account_payment",
+        "base.group_partner_manager",
+        "base.group_multi_company",
+    )
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.env.ref("base.main_company")
         cls.company_2 = cls.env["res.company"].create({"name": "Company 2"})
         cls.company_2.partner_id.company_id = cls.company_2.id
+        cls._test_user.company_ids += cls.company_2
         cls.partner = cls.env["res.partner"].create(
             {
                 "name": "Test Partner",
                 "company_id": cls.company.id,
             }
         )
-        cls.bank = cls.env["res.bank"].create(
-            {
-                "name": "Fiducial Banque",
-                "bic": "FIDCFR21XXX",
-                "street": "38 rue Sergent Michel Berthet",
-                "zip": "69009",
-                "city": "Lyon",
-                "country": cls.env.ref("base.fr").id,
-            }
-        )
         cls.bank_account = cls.env["res.partner.bank"].create(
             {
                 "partner_id": cls.partner.id,
-                "bank_id": cls.bank.id,
-                "acc_number": "FR66 1212 1212 1212 1212 1212 121",
+                "company_id": cls.company.id,
+                "bank_name": "Fiducial Banque",
+                "bank_bic": "FIDCFR21XXX",
+                "account_number": "FR66 1212 1212 1212 1212 1212 121",
             }
         )
         cls.mandate = cls.env["account.banking.mandate"].create(
@@ -83,8 +83,9 @@ class TestMandate(BaseCommon):
         bank_account_2 = self.env["res.partner.bank"].create(
             {
                 "partner_id": partner.id,
-                "bank_id": self.bank.id,
-                "acc_number": "FR66 1212 1212 1212 1212 1212 121",
+                "bank_name": "Fiducial Banque",
+                "bank_bic": "FIDCFR21XXX",
+                "account_number": "FR66 1212 1212 1212 1212 1212 121",
             }
         )
         self.mandate.partner_bank_id = bank_account_2
@@ -106,7 +107,7 @@ class TestMandate(BaseCommon):
     def test_constrains_03(self):
         bank_account_2 = self.env["res.partner.bank"].create(
             {
-                "acc_number": "1234",
+                "account_number": "1234",
                 "company_id": self.company_2.id,
                 "partner_id": self.company_2.partner_id.id,
             }
@@ -120,7 +121,7 @@ class TestMandate(BaseCommon):
         )
         bank_account = self.env["res.partner.bank"].create(
             {
-                "acc_number": "1234",
+                "account_number": "1234",
                 "company_id": self.company_2.id,
                 "partner_id": self.company_2.partner_id.id,
             }
