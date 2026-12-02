@@ -55,11 +55,27 @@ class TestPaymentOrderOutbound(TestPaymentOrderOutboundBase):
         self.env["account.invoice.payment.line.multi"].with_context(
             active_model="account.move", active_ids=invoice2.ids
         ).create({}).run()
+        outstanding_account = self.env["account.account"].create(
+            {
+                "name": "Outstanding payments for grouped transfers",
+                "code": "TESTOUTGROUP",
+                "account_type": "liability_current",
+                "reconcile": True,
+            }
+        )
+        self.outbound_payment_method_line.copy(
+            {
+                "name": "Manual payment for grouped transfers",
+                "sequence": 0,
+                "payment_account_id": outstanding_account.id,
+            }
+        )
         self.order.draft2open()
         self.order.open2generated()
         self.order.generated2uploaded()
         grouped_moves = self.order.grouped_move_ids
         self.assertTrue(grouped_moves)
+        self.assertEqual(grouped_moves.line_ids.account_id, outstanding_account)
         self.assertTrue(grouped_moves.line_ids[0].reconciled)
         self.assertTrue(
             all(
