@@ -12,7 +12,7 @@ from odoo.exceptions import UserError
 class AccountPaymentOrder(models.Model):
     _inherit = "account.payment.order"
 
-    def generate_payment_file(self):  # noqa: C901
+    def generate_payment_file(self):
         """Creates the SEPA Credit Transfer file. That's the important code!"""
         self.ensure_one()
         if self.payment_method_id.code != "sepa_credit_transfer":
@@ -42,15 +42,9 @@ class AccountPaymentOrder(models.Model):
             # and we put 70 and not 140
             name_maxsize = 70
             root_xml_tag = "CstmrCdtTrfInitn"
-        elif pain_flavor.startswith("pain.001.001.04"):
-            bic_xml_tag = "BICFI"
-            name_maxsize = 140
-            root_xml_tag = "CstmrCdtTrfInitn"
-        elif pain_flavor.startswith("pain.001.001.05"):
-            bic_xml_tag = "BICFI"
-            name_maxsize = 140
-            root_xml_tag = "CstmrCdtTrfInitn"
-        elif pain_flavor.startswith("pain.001.001.09"):
+        elif pain_flavor.startswith(
+            ("pain.001.001.04", "pain.001.001.05", "pain.001.001.09")
+        ):
             bic_xml_tag = "BICFI"
             name_maxsize = 140
             root_xml_tag = "CstmrCdtTrfInitn"
@@ -81,7 +75,7 @@ class AccountPaymentOrder(models.Model):
         pain_root = etree.SubElement(xml_root, root_xml_tag)
         # A. Group header
         header = self.generate_group_header_block(pain_root, gen_args)
-        group_header, nb_of_transactions_a, control_sum_a = header
+        _group_header, nb_of_transactions_a, control_sum_a = header
         transactions_count_a = 0
         amount_control_sum_a = 0.0
         lines_per_group = {}
