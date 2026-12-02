@@ -35,11 +35,24 @@ class TestPaymentOrderInbound(TestPaymentOrderInboundBase):
         self.env["account.invoice.payment.line.multi"].with_context(
             active_model="account.move", active_ids=invoice2.ids
         ).create({}).run()
+        outstanding_account = self.inbound_payment_method_line.payment_account_id
+        # Keep the outstanding account on the journal for reconciliation.
+        method_line = self.inbound_payment_method_line.copy(
+            {
+                "name": "Manual receipt without an outstanding account",
+                "sequence": 0,
+            }
+        )
+        self.assertFalse(method_line.payment_account_id)
         self.inbound_order.draft2open()
+        self.assertEqual(
+            self.inbound_order.payment_ids.payment_method_line_id, method_line
+        )
         self.inbound_order.open2generated()
         self.inbound_order.generated2uploaded()
         grouped_moves = self.inbound_order.grouped_move_ids
         self.assertTrue(grouped_moves)
+        self.assertEqual(grouped_moves.line_ids.account_id, outstanding_account)
         self.assertTrue(grouped_moves.line_ids[0].reconciled)
         self.assertTrue(
             all(
