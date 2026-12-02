@@ -25,3 +25,4 @@
 
 - [Therp BV](https://www.therp.nl):
   - Nikos Tsirintanis <ntsirintanis@therp.nl>
+- Juan Cantón
