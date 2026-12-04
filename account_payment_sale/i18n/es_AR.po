@@ -36,9 +36,3 @@ msgstr ""
 #: model:ir.model,name:account_payment_sale.model_sale_order
 msgid "Sales Order"
 msgstr "Pedido de Ventas"
-
-#~ msgid "Journal Entries"
-#~ msgstr "Asientos Contables"
-
-#~ msgid "Sales Advance Payment Invoice"
-#~ msgstr "Factura de Anticipo de Ventas"

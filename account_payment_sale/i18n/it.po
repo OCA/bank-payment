@@ -36,15 +36,3 @@ msgstr "Resoconto analisi vendite"
 #: model:ir.model,name:account_payment_sale.model_sale_order
 msgid "Sales Order"
 msgstr "Ordine di vendita"
-
-#~ msgid "Display Name"
-#~ msgstr "Nome visualizzato"
-
-#~ msgid "ID"
-#~ msgstr "ID"
-
-#~ msgid "Last Modified on"
-#~ msgstr "Ultima modifica il"
-
-#~ msgid "Sales Advance Payment Invoice"
-#~ msgstr "Fattura di vendita con pagamento anticipato"

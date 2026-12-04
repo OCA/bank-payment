@@ -39,12 +39,3 @@ msgstr "Informe de análisis de ventas"
 #: model:ir.model,name:account_payment_sale.model_sale_order
 msgid "Sales Order"
 msgstr "Pedidos de Venta"
-
-#~ msgid "Journal Entries"
-#~ msgstr "Asientos contables"
-
-#~ msgid "Sales Advance Payment Invoice"
-#~ msgstr "Ventas. Anticipo pago factura"
-
-#~ msgid "Quotation"
-#~ msgstr "Presupuesto"

@@ -41,9 +41,3 @@ msgstr "Relatório de análise de vendas"
 #: model:ir.model,name:account_payment_sale.model_sale_order
 msgid "Sales Order"
 msgstr "Pedido de Venda"
-
-#~ msgid "Journal Entries"
-#~ msgstr "Entradas diárias"
-
-#~ msgid "Sales Advance Payment Invoice"
-#~ msgstr "Fatura de pagamento antecipado de vendas"

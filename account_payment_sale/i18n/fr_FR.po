@@ -36,12 +36,3 @@ msgstr ""
 #: model:ir.model,name:account_payment_sale.model_sale_order
 msgid "Sales Order"
 msgstr "Commande"
-
-#~ msgid "Display Name"
-#~ msgstr "Nom affiché"
-
-#~ msgid "Last Modified on"
-#~ msgstr "Dernière modification"
-
-#~ msgid "Sales Advance Payment Invoice"
-#~ msgstr "Facture d'acompte"

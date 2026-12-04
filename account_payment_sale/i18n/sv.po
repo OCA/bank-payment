@@ -36,12 +36,3 @@ msgstr "Rapport om försäljningsanalys"
 #: model:ir.model,name:account_payment_sale.model_sale_order
 msgid "Sales Order"
 msgstr "Säljorder"
-
-#~ msgid "Display Name"
-#~ msgstr "Visningsnamn"
-
-#~ msgid "ID"
-#~ msgstr "ID"
-
-#~ msgid "Last Modified on"
-#~ msgstr "Senast modifierad den"

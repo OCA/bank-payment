@@ -9,7 +9,10 @@ class CommonTestCase(BaseCommon):
     def setUpClass(cls):
         super().setUpClass()
         cls.bank = cls.env["res.partner.bank"].create(
-            {"acc_number": "test", "partner_id": cls.env.user.company_id.partner_id.id}
+            {
+                "account_number": "test",
+                "partner_id": cls.env.user.company_id.partner_id.id,
+            }
         )
         cls.journal = cls.env["account.journal"].create(
             {

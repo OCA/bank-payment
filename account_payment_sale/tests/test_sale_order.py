@@ -8,14 +8,12 @@ from .common import CommonTestCase
 
 @tagged("post_install", "-at_install")
 class TestSaleOrder(CommonTestCase):
-    @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
+    _test_user_groups = None
 
     def create_sale_order(self, payment_mode=None):
         with Form(self.env["sale.order"]) as sale_form:
             sale_form.partner_id = self.base_partner
-            for _, p in self.products.items():
+            for p in self.products.values():
                 with sale_form.order_line.new() as order_line:
                     order_line.product_id = p
                     order_line.name = p.name
@@ -26,7 +24,6 @@ class TestSaleOrder(CommonTestCase):
             sale.payment_mode_id, self.base_partner.customer_payment_mode_id
         )
         sale_form = Form(sale)
-
         # force payment mode
         if payment_mode:
             sale_form.payment_mode_id = payment_mode
