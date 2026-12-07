@@ -564,3 +564,55 @@ class TestPaymentOrderOutbound(TestPaymentOrderOutboundBase):
             {"canceled"},
         )
         self.assertEqual(self.invoice.amount_residual, self.invoice.amount_total)
+
+    def test_manual_line_payable_account_of_order_company(self):
+        """
+        A manual line without journal item pays to the payable account of the
+        partner in the company of the order, not in the active company.
+        """
+        other_company = self.setup_other_company(name="Other Company")["company"]
+        companies = self.company | other_company
+        shared_payable = (
+            self.env["account.account"]
+            .with_context(allowed_company_ids=companies.ids)
+            .create(
+                {
+                    "name": "Shared payable",
+                    "account_type": "liability_payable",
+                    "reconcile": True,
+                    "company_ids": [Command.set(companies.ids)],
+                    "code_mapping_ids": [
+                        Command.create({"company_id": self.company.id, "code": "SHPA"}),
+                        Command.create(
+                            {"company_id": other_company.id, "code": "SHPB"}
+                        ),
+                    ],
+                }
+            )
+        )
+        self.partner.with_company(
+            other_company
+        ).property_account_payable_id = shared_payable
+        order = self.env["account.payment.order"].create(
+            {
+                "payment_type": "outbound",
+                "payment_mode_id": self.mode.id,
+                "journal_id": self.bank_journal.id,
+            }
+        )
+        self.env["account.payment.line"].create(
+            {
+                "order_id": order.id,
+                "partner_id": self.partner.id,
+                "communication": "manual line",
+                "currency_id": self.company.currency_id.id,
+                "amount_currency": 25.0,
+            }
+        )
+        order.with_context(
+            allowed_company_ids=[other_company.id, self.company.id]
+        ).draft2open()
+        self.assertEqual(
+            order.payment_ids.destination_account_id,
+            self.partner.with_company(self.company).property_account_payable_id,
+        )
