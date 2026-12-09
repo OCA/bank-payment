@@ -86,6 +86,7 @@ class AccountPaymentLineCreate(models.TransientModel):
         "target_move",
         "payment_mode",
         "partner_ids",
+        "order_id.payment_mode_id.early_payment_discount",
     )
     def _compute_move_line_domain(self):
         self.ensure_one()
@@ -123,25 +124,17 @@ class AccountPaymentLineCreate(models.TransientModel):
                     ("discount_date", self.due_on, self.filter_date)
                 ]
             if self.order_id.payment_mode_id.early_payment_discount:
-                # Also propose the journal items whose early payment discount
-                # can still be obtained in the period
-                date_domain = expression.OR(
-                    [
-                        date_domain,
-                        expression.AND(
-                            [
-                                discount_date_domain,
-                                [
-                                    (
-                                        "discount_date",
-                                        ">=",
-                                        fields.Date.context_today(self),
-                                    )
-                                ],
-                            ]
-                        ),
-                    ]
-                )
+                move_types = self.env[
+                    "account.move"
+                ]._early_payment_discount_move_types()
+                discount_date_domain += [
+                    ("discount_date", ">=", fields.Date.context_today(self)),
+                    ("display_type", "=", "payment_term"),
+                    ("move_id.move_type", "in", move_types),
+                    ("matched_debit_ids", "=", False),
+                    ("matched_credit_ids", "=", False),
+                ]
+                date_domain = expression.OR([date_domain, discount_date_domain])
             domain += date_domain
         elif self.date_type == "move":
             if self.due_on == "between":

@@ -256,7 +256,7 @@ class AccountPaymentOrder(models.Model):
 
     def action_cancel(self):
         # Unreconcile and cancel payments
-        self.payment_ids.filtered(lambda x: x.move_id.state == "posted").action_draft()
+        self._get_posted_payments().action_draft()
         self.payment_ids.filtered(lambda x: x.state == "draft").action_cancel()
         self.write({"state": "cancel"})
         return True
@@ -268,6 +268,11 @@ class AccountPaymentOrder(models.Model):
         """
         self.ensure_one()
         return self.payment_mode_id.group_lines
+
+    def _get_posted_payments(self):
+        return self.payment_ids.filtered(
+            lambda payment: payment.move_id.state == "posted"
+        )
 
     def draft2open(self):
         """
@@ -298,15 +303,18 @@ class AccountPaymentOrder(models.Model):
                         "There are no transactions on payment order %s.", order.name
                     )
                 )
-            # Unreconcile, cancel and delete existing account payments
-            order.payment_ids.action_draft()
-            order.payment_ids.action_cancel()
-            order.payment_ids.unlink()
-            order.payment_line_ids._remove_early_payment_discount()
+            # An individual payment may have been posted before file generation.
+            posted = order._get_posted_payments()
+            lines = order.payment_line_ids - posted.payment_line_ids
+            payments = order.payment_ids - posted
+            payments.action_draft()
+            payments.action_cancel()
+            payments.unlink()
+            lines._remove_early_payment_discount()
             # Prepare account payments from the payment lines
             payline_err_text = []
             group_paylines = {}  # key = hashcode
-            for payline in order.payment_line_ids:
+            for payline in lines:
                 try:
                     payline.draft2open_payment_line_check()
                 except UserError as e:
@@ -402,8 +410,25 @@ class AccountPaymentOrder(models.Model):
                 )
             )
 
+    def _refresh_early_payment_discounts(self):
+        """Rebuild draft payments when their confirmed discounts are out of date."""
+        self.ensure_one()
+        lines = self.payment_line_ids - self._get_posted_payments().payment_line_ids
+        lines._check_early_payment_discount_residual()
+        today = fields.Date.context_today(self)
+        if not any(
+            line.currency_id.compare_amounts(
+                line.early_payment_discount,
+                line._get_early_payment_discount_amount(max(today, line.date or today)),
+            )
+            for line in lines.filtered("early_payment_discount")
+        ):
+            return
+        self.draft2open()
+
     def open2generated(self):
         self.ensure_one()
+        self._refresh_early_payment_discounts()
         self.payment_ids._check_payment_order_lines()
         payment_file_str, filename = self.generate_payment_file()
         action = {}
