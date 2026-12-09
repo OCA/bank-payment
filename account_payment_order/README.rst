@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 =====================
 Account Payment Order
 =====================
@@ -17,7 +13,7 @@ Account Payment Order
 .. |badge1| image:: https://img.shields.io/badge/maturity-Mature-brightgreen.png
     :target: https://odoo-community.org/page/development-status
     :alt: Mature
-.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fbank--payment-lightgray.png?logo=github
@@ -44,9 +40,9 @@ Installation
 
 This module depends on:
 
-- account_payment_partner
-- base_iban
-- document
+-  account_payment_partner
+-  base_iban
+-  document
 
 This modules is part of the OCA/bank-payment suite.
 
@@ -55,6 +51,9 @@ Configuration
 
 This module adds several options on Payment Modes, cf
 Invoicing/Accounting > Configuration > Management > Payment Modes.
+
+Enable *Apply Early Payment Discounts* on the payment mode to use the
+early payment discounts defined on invoice payment terms.
 
 Usage
 =====
@@ -67,6 +66,21 @@ Customers > Debit Orders and then select the move lines to debit.
 
 This module also adds an action *Add to Payment Order* on supplier
 invoices and *Add to Debit Order* on customer invoices.
+
+With early payment discounts enabled, the selection wizard also proposes
+open invoice items with an eligible discount date in the selected
+period. With *Due Date* scheduling, confirmation uses that date for
+eligible transactions. Odoo applies the discount when the transaction
+covers the full residual of an unpaid invoice in its invoice currency.
+It uses the same discount accounts and tax adjustments as *Register
+Payment*.
+
+If a discount expires before the order is generated, Odoo rebuilds the
+payments using the full amount. Once the order is generated, its amounts
+are fixed: the bank pays the amounts of the file, and for a manual order
+you pay the amounts shown before confirming the upload. If the invoice
+was paid elsewhere and the transaction exceeds the remaining amount,
+remove that transaction and add the open journal item again.
 
 You can print a Payment order via the menu Invoicing/Accounting >
 Vendors > Payment Orders and then select the payment oder to print.
@@ -95,41 +109,43 @@ Authors
 Contributors
 ------------
 
-- Stéphane Bidoul <stephane.bidoul@acsone.eu>
-- Alexis de Lattre <alexis.delattre@akretion.com>
-- Adrien Peiffer <adrien.peiffer@acsone.eu>
-- Stefan Rijnhart
-- Laurent Mignon <laurent.mignon@acsone.eu>
-- Alexandre Fayolle
-- Danimar Ribeiro
-- Erwin van der Ploeg
-- Raphaël Valyi
-- Sandy Carter
-- Angel Moya <angel.moya@domatix.com>
-- Jose María Alzaga <jose.alzaga@aselcis.com>
-- Meyomesse Gilles <meyomesse.gilles@gmail.com>
-- Denis Roussel <denis.roussel@acsone.eu>
-- `DynApps <https://www.dynapps.be>`__:
+-  Stéphane Bidoul <stephane.bidoul@acsone.eu>
+-  Alexis de Lattre <alexis.delattre@akretion.com>
+-  Adrien Peiffer <adrien.peiffer@acsone.eu>
+-  Stefan Rijnhart
+-  Laurent Mignon <laurent.mignon@acsone.eu>
+-  Alexandre Fayolle
+-  Danimar Ribeiro
+-  Erwin van der Ploeg
+-  Raphaël Valyi
+-  Sandy Carter
+-  Angel Moya <angel.moya@domatix.com>
+-  Jose María Alzaga <jose.alzaga@aselcis.com>
+-  Meyomesse Gilles <meyomesse.gilles@gmail.com>
+-  Denis Roussel <denis.roussel@acsone.eu>
+-  `DynApps <https://www.dynapps.be>`__:
 
-  - Raf Ven <raf.ven@dynapps.be>
+   -  Raf Ven <raf.ven@dynapps.be>
 
-- Andrea Stirpe <a.stirpe@onestein.nl>
-- `Jarsa <https://www.jarsa.com.mx>`__:
+-  Andrea Stirpe <a.stirpe@onestein.nl>
+-  `Jarsa <https://www.jarsa.com.mx>`__:
 
-  - Alan Ramos <alan.ramos@jarsa.com.mx>
+   -  Alan Ramos <alan.ramos@jarsa.com.mx>
 
-- `Tecnativa <https://www.tecnativa.com>`__:
+-  `Tecnativa <https://www.tecnativa.com>`__:
 
-  - Pedro M. Baeza
-  - Carlos Dauden
-  - Carlos Roca
-  - Carlos Lopez
+   -  Pedro M. Baeza
+   -  Carlos Dauden
+   -  Carlos Roca
+   -  Carlos Lopez
 
-- `Open Source Integrators <https://www.opensourceintegrators.com>`__:
+-  `Open Source Integrators <https://www.opensourceintegrators.com>`__:
 
-  - Ammar Officewala <aofficewala@opensourceintegrators.com>
+   -  Ammar Officewala <aofficewala@opensourceintegrators.com>
 
-- Marçal Isern <marsal.isern@qubiq.es>
+-  Marçal Isern <marsal.isern@qubiq.es>
+-  Michael Tietz (MT Software) <mtietz@mt-software.de>
+-  Fabian Friedl
 
 Maintainers
 -----------

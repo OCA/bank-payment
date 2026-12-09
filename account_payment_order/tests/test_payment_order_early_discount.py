@@ -2,8 +2,12 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from datetime import timedelta
+from unittest.mock import patch
+
+from freezegun import freeze_time
 
 from odoo import Command, fields
+from odoo.exceptions import UserError
 from odoo.tests import tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
@@ -102,6 +106,16 @@ class TestPaymentOrderEarlyDiscount(AccountTestInvoicingCommon):
         order.generated2uploaded()
         self.assertEqual(order.state, "uploaded")
 
+    def _register_payment(self, invoice, amount):
+        wizard = (
+            self.env["account.payment.register"]
+            .with_context(active_model="account.move", active_ids=invoice.ids)
+            .create({"payment_date": self.today, "journal_id": self.bank_journal.id})
+        )
+        wizard.amount = amount
+        wizard._onchange_amount()
+        return wizard._create_payments()
+
     def test_outbound_discount_applied(self):
         invoice = self._create_invoice()
         order = self._add_to_payment_order(invoice)
@@ -178,8 +192,50 @@ class TestPaymentOrderEarlyDiscount(AccountTestInvoicingCommon):
         order.payment_line_ids.amount_currency = 50.0
         self._upload(order)
         self.assertEqual(order.payment_line_ids.amount_currency, 50.0)
+        self.assertEqual(order.payment_line_ids.date, invoice.invoice_date_due)
         self.assertFalse(order.payment_line_ids.early_payment_discount)
         self.assertEqual(invoice.amount_residual, 50.0)
+
+    def test_outbound_discount_expired_after_confirmation(self):
+        def generate(order):
+            return str(order.payment_ids.amount).encode(), "test.txt"
+
+        expired = freeze_time(self.today + timedelta(days=11))
+        # Expired before the file is generated: full amount in the file
+        invoice = self._create_invoice()
+        order = self._add_to_payment_order(invoice)
+        order.draft2open()
+        with expired, patch.object(type(order), "generate_payment_file", generate):
+            action = order.open2generated()
+            order.generated2uploaded()
+        self.assertEqual(
+            self.env["ir.attachment"].browse(action["res_id"]).raw, b"100.0"
+        )
+        self.assertEqual(invoice.amount_residual, 0.0)
+        # Expired after generation: the generated amounts are booked
+        invoice = self._create_invoice()
+        order = self._add_to_payment_order(invoice)
+        order.draft2open()
+        order.open2generated()
+        with expired:
+            order.generated2uploaded()
+        self.assertEqual(order.payment_ids.amount, 98.0)
+        self.assertEqual(invoice.amount_residual, 0.0)
+
+    def test_outbound_settled_meanwhile(self):
+        # Settled after confirmation: the file is not generated
+        invoice = self._create_invoice()
+        order = self._add_to_payment_order(invoice)
+        order.draft2open()
+        self._register_payment(invoice, 40.0)
+        with self.assertRaisesRegex(UserError, "remaining amount"), self.cr.savepoint():
+            order.open2generated()
+        # Settled before confirmation: the order is not confirmed
+        invoice = self._create_invoice()
+        order = self._add_to_payment_order(invoice)
+        self._register_payment(invoice, 40.0)
+        with self.assertRaisesRegex(UserError, "remaining amount"), self.cr.savepoint():
+            order.draft2open()
 
     def test_outbound_cancel_restores_amount(self):
         invoice = self._create_invoice()
@@ -219,6 +275,9 @@ class TestPaymentOrderEarlyDiscount(AccountTestInvoicingCommon):
         payment_term_line = invoice.line_ids.filtered("date_maturity")
         self.assertEqual(populate(), payment_term_line)
         self.mode_out.early_payment_discount = False
+        self.assertFalse(populate())
+        self.mode_out.early_payment_discount = True
+        self._register_payment(invoice, 40.0)
         self.assertFalse(populate())
 
     def test_inbound_discount_no_debit_before_maturity(self):

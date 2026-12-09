@@ -192,6 +192,47 @@ class AccountPaymentLine(models.Model):
             raise UserError(
                 self.env._("Communication is empty on payment line %s.", self.name)
             )
+        self._check_early_payment_discount_residual()
+
+    def _check_early_payment_discount_residual(self):
+        move_types = self.env["account.move"]._early_payment_discount_move_types()
+        for line in self:
+            move_line = line.move_line_id
+            if (
+                not (
+                    line.early_payment_discount
+                    or line.order_id.payment_mode_id.early_payment_discount
+                )
+                or not move_line.discount_date
+                or move_line.move_id.move_type not in move_types
+            ):
+                continue
+            if move_line.reconciled:
+                raise UserError(
+                    self.env._(
+                        "%(move)s of payment line %(line)s is already paid. "
+                        "Remove the payment line.",
+                        line=line.name,
+                        move=move_line.move_id.display_name,
+                    )
+                )
+            if (
+                line.currency_id == move_line.currency_id
+                and line.currency_id.compare_amounts(
+                    abs(line.amount_currency + line.early_payment_discount),
+                    abs(move_line.amount_residual_currency),
+                )
+                > 0
+            ):
+                raise UserError(
+                    self.env._(
+                        "Payment line %(line)s exceeds the remaining amount of "
+                        "%(move)s. Remove the payment line and add the journal "
+                        "item again if an amount is still due.",
+                        line=line.name,
+                        move=move_line.move_id.display_name,
+                    )
+                )
 
     def _is_eligible_for_early_payment_discount(self, date=None):
         """Return True if the early payment discount of the journal item can be
@@ -215,10 +256,28 @@ class AccountPaymentLine(models.Model):
         if (
             discount_date
             and discount_date >= fields.Date.context_today(self)
-            and self._is_eligible_for_early_payment_discount(discount_date)
+            and not self.currency_id.is_zero(
+                self._get_early_payment_discount_amount(discount_date)
+            )
         ):
             return discount_date
         return False
+
+    def _get_early_payment_discount_amount(self, date=None):
+        """Return the discount for the full outstanding amount at the given date."""
+        self.ensure_one()
+        if not self._is_eligible_for_early_payment_discount(date):
+            return 0.0
+        move_line = self.move_line_id
+        sign = -1 if self.payment_type == "outbound" else 1
+        amount = self.amount_currency + self.early_payment_discount
+        if self.currency_id.compare_amounts(
+            amount, sign * move_line.amount_residual_currency
+        ):
+            return 0.0
+        return self.currency_id.round(
+            amount - sign * move_line.discount_amount_currency
+        )
 
     def _apply_early_payment_discount(self):
         """Deduct the early payment discount from the amount of the lines that
@@ -226,19 +285,15 @@ class AccountPaymentLine(models.Model):
         payments) are left untouched.
         """
         for line in self:
-            if not line._is_eligible_for_early_payment_discount():
+            if line.early_payment_discount:
                 continue
-            move_line = line.move_line_id
-            sign = -1 if line.payment_type == "outbound" else 1
-            if line.currency_id.compare_amounts(
-                line.amount_currency, sign * move_line.amount_residual_currency
-            ):
+            discount = line._get_early_payment_discount_amount()
+            if line.currency_id.is_zero(discount):
                 continue
-            discounted_amount = sign * move_line.discount_amount_currency
             line.write(
                 {
-                    "amount_currency": discounted_amount,
-                    "early_payment_discount": line.amount_currency - discounted_amount,
+                    "amount_currency": line.amount_currency - discount,
+                    "early_payment_discount": discount,
                 }
             )
 

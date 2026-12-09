@@ -299,7 +299,9 @@ class AccountPaymentOrder(models.Model):
                     )
                 )
             # Unreconcile, cancel and delete existing account payments
-            order.payment_ids.action_draft()
+            order.payment_ids.filtered(
+                lambda payment: payment.move_id.state != "draft"
+            ).action_draft()
             order.payment_ids.action_cancel()
             order.payment_ids.unlink()
             order.payment_line_ids._remove_early_payment_discount()
@@ -402,8 +404,25 @@ class AccountPaymentOrder(models.Model):
                 )
             )
 
+    def _refresh_early_payment_discounts(self):
+        """Rebuild draft payments when their confirmed discounts are out of date."""
+        self.ensure_one()
+        lines = self.payment_line_ids
+        lines._check_early_payment_discount_residual()
+        today = fields.Date.context_today(self)
+        if not any(
+            line.currency_id.compare_amounts(
+                line.early_payment_discount,
+                line._get_early_payment_discount_amount(max(today, line.date or today)),
+            )
+            for line in lines.filtered("early_payment_discount")
+        ):
+            return
+        self.draft2open()
+
     def open2generated(self):
         self.ensure_one()
+        self._refresh_early_payment_discounts()
         payment_file_str, filename = self.generate_payment_file()
         action = {}
         if payment_file_str and filename:
