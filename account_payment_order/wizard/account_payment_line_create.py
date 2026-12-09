@@ -2,9 +2,11 @@
 # © 2011-2013 Therp BV (<https://therp.nl>)
 # © 2014-2015 ACSONE SA/NV (<https://acsone.eu>)
 # © 2015-2016 Akretion (<https://www.akretion.com>)
+# Copyright 2026 Michael Tietz (MT Software) <mtietz@mt-software.de>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
 from odoo import api, fields, models
+from odoo.osv import expression
 
 
 class AccountPaymentLineCreate(models.TransientModel):
@@ -101,17 +103,46 @@ class AccountPaymentLineCreate(models.TransientModel):
             domain += [("move_id.state", "in", ("draft", "posted"))]
         if self.date_type == "due":
             if self.due_on == "between":
-                domain += [
+                date_domain = [
                     "&",
                     ("date_maturity", ">=", self.filter_date),
                     ("date_maturity", "<=", self.filter_date_end),
                 ]
+                discount_date_domain = [
+                    "&",
+                    ("discount_date", ">=", self.filter_date),
+                    ("discount_date", "<=", self.filter_date_end),
+                ]
             else:
-                domain += [
+                date_domain = [
                     "|",
                     ("date_maturity", self.due_on, self.filter_date),
                     ("date_maturity", "=", False),
                 ]
+                discount_date_domain = [
+                    ("discount_date", self.due_on, self.filter_date)
+                ]
+            if self.order_id.payment_mode_id.early_payment_discount:
+                # Also propose the journal items whose early payment discount
+                # can still be obtained in the period
+                date_domain = expression.OR(
+                    [
+                        date_domain,
+                        expression.AND(
+                            [
+                                discount_date_domain,
+                                [
+                                    (
+                                        "discount_date",
+                                        ">=",
+                                        fields.Date.context_today(self),
+                                    )
+                                ],
+                            ]
+                        ),
+                    ]
+                )
+            domain += date_domain
         elif self.date_type == "move":
             if self.due_on == "between":
                 domain += [
