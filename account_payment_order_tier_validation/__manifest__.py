@@ -3,9 +3,9 @@
 
 {
     "name": "Account Payment Order Tier Validation",
-    "summary": """Extends the functionality of Payment Orders
-        to support a tier validation process.""",
-    "version": "18.0.1.0.0",
+    "summary": "Extends the functionality of Payment Orders to support a tier "
+    "validation process.",
+    "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "author": "Escodoo,Odoo Community Association (OCA)",
     "maintainers": ["marcelsavegnago"],

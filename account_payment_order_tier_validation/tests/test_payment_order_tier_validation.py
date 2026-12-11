@@ -11,6 +11,11 @@ from odoo.addons.base.tests.common import BaseCommon
 
 @tagged("-at_install", "post_install")
 class TestPaymentOrderTierValidation(BaseCommon):
+    _test_user_groups = (
+        "base.group_user",
+        "account_payment_order.group_account_payment",
+    )
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -29,7 +34,7 @@ class TestPaymentOrderTierValidation(BaseCommon):
             {
                 "name": "John",
                 "login": "test1",
-                "groups_id": [(6, 0, group_ids)],
+                "group_ids": [Command.set(group_ids)],
                 "email": "test@examlple.com",
             }
         )
@@ -84,7 +89,7 @@ class TestPaymentOrderTierValidation(BaseCommon):
     def test_validation_payment_order(self):
         po = self.env["account.payment.order"].create(
             {
-                "payment_mode_id": 1,
+                "payment_mode_id": self.mode.id,
                 "payment_type": "outbound",
                 "journal_id": self.bank_journal.id,
                 "date_prefered": "now",
