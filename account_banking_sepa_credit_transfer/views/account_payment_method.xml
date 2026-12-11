@@ -13,7 +13,7 @@
             <field name="pain_version" position="after">
                 <field
                     name="sepa_pain09_address_mode"
-                    modifiers="{'invisible': [('pain_version', '!=', 'pain.001.001.09')]}"
+                    invisible="pain_version != 'pain.001.001.09'"
                 />
             </field>
         </field>
