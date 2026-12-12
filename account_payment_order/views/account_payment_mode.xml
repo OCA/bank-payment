@@ -20,6 +20,7 @@
                     />
                     <field name="default_date_prefered" />
                     <field name="group_lines" />
+                    <field name="early_payment_discount" />
                 </group>
                 <group
                     name="payment_order_create_defaults"

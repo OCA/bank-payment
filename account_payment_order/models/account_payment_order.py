@@ -2,6 +2,7 @@
 # © 2011-2013 Therp BV (<https://therp.nl>)
 # © 2016 Akretion (Alexis de Lattre - alexis.delattre@akretion.com)
 # Copyright 2016-2022 Tecnativa - Pedro M. Baeza
+# Copyright 2026 Michael Tietz (MT Software) <mtietz@mt-software.de>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
 import base64
@@ -249,13 +250,18 @@ class AccountPaymentOrder(models.Model):
         return True
 
     def cancel2draft(self):
+        self.payment_line_ids._remove_early_payment_discount()
         self.write({"state": "draft"})
         return True
 
     def action_cancel(self):
         # Unreconcile and cancel payments
         self.payment_ids.filtered(lambda x: x.move_id.state == "posted").action_draft()
-        self.payment_ids.filtered(lambda x: x.state == "draft").action_cancel()
+        # A payment with an early payment discount write-off has a draft move
+        # and is "in_process" before posting
+        self.payment_ids.filtered(
+            lambda x: x.state == "draft" or x.move_id.state == "draft"
+        ).action_cancel()
         self.write({"state": "cancel"})
         return True
 
@@ -297,9 +303,12 @@ class AccountPaymentOrder(models.Model):
                     )
                 )
             # Unreconcile, cancel and delete existing account payments
-            order.payment_ids.action_draft()
+            order.payment_ids.filtered(
+                lambda payment: payment.move_id.state != "draft"
+            ).action_draft()
             order.payment_ids.action_cancel()
             order.payment_ids.unlink()
+            order.payment_line_ids._remove_early_payment_discount()
             # Prepare account payments from the payment lines
             payline_err_text = []
             group_paylines = {}  # key = hashcode
@@ -310,17 +319,26 @@ class AccountPaymentOrder(models.Model):
                     payline_err_text.append(e.args[0])
                 # Compute requested payment date
                 if order.date_prefered == "due":
-                    requested_date = payline.ml_maturity_date or payline.date or today
+                    requested_date = (
+                        payline._get_early_payment_discount_date()
+                        or payline.ml_maturity_date
+                        or payline.date
+                        or today
+                    )
                 elif order.date_prefered == "fixed":
                     requested_date = order.date_scheduled or today
                 else:
                     requested_date = today
                 # No payment date in the past
                 requested_date = max(today, requested_date)
+                payline.date = requested_date
+                payline._apply_early_payment_discount()
                 # inbound: check option no_debit_before_maturity
+                # (debiting with an early payment discount is agreed before maturity)
                 if (
                     order.payment_type == "inbound"
                     and order.payment_mode_id.no_debit_before_maturity
+                    and not payline.early_payment_discount
                     and payline.ml_maturity_date
                     and requested_date < payline.ml_maturity_date
                 ):
@@ -336,7 +354,6 @@ class AccountPaymentOrder(models.Model):
                             pdate=requested_date,
                         )
                     )
-                payline.date = requested_date
                 # Group options
                 hashcode = (
                     payline.payment_line_hashcode()
@@ -391,8 +408,25 @@ class AccountPaymentOrder(models.Model):
                 )
             )
 
+    def _refresh_early_payment_discounts(self):
+        """Rebuild draft payments when their confirmed discounts are out of date."""
+        self.ensure_one()
+        lines = self.payment_line_ids
+        lines._check_early_payment_discount_residual()
+        today = fields.Date.context_today(self)
+        if not any(
+            line.currency_id.compare_amounts(
+                line.early_payment_discount,
+                line._get_early_payment_discount_amount(max(today, line.date or today)),
+            )
+            for line in lines.filtered("early_payment_discount")
+        ):
+            return
+        self.draft2open()
+
     def open2generated(self):
         self.ensure_one()
+        self._refresh_early_payment_discounts()
         payment_file_str, filename = self.generate_payment_file()
         action = {}
         if payment_file_str and filename:
