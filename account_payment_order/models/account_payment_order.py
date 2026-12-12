@@ -257,7 +257,11 @@ class AccountPaymentOrder(models.Model):
     def action_cancel(self):
         # Unreconcile and cancel payments
         self.payment_ids.filtered(lambda x: x.move_id.state == "posted").action_draft()
-        self.payment_ids.filtered(lambda x: x.state == "draft").action_cancel()
+        # A payment with an early payment discount write-off has a draft move
+        # and is "in_process" before posting
+        self.payment_ids.filtered(
+            lambda x: x.state == "draft" or x.move_id.state == "draft"
+        ).action_cancel()
         self.write({"state": "cancel"})
         return True
 

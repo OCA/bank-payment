@@ -250,6 +250,8 @@ class TestPaymentOrderEarlyDiscount(AccountTestInvoicingCommon):
         order.draft2open()
         self.assertEqual(line.amount_currency, 98.0)
         self.assertEqual(line.early_payment_discount, 2.0)
+        order.action_cancel()
+        self.assertEqual(order.payment_ids.state, "canceled")
 
     def test_line_create_wizard_discount_date(self):
         invoice = self._create_invoice()
