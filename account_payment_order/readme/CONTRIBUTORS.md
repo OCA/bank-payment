@@ -25,3 +25,5 @@
 - [Open Source Integrators](https://www.opensourceintegrators.com):
   - Ammar Officewala \<<aofficewala@opensourceintegrators.com>\>
 - Marçal Isern \<<marsal.isern@qubiq.es>\>
+- Michael Tietz (MT Software) \<<mtietz@mt-software.de>\>
+- Fabian Friedl

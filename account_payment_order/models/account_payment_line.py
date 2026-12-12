@@ -1,4 +1,5 @@
 # © 2015-2016 Akretion - Alexis de Lattre <alexis.delattre@akretion.com>
+# Copyright 2026 Michael Tietz (MT Software) <mtietz@mt-software.de>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
 from odoo import api, fields, models
@@ -47,6 +48,13 @@ class AccountPaymentLine(models.Model):
         default=lambda self: self.env.user.company_id.currency_id,
     )
     amount_currency = fields.Monetary(string="Amount", currency_field="currency_id")
+    early_payment_discount = fields.Monetary(
+        currency_field="currency_id",
+        readonly=True,
+        copy=False,
+        help="Early payment discount of the payment terms, already deducted "
+        "from the amount. It is computed when the payment order is confirmed.",
+    )
     amount_company_currency = fields.Monetary(
         compute="_compute_amount_company_currency",
         string="Amount in Company Currency",
@@ -184,6 +192,161 @@ class AccountPaymentLine(models.Model):
             raise UserError(
                 self.env._("Communication is empty on payment line %s.", self.name)
             )
+        self._check_early_payment_discount_residual()
+
+    def _check_early_payment_discount_residual(self):
+        move_types = self.env["account.move"]._early_payment_discount_move_types()
+        for line in self:
+            move_line = line.move_line_id
+            if (
+                not (
+                    line.early_payment_discount
+                    or line.order_id.payment_mode_id.early_payment_discount
+                )
+                or not move_line.discount_date
+                or move_line.move_id.move_type not in move_types
+            ):
+                continue
+            if move_line.reconciled:
+                raise UserError(
+                    self.env._(
+                        "%(move)s of payment line %(line)s is already paid. "
+                        "Remove the payment line.",
+                        line=line.name,
+                        move=move_line.move_id.display_name,
+                    )
+                )
+            if (
+                line.currency_id == move_line.currency_id
+                and line.currency_id.compare_amounts(
+                    abs(line.amount_currency + line.early_payment_discount),
+                    abs(move_line.amount_residual_currency),
+                )
+                > 0
+            ):
+                raise UserError(
+                    self.env._(
+                        "Payment line %(line)s exceeds the remaining amount of "
+                        "%(move)s. Remove the payment line and add the journal "
+                        "item again if an amount is still due.",
+                        line=line.name,
+                        move=move_line.move_id.display_name,
+                    )
+                )
+
+    def _is_eligible_for_early_payment_discount(self, date=None):
+        """Return True if the early payment discount of the journal item can be
+        applied when paying on the given date (the payment line date by default).
+        """
+        self.ensure_one()
+        return bool(
+            self.order_id.payment_mode_id.early_payment_discount
+            and self.move_line_id.display_type == "payment_term"
+            and self.move_line_id.move_id._is_eligible_for_early_payment_discount(
+                self.currency_id, date or self.date
+            )
+        )
+
+    def _get_early_payment_discount_date(self):
+        """Return the discount date of the journal item if the early payment
+        discount can still be obtained, False otherwise.
+        """
+        self.ensure_one()
+        discount_date = self.move_line_id.discount_date
+        if (
+            discount_date
+            and discount_date >= fields.Date.context_today(self)
+            and not self.currency_id.is_zero(
+                self._get_early_payment_discount_amount(discount_date)
+            )
+        ):
+            return discount_date
+        return False
+
+    def _get_early_payment_discount_amount(self, date=None):
+        """Return the discount for the full outstanding amount at the given date."""
+        self.ensure_one()
+        if not self._is_eligible_for_early_payment_discount(date):
+            return 0.0
+        move_line = self.move_line_id
+        sign = -1 if self.payment_type == "outbound" else 1
+        amount = self.amount_currency + self.early_payment_discount
+        if self.currency_id.compare_amounts(
+            amount, sign * move_line.amount_residual_currency
+        ):
+            return 0.0
+        return self.currency_id.round(
+            amount - sign * move_line.discount_amount_currency
+        )
+
+    def _apply_early_payment_discount(self):
+        """Deduct the early payment discount from the amount of the lines that
+        are paid on time. Lines whose amount was changed by the user (partial
+        payments) are left untouched.
+        """
+        for line in self:
+            if line.early_payment_discount:
+                continue
+            discount = line._get_early_payment_discount_amount()
+            if line.currency_id.is_zero(discount):
+                continue
+            line.write(
+                {
+                    "amount_currency": line.amount_currency - discount,
+                    "early_payment_discount": discount,
+                }
+            )
+
+    def _remove_early_payment_discount(self):
+        for line in self.filtered("early_payment_discount"):
+            line.write(
+                {
+                    "amount_currency": line.amount_currency
+                    + line.early_payment_discount,
+                    "early_payment_discount": 0.0,
+                }
+            )
+
+    def _prepare_early_payment_discount_write_off_vals(self, date):
+        """Return the write-off line values booking the early payment discounts
+        of the lines on the account payment, the same way as the register payment
+        wizard does.
+        """
+        epd_lines = self.filtered("early_payment_discount")
+        if not epd_lines:
+            return []
+        company = self.order_id.company_id
+        currency = self.currency_id
+        epd_aml_values_list = []
+        for line in epd_lines:
+            move_line = line.move_line_id
+            epd_aml_values_list.append(
+                {
+                    "aml": move_line,
+                    "amount_currency": -move_line.amount_residual_currency,
+                    "balance": currency._convert(
+                        -move_line.amount_residual_currency,
+                        company.currency_id,
+                        company,
+                        date,
+                    ),
+                }
+            )
+        sign = -1 if self.order_id.payment_type == "outbound" else 1
+        open_balance = currency._convert(
+            sign * sum(epd_lines.mapped("early_payment_discount")),
+            company.currency_id,
+            company,
+            date,
+        )
+        early_payment_values = self.env[
+            "account.move"
+        ]._get_invoice_counterpart_amls_for_early_payment_discount(
+            epd_aml_values_list, open_balance
+        )
+        return [
+            vals for vals_list in early_payment_values.values() for vals in vals_list
+        ]
 
     def _prepare_account_payment_vals(self):
         """Prepare the dictionary to create an account payment record from a set of
@@ -238,6 +401,11 @@ class AccountPaymentLine(models.Model):
                 vals["destination_account_id"] = (
                     self.partner_id.property_account_payable_id.id
                 )
+        write_off_line_vals = self._prepare_early_payment_discount_write_off_vals(
+            vals["date"]
+        )
+        if write_off_line_vals:
+            vals["write_off_line_vals"] = write_off_line_vals
         return vals
 
     def action_open_business_doc(self):
