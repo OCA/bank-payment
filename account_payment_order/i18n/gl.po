@@ -9,229 +9,279 @@ msgstr ""
 "Project-Id-Version: Odoo Server 11.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-11-23 03:38+0000\n"
-"PO-Revision-Date: 2017-11-23 03:38+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2017\n"
+"PO-Revision-Date: 2026-12-14 17:46+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_move.py:0
+#, fuzzy
 msgid ""
 "%(count)d payment lines added to the existing draft payment order <a href=# "
 "data-oe-model=account.payment.order data-oe-id=%(order_id)d>%(name)s</a>."
 msgstr ""
+"%(count)d liñas de pagamento engadidas á orde existente <a href=# data-oe-"
+"model=account.payment.order data-oe-id=%(order_id)d>%(name)s</a>."
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_move.py:0
+#, fuzzy
 msgid ""
 "%(count)d payment lines added to the new draft payment order <a href=# data-"
 "oe-model=account.payment.order data-oe-id=%(order_id)d>%(name)s</a>, which "
 "has been automatically created."
 msgstr ""
+"%(count)d liñas de pagamento engadidas á nova orde <a href=# data-oe-"
+"model=account.payment.order data-oe-id=%(order_id)d>%(name)s</a>, que foi "
+"creada automaticamente."
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.print_account_payment_order_document
+#, fuzzy
 msgid "<strong>Company Currency:</strong>"
-msgstr ""
+msgstr "<strong>Moeda da empresa:</strong>"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.print_account_payment_order_document
+#, fuzzy
 msgid "<strong>Execution:</strong>"
-msgstr ""
+msgstr "<strong>Execución:</strong>"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.print_account_payment_order_document
+#, fuzzy
 msgid "<strong>Payment Type:</strong>"
-msgstr ""
+msgstr "<strong>Tipo de pagamento:</strong>"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.print_account_payment_order_document
+#, fuzzy
 msgid "<strong>Reference</strong>"
-msgstr ""
+msgstr "<strong>Referencia</strong>"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.print_account_payment_order_document
+#, fuzzy
 msgid "<strong>Total</strong>"
-msgstr ""
+msgstr "<strong>Total</strong>"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.print_account_payment_order_document
+#, fuzzy
 msgid "<strong>Used Account:</strong>"
-msgstr ""
+msgstr "<strong>Conta usada:</strong>"
 
 #. module: account_payment_order
 #: model:ir.model.constraint,message:account_payment_order.constraint_account_payment_line_name_company_unique
+#, fuzzy
 msgid "A payment line already exists with this reference in the same company!"
-msgstr ""
+msgstr "Xa existe unha liña de pagamento con esta referencia na mesma empresa!"
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/res_bank.py:0
+#, fuzzy
 msgid ""
 "A valid BIC contains 8 or 11 characters. The BIC '%(bic)s' contains %(num)d "
 "characters, so it is not valid."
 msgstr ""
+"Un BIC válido contén 8 ou 11 caracteres. O BIC '%(bic)s' contén %(num)d "
+"caracteres, polo que non é válido."
 
 #. module: account_payment_order
 #: model:res.groups,name:account_payment_order.group_account_payment
+#, fuzzy
 msgid "Accounting / Payments"
-msgstr ""
+msgstr "Contabilidade / Pagamentos"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_payment_line__bank_account_required
+#, fuzzy
 msgid ""
 "Activate this option if this payment method requires you to know the bank "
 "account number of your customer or supplier."
 msgstr ""
+"Active esta opción se este método de pagamento require que informe o número "
+"de conta bancaria do seu cliente ou provedor."
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__activity_ids
+#, fuzzy
 msgid "Activities"
-msgstr ""
+msgstr "Actividades"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__activity_exception_decoration
+#, fuzzy
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Indicador de excepción de actividade"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__activity_state
+#, fuzzy
 msgid "Activity State"
-msgstr ""
+msgstr "Estado da actividade"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__activity_type_icon
+#, fuzzy
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Icona do tipo de actividade"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_line_create_form
+#, fuzzy
 msgid "Add All Move Lines"
-msgstr ""
+msgstr "Engadir todos os apuntamentos contables"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.view_move_form
+#, fuzzy
 msgid "Add to Debit Order"
-msgstr ""
+msgstr "Engadir á orde de cobranza"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.view_move_form
+#, fuzzy
 msgid "Add to Payment Order"
-msgstr ""
+msgstr "Engadir á orde de pagamento"
 
 #. module: account_payment_order
 #: model:ir.actions.act_window,name:account_payment_order.account_invoice_create_account_payment_line_action
 #: model_terms:ir.ui.view,arch_db:account_payment_order.view_invoice_tree
+#, fuzzy
 msgid "Add to Payment/Debit Order"
-msgstr ""
+msgstr "Engadir á orde de pagamento/cobranza"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_line_create__target_move__all
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_mode__default_target_move__all
+#, fuzzy
 msgid "All Entries"
-msgstr ""
+msgstr "Todos os asentos"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_line_create__target_move__posted
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_mode__default_target_move__posted
+#, fuzzy
 msgid "All Posted Entries"
-msgstr ""
+msgstr "Todos os asentos publicados"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__allowed_journal_ids
+#, fuzzy
 msgid "Allowed journals"
-msgstr ""
+msgstr "Diarios permitidos"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__amount_currency
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_line_tree
 #: model_terms:ir.ui.view,arch_db:account_payment_order.print_account_payment_order_document
+#, fuzzy
 msgid "Amount"
-msgstr ""
+msgstr "Importe"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__amount_company_currency
+#, fuzzy
 msgid "Amount in Company Currency"
-msgstr ""
+msgstr "Importe en moeda da compañía"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_line_create__payment_mode__any
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_mode__default_payment_mode__any
+#, fuzzy
 msgid "Any"
-msgstr ""
+msgstr "Calquera"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.view_attachment_simplified_form
+#, fuzzy
 msgid "Attachments"
-msgstr ""
+msgstr "Anexos"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_form
+#, fuzzy
 msgid "Back to Draft"
-msgstr ""
+msgstr "Devolver a borrador"
 
 #. module: account_payment_order
 #: model:ir.model,name:account_payment_order.model_res_bank
+#, fuzzy
 msgid "Bank"
-msgstr ""
+msgstr "Banco"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.print_account_payment_order_document
+#, fuzzy
 msgid "Bank Account"
-msgstr ""
+msgstr "Conta bancaria"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__bank_account_required
+#, fuzzy
 msgid "Bank Account Required"
-msgstr ""
+msgstr "Conta bancaria requirida"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__partner_bank_acc_type
+#, fuzzy
 msgid "Bank Account Type"
-msgstr ""
+msgstr "Tipo de conta bancaria"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__journal_id
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_search
+#, fuzzy
 msgid "Bank Journal"
-msgstr ""
+msgstr "Diario do banco"
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_move_line__partner_bank_id
+#, fuzzy
 msgid "Bank account on which we should pay the supplier"
-msgstr ""
+msgstr "Conta bancaria na que debemos pagar ao provedor"
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_payment_line__partner_bank_acc_type
+#, fuzzy
 msgid ""
 "Bank account type: Normal or IBAN. Inferred from the bank account number."
 msgstr ""
+"Tipo de conta bancaria: Normal ou IBAN. Infírese do número de conta bancaria."
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_line_create__due_on__<=
+#, fuzzy
 msgid "Before or equal"
-msgstr ""
+msgstr "Antes ou igual"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_line_create__due_on__between
+#, fuzzy
 msgid "Between"
-msgstr ""
+msgstr "Entre"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_order__state__cancel
@@ -243,79 +293,97 @@ msgstr "Cancelar"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_form
+#, fuzzy
 msgid "Cancel Payments"
-msgstr ""
+msgstr "Cancelar pagos"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_line_create_form
+#, fuzzy
 msgid ""
 "Click on Add All Move Lines to auto-select the move lines matching the above "
 "criteria or click on Add an item to manually select the move lines filtered "
 "by the above criteria."
 msgstr ""
+"Pulse en \"Engadir todos os apuntamentos\" para seleccionar automaticamente "
+"os apuntamentos que coincidan cos criterios anteriores ou pulse en \"Engadir "
+"un elemento\" para seleccionar manualmente as liñas filtradas polos "
+"criterios anteriores."
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__communication
+#, fuzzy
 msgid "Communication"
-msgstr ""
+msgstr "Comunicación"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__communication_type
+#, fuzzy
 msgid "Communication Type"
-msgstr ""
+msgstr "Tipo de comunicación"
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_payment_line.py:0
+#, fuzzy
 msgid "Communication is empty on payment line %s."
-msgstr ""
+msgstr "A comunicación está baleira na liña de pago %s."
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__company_id
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__company_partner_bank_id
+#, fuzzy
 msgid "Company Bank Account"
-msgstr ""
+msgstr "Conta bancaria da empresa"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_form
+#, fuzzy
 msgid "Confirm Payments"
-msgstr ""
+msgstr "Confirmar pagos"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_order__state__open
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_search
+#, fuzzy
 msgid "Confirmed"
-msgstr ""
+msgstr "Confirmado"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_invoice_payment_line_multi_form
+#, fuzzy
 msgid "Create"
-msgstr ""
+msgstr "Crear"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_form
+#, fuzzy
 msgid "Create Payment Lines from Journal Items"
-msgstr ""
+msgstr "Importar apuntamentos contables"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_line_create_form
+#, fuzzy
 msgid "Create Transactions"
-msgstr ""
+msgstr "Crear transaccións"
 
 #. module: account_payment_order
 #: model:ir.actions.act_window,name:account_payment_order.account_payment_line_create_action
+#, fuzzy
 msgid "Create Transactions from Move Lines"
-msgstr ""
+msgstr "Crear transaccións dos apuntamentos"
 
 #. module: account_payment_order
 #: model:ir.model,name:account_payment_order.model_account_invoice_payment_line_multi
+#, fuzzy
 msgid "Create payment lines from invoice tree view"
-msgstr ""
+msgstr "Crear liñas de pago desde a factura"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_invoice_payment_line_multi__create_uid
@@ -340,39 +408,46 @@ msgstr "Creado en"
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__company_currency_id
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__company_currency_id
 #: model_terms:ir.ui.view,arch_db:account_payment_order.print_account_payment_order_document
+#, fuzzy
 msgid "Currency"
-msgstr ""
+msgstr "Moeda"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__currency_id
+#, fuzzy
 msgid "Currency of the Payment Transaction"
-msgstr ""
+msgstr "Moeda da transacción de pago"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.print_account_payment_order_document
+#, fuzzy
 msgid "Debit Order"
-msgstr ""
+msgstr "Ordes de cobro"
 
 #. module: account_payment_order
 #: model:ir.actions.act_window,name:account_payment_order.account_payment_order_inbound_action
 #: model:ir.ui.menu,name:account_payment_order.account_payment_order_inbound_menu
+#, fuzzy
 msgid "Debit Orders"
-msgstr ""
+msgstr "Ordes de cobro"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_mode__default_date_prefered
+#, fuzzy
 msgid "Default Payment Execution Date"
-msgstr ""
+msgstr "Data de execución do pagamento predeterminada"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__description
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_mode__no_debit_before_maturity
+#, fuzzy
 msgid "Disallow Debit Before Maturity Date"
-msgstr ""
+msgstr "Non permitir o débito antes da data de vencemento"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_invoice_payment_line_multi__display_name
@@ -380,106 +455,127 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line_create__display_name
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__display_name
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_update__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_order__state__draft
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_search
+#, fuzzy
 msgid "Draft"
-msgstr ""
+msgstr "Borrador"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_mode__default_date_type__due
+#, fuzzy
 msgid "Due"
-msgstr ""
+msgstr "Adeudado"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__ml_maturity_date
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_line_create__date_type__due
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_mode__default_date_prefered__due
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_order__date_prefered__due
+#, fuzzy
 msgid "Due Date"
-msgstr ""
+msgstr "Data de vencemento"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line_create__due_on
+#, fuzzy
 msgid "Due on"
-msgstr ""
+msgstr "Vence o"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_line_create__due_on__=
+#, fuzzy
 msgid "Equal"
-msgstr ""
+msgstr "Igual"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_order__state__generated
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_search
+#, fuzzy
 msgid "File Generated"
-msgstr ""
+msgstr "Ficheiro xerado"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__date_generated
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_search
+#, fuzzy
 msgid "File Generation Date"
-msgstr ""
+msgstr "Data de xeración do ficheiro"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_form
+#, fuzzy
 msgid "File Successfully Uploaded"
-msgstr ""
+msgstr "Ficheiro subido satisfactoriamente"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__date_uploaded
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_search
+#, fuzzy
 msgid "File Upload Date"
-msgstr ""
+msgstr "Data de subida do ficheiro"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_order__state__uploaded
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_search
+#, fuzzy
 msgid "File Uploaded"
-msgstr ""
+msgstr "Ficheiro subido"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line_create__filter_date
+#, fuzzy
 msgid "Filter Date"
-msgstr ""
+msgstr "Data de filtro"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line_create__filter_date_end
+#, fuzzy
 msgid "Filter Date End"
-msgstr ""
+msgstr "Data de fin do filtro"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_mode__default_date_prefered__fixed
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_order__date_prefered__fixed
+#, fuzzy
 msgid "Fixed Date"
-msgstr ""
+msgstr "Data fixa"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_payment_order__activity_type_icon
+#, fuzzy
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Icona de Font Awesome p. ex. fa-tasks"
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_payment_line_create__filter_date_end
+#, fuzzy
 msgid ""
 "For 'Due on' 'Between', date between 'Filter Date' and 'Filter Date End'"
 msgstr ""
+"Para 'Vencemento' 'Entre', a data entre 'Data de filtro' e 'Data de fin do "
+"filtro'"
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_payment_order__bank_account_link
+#, fuzzy
 msgid ""
 "For payment modes that are always attached to the same bank account of your "
 "company (such as wire transfer from customers or SEPA direct debit from "
@@ -489,46 +585,61 @@ msgid ""
 "will select the bank account on the payment order. If your company only has "
 "one bank account, you should always select 'Fixed'."
 msgstr ""
+"Para os modos de pagamento que sempre estarán asociados á mesma conta "
+"bancaria da empresa (como as transferencias bancarias de clientes ou os "
+"débitos directos SEPA de provedores), seleccione 'Fixo\". Para os modos de "
+"pagamento nos que pode cambiar a conta bancaria (como o débito directo de "
+"clientes ou as transferencias de provedores), seleccione 'Variable', o que "
+"significa que poderá seleccionar a conta bancaria na orde de pagamento. Se a "
+"súa empresa só ten unha conta bancaria, debería seleccionar sempre 'Fixo'."
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_line__communication_type__normal
+#, fuzzy
 msgid "Free"
-msgstr ""
+msgstr "Gratis"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_move__reference_type__none
+#, fuzzy
 msgid "Free Reference"
-msgstr ""
+msgstr "Referencia libre"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_form
+#, fuzzy
 msgid "Generate Payment File"
-msgstr ""
+msgstr "Xerar ficheiro de pago"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.view_attachment_simplified_form
+#, fuzzy
 msgid "Generated File"
-msgstr ""
+msgstr "Ficheiro xerado"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__generated_user_id
+#, fuzzy
 msgid "Generated by"
-msgstr ""
+msgstr "Xerado por"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_search
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_mode__group_lines
+#, fuzzy
 msgid "Group Transactions in Payment Orders"
-msgstr ""
+msgstr "Agrupar transaccións nas ordes de pago"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_invoice_payment_line_multi__id
@@ -541,26 +652,31 @@ msgstr "ID"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__activity_exception_icon
+#, fuzzy
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_payment_order__activity_exception_icon
+#, fuzzy
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Icona para indicar unha actividade de excepción."
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_payment_order__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_payment_order__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_payment_mode__group_lines
+#, fuzzy
 msgid ""
 "If this mark is checked, the transaction lines of the payment order will be "
 "grouped upon confirmation of the payment order.The grouping will be done "
@@ -572,73 +688,98 @@ msgid ""
 "and if the 'Communication Type' is 'Free'\n"
 "(other modules can set additional fields to restrict the grouping.)"
 msgstr ""
+"Se esta caixa está marcada, as liñas de transaccións da orde de pago "
+"agruparanse ao confirmar esta. A agrupación realizarase só se coinciden os "
+"seguintes campos:\n"
+"* Contacto\n"
+"* Moeda\n"
+"* Conta bancaria de destino\n"
+"* Data de pagamento\n"
+"e se o 'Tipo de comunicación' é 'Libre'\n"
+"(outros módulos poden establecer campos adicionais para restrinxir a "
+"agrupación)"
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_payment_mode__no_debit_before_maturity
+#, fuzzy
 msgid ""
 "If you activate this option on an Inbound payment mode, you will have an "
 "error message when you confirm a debit order that has a payment line with a "
 "payment date before the maturity date."
 msgstr ""
+"Se activa esta opción nun modo de pagamento entrante, obterá unha mensaxe de "
+"erro cando confirme unha orde de débito que teña unha liña de pagamento "
+"cunha data de pagamento anterior á data de vencemento."
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_mode__default_date_prefered__now
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_order__date_prefered__now
+#, fuzzy
 msgid "Immediately"
-msgstr ""
+msgstr "Inmediatamente"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_order__payment_type__inbound
+#, fuzzy
 msgid "Inbound"
-msgstr ""
+msgstr "Entrante"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.print_account_payment_order_document
+#, fuzzy
 msgid "Invoice Ref"
-msgstr ""
+msgstr "Referencia de factura"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__move_ids
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_form
+#, fuzzy
 msgid "Journal Entries"
-msgstr ""
+msgstr "Asentos contables"
 
 #. module: account_payment_order
 #: model:ir.model,name:account_payment_order.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: account_payment_order
 #: model:ir.model,name:account_payment_order.model_account_move_line
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__move_line_id
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line_create__journal_ids
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_mode__default_journal_ids
+#, fuzzy
 msgid "Journals Filter"
-msgstr ""
+msgstr "Filtro de diarios"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_line_create_form
+#, fuzzy
 msgid "Keep empty for using all journals"
-msgstr ""
+msgstr "Deixar baleiro para usar todos os diarios"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_line_create_form
+#, fuzzy
 msgid "Keep empty to use all partners"
-msgstr ""
+msgstr "Manter baleiro para usar todos os contactos"
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_payment_line__communication
+#, fuzzy
 msgid "Label of the payment that will be seen by the destinee"
-msgstr ""
+msgstr "Etiqueta do pagamento que verá o destinatario"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_invoice_payment_line_multi__write_uid
@@ -660,261 +801,314 @@ msgstr "Última actualización en"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__bank_account_link
+#, fuzzy
 msgid "Link to Bank Account"
-msgstr ""
+msgstr "Ligazón á conta bancaria"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line_create__invoice
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_mode__default_invoice
+#, fuzzy
 msgid "Linked to an Invoice or Refund"
-msgstr ""
+msgstr "Vinculado a unha factura ou factura rectificativa"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_payment_order.py:0
+#, fuzzy
 msgid "Missing Bank Journal on payment order %s."
-msgstr ""
+msgstr "Non se estableceu o diario de banco na orde %s."
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_payment_line.py:0
+#, fuzzy
 msgid "Missing Partner Bank Account on payment line %s"
-msgstr ""
+msgstr "Non se estableceu a conta bancaria na liña de pago %s"
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_payment_order.py:0
+#, fuzzy
 msgid "Missing bank account on bank journal '%s'."
-msgstr ""
+msgstr "Falta a conta bancaria para o diario de banco '%s'."
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_mode__default_date_type__move
+#, fuzzy
 msgid "Move"
-msgstr ""
+msgstr "Asento"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_line_create__date_type__move
+#, fuzzy
 msgid "Move Date"
-msgstr ""
+msgstr "Data do asento"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line_create__move_line_domain
+#, fuzzy
 msgid "Move Line Domain"
-msgstr ""
+msgstr "Dominio das liñas de asento"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line_create__move_line_ids
+#, fuzzy
 msgid "Move Lines"
-msgstr ""
+msgstr "Liñas de movemento"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__my_activity_date_deadline
+#, fuzzy
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Data límite da miña actividade"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_search
+#, fuzzy
 msgid "Name or Description"
-msgstr ""
+msgstr "Nome ou descrición"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__activity_date_deadline
+#, fuzzy
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Data límite da seguinte actividade"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__activity_summary
+#, fuzzy
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Resumo da seguinte actividade"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__activity_type_id
+#, fuzzy
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipo da seguinte actividade"
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_move.py:0
+#, fuzzy
 msgid ""
 "No Payment Line created for invoice %s because its payment mode is not "
 "intended for payment orders."
 msgstr ""
+"Non se creou ningunha liña de pagamento para a factura %s porque o seu modo "
+"de pagamento non está previsto para ordes de pagamento."
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_move.py:0
+#, fuzzy
 msgid "No Payment Mode on invoice %s"
-msgstr ""
+msgstr "Non hai modo de pagamento na factura %s"
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_payment_order.py:0
+#, fuzzy
 msgid ""
 "No handler for this payment method. Maybe you haven't installed the related "
 "Odoo module."
 msgstr ""
+"Non hai ningún xestor para este método de pagamento. Pode que non teña "
+"instalado o módulo de Odoo correspondente."
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_move.py:0
+#, fuzzy
 msgid "No pending AR/AP lines to add on %s"
-msgstr ""
+msgstr "Non hai liñas pendentes de contas a cobrar/a pagar que engadir en %s"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__name
+#, fuzzy
 msgid "Number"
-msgstr ""
+msgstr "Número"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__move_count
+#, fuzzy
 msgid "Number of Journal Entries"
-msgstr ""
+msgstr "Número de asentos contables"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__payment_count
+#, fuzzy
 msgid "Number of Payment Transactions"
-msgstr ""
+msgstr "Número de transaccións de pagamento"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_payment_order__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_payment_order__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_payment_order.py:0
+#, fuzzy
 msgid ""
 "On payment order %(porder)s, the Payment Execution Date is in the past "
 "(%(exedate)s)."
 msgstr ""
+"Na orde de pagamento %(porder)s, a data de execución do pagamento xa pasou (%"
+"(exedate)s)."
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_method__payment_order_only
+#, fuzzy
 msgid "Only for payment orders"
-msgstr ""
+msgstr "Só para ordes de pagamento"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_mode_form
+#, fuzzy
 msgid "Options for Payment Orders"
-msgstr ""
+msgstr "Opcións para as ordes de pagamento"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_order__payment_type__outbound
+#, fuzzy
 msgid "Outbound"
-msgstr ""
+msgstr "Saínte"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__partner_id
 #: model_terms:ir.ui.view,arch_db:account_payment_order.print_account_payment_order_document
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_move_line__partner_bank_id
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__partner_bank_id
+#, fuzzy
 msgid "Partner Bank Account"
-msgstr ""
+msgstr "Conta bancaria do contacto"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line_create__partner_ids
+#, fuzzy
 msgid "Partners"
-msgstr ""
+msgstr "Contactos"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__date
+#, fuzzy
 msgid "Payment Date"
-msgstr ""
+msgstr "Data de pagamento"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__date_scheduled
+#, fuzzy
 msgid "Payment Execution Date"
-msgstr ""
+msgstr "Data de execución do pagamento"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__date_prefered
+#, fuzzy
 msgid "Payment Execution Date Type"
-msgstr ""
+msgstr "Tipo de data de execución do pagamento"
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_payment_order.py:0
+#, fuzzy
 msgid "Payment File"
-msgstr ""
+msgstr "Ficheiro de remesa"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment__payment_line_ids
+#, fuzzy
 msgid "Payment Line"
-msgstr ""
+msgstr "Liña de pagamento"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_bank_statement_line__payment_line_count
 #: model:ir.model.fields,field_description:account_payment_order.field_account_move__payment_line_count
+#, fuzzy
 msgid "Payment Line Count"
-msgstr ""
+msgstr "Número de liñas de pagamento"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment__payment_line_date
+#, fuzzy
 msgid "Payment Line Date"
-msgstr ""
+msgstr "Data da liña de pagamento"
 
 #. module: account_payment_order
 #: model:ir.actions.act_window,name:account_payment_order.account_payment_line_action
 #: model:ir.model,name:account_payment_order.model_account_payment_line
 #: model_terms:ir.ui.view,arch_db:account_payment_order.view_move_form
+#, fuzzy
 msgid "Payment Lines"
-msgstr ""
+msgstr "Liñas de pagamento"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__payment_method_id
+#, fuzzy
 msgid "Payment Method"
-msgstr ""
+msgstr "Método de pagamento"
 
 #. module: account_payment_order
 #: model:ir.model,name:account_payment_order.model_account_payment_method
+#, fuzzy
 msgid "Payment Methods"
-msgstr ""
+msgstr "Métodos de pagamento"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line_create__payment_mode
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__payment_mode_id
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_search
+#, fuzzy
 msgid "Payment Mode"
-msgstr ""
+msgstr "Modo de pagamento"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_mode__default_payment_mode
+#, fuzzy
 msgid "Payment Mode on Invoice"
-msgstr ""
+msgstr "Modo de pagamento na factura"
 
 #. module: account_payment_order
 #: model:ir.model,name:account_payment_order.model_account_payment_mode
+#, fuzzy
 msgid "Payment Modes"
-msgstr ""
+msgstr "Modos de pagamento"
 
 #. module: account_payment_order
 #: model:ir.actions.report,name:account_payment_order.action_print_payment_order
@@ -925,273 +1119,336 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__order_id
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line_create__order_id
 #: model_terms:ir.ui.view,arch_db:account_payment_order.print_account_payment_order_document
+#, fuzzy
 msgid "Payment Order"
-msgstr ""
+msgstr "Orde de pagamento"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.view_move_form
+#, fuzzy
 msgid "Payment Order Lines"
-msgstr ""
+msgstr "Liñas de orde de pagamento"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_bank_statement_line__payment_order_ok
 #: model:ir.model.fields,field_description:account_payment_order.field_account_move__payment_order_ok
+#, fuzzy
 msgid "Payment Order Ok"
-msgstr ""
+msgstr "Orde de pagamento correcta"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment__order_state
+#, fuzzy
 msgid "Payment Order State"
-msgstr ""
+msgstr "Estado da orde de pagamento"
 
 #. module: account_payment_order
 #: model:ir.actions.act_window,name:account_payment_order.account_payment_order_outbound_action
 #: model:ir.ui.menu,name:account_payment_order.account_payment_order_outbound_menu
+#, fuzzy
 msgid "Payment Orders"
-msgstr ""
+msgstr "Ordes de pagamento"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__name
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_update__payment_reference
+#, fuzzy
 msgid "Payment Reference"
-msgstr ""
+msgstr "Referencia de pagamento"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_line_form
+#, fuzzy
 msgid "Payment Transaction"
-msgstr ""
+msgstr "Transacción de pagamento"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__payment_ids
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_form
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_tree
+#, fuzzy
 msgid "Payment Transactions"
-msgstr ""
+msgstr "Transaccións de pagamento"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__payment_type
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__payment_type
+#, fuzzy
 msgid "Payment Type"
-msgstr ""
+msgstr "Tipo de pagamento"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_move_line__payment_line_ids
+#, fuzzy
 msgid "Payment lines"
-msgstr ""
+msgstr "Liñas de pagamento"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__payment_ids
+#, fuzzy
 msgid "Payment transaction"
-msgstr ""
+msgstr "Transacción de pagamento"
 
 #. module: account_payment_order
 #: model:ir.model,name:account_payment_order.model_account_payment
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_form
+#, fuzzy
 msgid "Payments"
-msgstr ""
+msgstr "Pagamentos"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_bank_statement_line__reference_type
 #: model:ir.model.fields,field_description:account_payment_order.field_account_move__reference_type
+#, fuzzy
 msgid "Reference Type"
-msgstr ""
+msgstr "Tipo de referencia"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__activity_user_id
+#, fuzzy
 msgid "Responsible User"
-msgstr ""
+msgstr "Usuario responsable"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_line_create__payment_mode__same
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_mode__default_payment_mode__same
+#, fuzzy
 msgid "Same"
-msgstr ""
+msgstr "Igual"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_line_create__payment_mode__same_or_null
+#, fuzzy
 msgid "Same or Empty"
-msgstr ""
+msgstr "Igual ou baleiro"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_mode__default_payment_mode__same_or_null
+#, fuzzy
 msgid "Same or empty"
-msgstr ""
+msgstr "Igual ou baleiro"
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/wizard/account_payment_line_create.py:0
+#, fuzzy
 msgid "Select Move Lines to Create Transactions"
-msgstr ""
+msgstr "Seleccione apuntamentos para crear transaccións"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_mode_form
+#, fuzzy
 msgid "Select Move Lines to Pay - Default Values"
-msgstr ""
+msgstr "Selección dos apuntamentos - Valores predeterminados"
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_payment_order__date_scheduled
+#, fuzzy
 msgid ""
 "Select a requested date of execution if you selected 'Due Date' as the "
 "Payment Execution Date Type."
 msgstr ""
+"Seleccione unha data solicitada de execución se seleccionou 'Data de "
+"vencemento' como o tipo de data de execución do pagamento."
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_mode__payment_order_ok
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_mode_search
+#, fuzzy
 msgid "Selectable in Payment Orders"
-msgstr ""
+msgstr "Seleccionable nas ordes de pagamento"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_line_create_form
+#, fuzzy
 msgid "Selected Move Lines to Create Transactions"
-msgstr ""
+msgstr "Apuntamentos seleccionados para crear transaccións"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line__state
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_search
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__state
+#, fuzzy
 msgid "Status"
-msgstr ""
+msgstr "Estado"
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_payment_order__activity_state
+#, fuzzy
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Estado baseado en actividades\n"
+"Vencida: a data límite xa pasou\n"
+"Hoxe: a data límite é hoxe\n"
+"Planificada: actividades futuras."
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_payment_line__communication_type__structured
+#, fuzzy
 msgid "Structured"
-msgstr ""
+msgstr "Estruturado"
 
 #. module: account_payment_order
 #: model:ir.model.fields.selection,name:account_payment_order.selection__account_move__reference_type__structured
+#, fuzzy
 msgid "Structured Reference"
-msgstr ""
+msgstr "Referencia estruturada"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line_create__target_move
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_mode__default_target_move
+#, fuzzy
 msgid "Target Moves"
-msgstr ""
+msgstr "Movementos destino"
 
 #. module: account_payment_order
 #: model:ir.model,name:account_payment_order.model_report_account_payment_order_print_account_payment_order_main
+#, fuzzy
 msgid "Technical model for printing payment order"
-msgstr ""
+msgstr "Modelo técnico para imprimir a orde de pagamento"
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_payment_order.py:0
+#, fuzzy
 msgid ""
 "The amount for Partner '%(partner)s' is negative or null (%(amount).2f) !"
 msgstr ""
+"A cantidade para o contacto '%(partner)s' é negativa ou nula (%(amount).2f)!"
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_move.py:0
+#, fuzzy
 msgid ""
 "The invoice %(move)s is already added in the payment order(s) %(order)s."
-msgstr ""
+msgstr "A factura %(move)s xa está engadida nas ordes de pagamento %(order)s."
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_move.py:0
+#, fuzzy
 msgid "The invoice %s is not in Posted state"
-msgstr ""
+msgstr "A factura %s non está en estado publicado"
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_payment_order.py:0
+#, fuzzy
 msgid ""
 "The payment mode '%(pmode)s' has the option 'Disallow Debit Before Maturity "
 "Date'. The payment line %(pline)s has a maturity date %(mdate)s which is "
 "after the computed payment date %(pdate)s."
 msgstr ""
+"O modo de pagamento '%(pmode)s' ten a opción 'Non permitir débito antes da "
+"data de vencemento'. A liña de pagamento %(pline)s ten unha data de "
+"vencemento %(mdate)s que é posterior á data de pagamento calculada %(pdate)s."
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_payment_order.py:0
+#, fuzzy
 msgid ""
 "The payment type (%(ptype)s) is not the same as the payment type of the "
 "payment mode (%(pmode)s)"
 msgstr ""
+"O tipo de pagamento (%(ptype)s) non é o mesmo que o tipo de pagamento do "
+"modo de pagamento (%(pmode)s)"
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_payment_order.py:0
+#, fuzzy
 msgid "There are no transactions on payment order %s."
-msgstr ""
+msgstr "Non hai transaccións na orde de pagamento %s."
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_payment_order.py:0
+#, fuzzy
 msgid "There's at least one validation error:\n"
-msgstr ""
+msgstr "Hai polo menos un erro de validación:\n"
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_payment_line__ml_maturity_date
+#, fuzzy
 msgid ""
 "This field is used for payable and receivable journal entries. You can put "
 "the limit date for the payment of this line."
 msgstr ""
+"Este campo utilízase nos asentos contables a pagar e a cobrar. Pode "
+"establecer a data límite para o pagamento desta liña."
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_payment_method__payment_order_only
+#, fuzzy
 msgid ""
 "This option helps enforcing the use of payment orders for some payment "
 "methods."
 msgstr ""
+"Esta opción axuda a facer cumprir o uso de ordes de pagamento para algúns "
+"métodos de pagamento."
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_invoice_payment_line_multi_form
+#, fuzzy
 msgid "This wizard will create payment lines for the selected invoices:"
 msgstr ""
+"Este asistente creará as liñas de pagamento para as facturas seleccionadas:"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.print_account_payment_order_document
+#, fuzzy
 msgid "Total (Currency)"
-msgstr ""
+msgstr "Total (moeda)"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__total_company_currency
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_tree
+#, fuzzy
 msgid "Total Company Currency"
-msgstr ""
+msgstr "Total na moeda da empresa"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_line_create_form
+#, fuzzy
 msgid "Total Residual"
-msgstr ""
+msgstr "Total residual"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_line_tree
+#, fuzzy
 msgid "Total amount"
-msgstr ""
+msgstr "Importe total"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__payment_line_ids
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_order_form
+#, fuzzy
 msgid "Transactions"
-msgstr ""
+msgstr "Transaccións"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_line_create__date_type
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_mode__default_date_type
+#, fuzzy
 msgid "Type of Date Filter"
-msgstr ""
+msgstr "Filtro de tipo de data"
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_payment_order__activity_exception_decoration
+#, fuzzy
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipo de actividade de excepción no rexistro."
 
 #. module: account_payment_order
 #. odoo-python
@@ -1199,55 +1456,71 @@ msgstr ""
 #: model:ir.model,name:account_payment_order.model_account_payment_update
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_update_view_form
 #: model_terms:ir.ui.view,arch_db:account_payment_order.view_account_payment_tree_payment_order
+#, fuzzy
 msgid "Update Payment Reference"
-msgstr ""
+msgstr "Actualizar referencia de pagamento"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.print_account_payment_order_document
+#, fuzzy
 msgid "Value Date"
-msgstr ""
+msgstr "Data valor"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_payment_line_tree
+#, fuzzy
 msgid "View"
-msgstr ""
+msgstr "Vista"
 
 #. module: account_payment_order
 #: model:ir.model.fields,field_description:account_payment_order.field_account_payment_order__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: account_payment_order
 #: model:ir.model.fields,help:account_payment_order.field_account_payment_order__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: account_payment_order
 #: model:ir.model,name:account_payment_order.model_account_payment_line_create
+#, fuzzy
 msgid "Wizard to create payment lines"
-msgstr ""
+msgstr "Asistente para crear liñas de pagamento"
 
 #. module: account_payment_order
 #. odoo-python
 #: code:addons/account_payment_order/models/account_payment_order.py:0
+#, fuzzy
 msgid ""
 "You cannot delete an uploaded payment order. You can cancel it in order to "
 "do so."
 msgstr ""
+"Non pode eliminar unha orde de pagamento subida. Pode cancelar a orde para "
+"facelo."
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_invoice_payment_line_multi_form
+#, fuzzy
 msgid ""
 "if there are existing draft payment orders for the payment modes of the "
 "invoices, the payment lines will be added to those payment orders"
 msgstr ""
+"Se hai ordes de pagamento en borrador existentes para os modos de pagamento "
+"das facturas, as liñas de pagamento engadiranse a elas"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.view_attachment_simplified_form
+#, fuzzy
 msgid "on"
-msgstr ""
+msgstr "o"
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.account_invoice_payment_line_multi_form
+#, fuzzy
 msgid "otherwise, new payment orders will be created (one per payment mode)."
 msgstr ""
+"En caso contrario, crearanse novas ordes de pagamento (unha por cada modo de "
+"pagamento)."
