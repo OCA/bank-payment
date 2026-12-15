@@ -6,339 +6,415 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_banking_pain_base
 #: model:ir.model.constraint,message:account_banking_pain_base.constraint_account_payment_method_code_payment_type_unique
+#, fuzzy
 msgid ""
 "A payment method of the same type already exists with this code and PAIN "
 "version"
 msgstr ""
+"Xa existe un método de pagamento do mesmo tipo con este código e versión PAIN"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__acct
+#, fuzzy
 msgid "Account Management"
-msgstr ""
+msgstr "Xestión de contas"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__adva
+#, fuzzy
 msgid "Advance Payment"
-msgstr ""
+msgstr "Pagamento anticipado"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__agrt
+#, fuzzy
 msgid "Agricultural Transfer"
-msgstr ""
+msgstr "Transferencia agrícola"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__airb
+#, fuzzy
 msgid "Air"
-msgstr ""
+msgstr "Aire"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__almy
+#, fuzzy
 msgid "Alimony Payment"
-msgstr ""
+msgstr "Pagamento por alimentos"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__ants
+#, fuzzy
 msgid "Anesthesia Services"
-msgstr ""
+msgstr "Servizos de anestesia"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__anni
+#, fuzzy
 msgid "Annuity"
-msgstr ""
+msgstr "Anualidade"
 
 #. module: account_banking_pain_base
 #: model:ir.model,name:account_banking_pain_base.model_res_bank
+#, fuzzy
 msgid "Bank"
-msgstr ""
+msgstr "Banco"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_order__batch_booking
+#, fuzzy
 msgid "Batch Booking"
-msgstr ""
+msgstr "Reserva por lotes"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__bonu
+#, fuzzy
 msgid "Bonus Payment"
-msgstr ""
+msgstr "Pagamento de bonificación"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__bonu
+#, fuzzy
 msgid "Bonus Payment."
-msgstr ""
+msgstr "Pagamento de bonificación."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_order__charge_bearer__cred
+#, fuzzy
 msgid "Borne by Creditor"
-msgstr ""
+msgstr "A cargo do acredor"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_order__charge_bearer__debt
+#, fuzzy
 msgid "Borne by Debtor"
-msgstr ""
+msgstr "A cargo do debedor"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__busb
+#, fuzzy
 msgid "Bus"
-msgstr ""
+msgstr "Autobús"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__bexp
+#, fuzzy
 msgid "Business Expenses"
-msgstr ""
+msgstr "Gastos de negocio"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__cbtv
+#, fuzzy
 msgid "Cable TV Bill"
-msgstr ""
+msgstr "Factura de TV por cable"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__cfee
+#, fuzzy
 msgid "Cancellation Fee"
-msgstr ""
+msgstr "Comisión de cancelación"
 
 #. module: account_banking_pain_base
 #. odoo-python
 #: code:addons/account_banking_pain_base/models/account_payment_order.py:0
+#, fuzzy
 msgid "Cannot compute the field '{field_name}'."
-msgstr ""
+msgstr "Non se pode calcular o campo '{field_name}'."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__clpr
+#, fuzzy
 msgid "Car Loan Principal Repayment"
-msgstr ""
+msgstr "Reembolso do principal do préstamo de automóbil"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__cblk
+#, fuzzy
 msgid "Card Bulk Clearing"
-msgstr ""
+msgstr "Compensación masiva de tarxetas"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__cash
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__cash
+#, fuzzy
 msgid "Cash Management Transfer"
-msgstr ""
+msgstr "Transferencia de xestión de efectivo"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_line__category_purpose
+#, fuzzy
 msgid "Category Purpose"
-msgstr ""
+msgstr "Categoría de propósito"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_order__charge_bearer
+#, fuzzy
 msgid "Charge Bearer"
-msgstr ""
+msgstr "A cargo do portador"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__char
+#, fuzzy
 msgid "Charity Payment"
-msgstr ""
+msgstr "Doazón"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__bech
+#, fuzzy
 msgid "Child Benefit"
-msgstr ""
+msgstr "Prestación por fillos"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__coll
+#, fuzzy
 msgid "Collection Payment"
-msgstr ""
+msgstr "Pagamento de cobro"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__comc
+#, fuzzy
 msgid "Commercial Payment"
-msgstr ""
+msgstr "Pagamento comercial"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__comm
+#, fuzzy
 msgid "Commission"
-msgstr ""
+msgstr "Comisión"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__cmdt
+#, fuzzy
 msgid "Commodity Transfer"
-msgstr ""
+msgstr "Transferencia de produtos básicos"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_line__communication
+#, fuzzy
 msgid "Communication"
-msgstr ""
+msgstr "Comunicación"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_line__communication_type
+#, fuzzy
 msgid "Communication Type"
-msgstr ""
+msgstr "Tipo de comunicación"
 
 #. module: account_banking_pain_base
 #: model:ir.model,name:account_banking_pain_base.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: account_banking_pain_base
 #: model:ir.model,name:account_banking_pain_base.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__comt
+#, fuzzy
 msgid "Consumer Third Party Consolidated Payment"
-msgstr ""
+msgstr "Pagamento consolidado a terceiros"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_account_payment_method__sepa_pain09_address_mode
+#, fuzzy
 msgid ""
 "Controls how the <PstlAdr> block is generated for PAIN.001.001.09- Minimal: "
 "only City (TwnNm) and Country (Ctry)- Hybrid: City/Country plus optional "
 "AdrLine lines (street/street2) and optional Post Code (PstCd) when "
 "available."
 msgstr ""
+"Controla como se xera o bloque <PstlAdr> para PAIN.001.001.09- Mínimo: só a "
+"cidade (TwnNm) e o país (Ctry)- Híbrido: cidade/país máis liñas AdrLine "
+"opcionais (street/street2) e código postal (PstCd) opcional cando estean "
+"dispoñibles."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__cvcf
+#, fuzzy
 msgid "Convalescent Care Facility"
-msgstr ""
+msgstr "Centro de coidados para convalecentes"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_method__convert_to_ascii
+#, fuzzy
 msgid "Convert to ASCII"
-msgstr ""
+msgstr "Converter a ASCII"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__cpyr
+#, fuzzy
 msgid "Copyright"
-msgstr ""
+msgstr "Dereitos de autor"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__cost
+#, fuzzy
 msgid "Costs"
-msgstr ""
+msgstr "Custos"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__ccrd
+#, fuzzy
 msgid "Credit Card Payment"
-msgstr ""
+msgstr "Pagamento con tarxeta de crédito"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__ccrd
+#, fuzzy
 msgid "Credit Card Payment "
-msgstr ""
+msgstr "Pagamento con tarxeta de crédito "
 
 #. module: account_banking_pain_base
 #. odoo-python
 #: code:addons/account_banking_pain_base/models/account_payment_order.py:0
+#, fuzzy
 msgid "Creditor name"
-msgstr ""
+msgstr "Nome do acredor"
 
 #. module: account_banking_pain_base
 #. odoo-python
 #: code:addons/account_banking_pain_base/models/account_payment_order.py:0
+#, fuzzy
 msgid ""
 "Data for evaluation:\n"
 "\tcontext: {eval_ctx}\n"
 "\tfield path: {field_value}"
 msgstr ""
+"Datos para a avaliación:\n"
+"\tcontexto: {eval_ctx}\n"
+"\truta do campo: {field_value}"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__dcrd
+#, fuzzy
 msgid "Debit  Card  Payment"
-msgstr ""
+msgstr "Pagamento con  Tarxeta  de débito"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__dcrd
+#, fuzzy
 msgid "Debit Card Payment"
-msgstr ""
+msgstr "Pagamento con tarxeta de débito"
 
 #. module: account_banking_pain_base
 #. odoo-python
 #: code:addons/account_banking_pain_base/models/account_payment_order.py:0
+#, fuzzy
 msgid "Debtor name"
-msgstr ""
+msgstr "Nome do debedor"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_mode__default_batch_booking
+#, fuzzy
 msgid "Default Batch Booking"
-msgstr ""
+msgstr "Rexistro de lotes predeterminado"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_account_payment_mode__default_batch_booking
+#, fuzzy
 msgid ""
 "Default value for payment order batch booking related to this payment mode"
 msgstr ""
+"Valor predeterminado para o rexistro de lotes de ordes de pagamento "
+"relacionado con este modo de pagamento"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__dvpm
+#, fuzzy
 msgid "Deliver Against Payment"
-msgstr ""
+msgstr "Entrega contra reembolso"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__dnts
+#, fuzzy
 msgid "Dental Services"
-msgstr ""
+msgstr "Servizos dentais"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__deri
+#, fuzzy
 msgid "Derivatives"
-msgstr ""
+msgstr "Derivados"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__divi
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__divd
+#, fuzzy
 msgid "Dividend"
-msgstr ""
+msgstr "Dividendo"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__dmeq
+#, fuzzy
 msgid "Durable Medicale Equipment"
-msgstr ""
+msgstr "Equipamento médico duradeiro"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__elec
+#, fuzzy
 msgid "Electricity Bill"
-msgstr ""
+msgstr "Factura de electricidade"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_res_config_settings__group_pain_multiple_identifier
+#, fuzzy
 msgid ""
 "Enable this option if your country requires several SEPA/PAIN identifiers "
 "like in Spain."
 msgstr ""
+"Active esta opción se o seu país require varios identificadores SEPA/PAIN "
+"coma en España."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__enrg
+#, fuzzy
 msgid "Energies"
-msgstr ""
+msgstr "Enerxías"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__estx
+#, fuzzy
 msgid "Estate Tax"
-msgstr ""
+msgstr "Imposto sobre sucesións"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__fcol
+#, fuzzy
 msgid "Fee Collection"
-msgstr ""
+msgstr "Cobro de tarifas"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__ferb
+#, fuzzy
 msgid "Ferry"
-msgstr ""
+msgstr "Transbordador"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_order__charge_bearer__slev
+#, fuzzy
 msgid "Following Service Level"
-msgstr ""
+msgstr "Segundo o nivel de servizo"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_account_payment_order__charge_bearer
+#, fuzzy
 msgid ""
 "Following service level : transaction charges are to be applied following "
 "the rules agreed in the service level and/or scheme (SEPA Core messages must"
@@ -348,576 +424,714 @@ msgid ""
 " the creditor. Borne by debtor : all transaction charges are to be borne by "
 "the debtor."
 msgstr ""
+"Segundo o nivel de servizo: os custos da transacción aplicaranse seguindo as "
+"regras acordadas no nivel de servizo e/ou no esquema (as remesas SEPA Core "
+"deben usar esta opción). Compartidos: os custos da transacción pola parte do "
+"acredor corren a cargo do acredor, e os custos da transacción pola parte do "
+"debedor correrán a cargo do debedor. A cargo do acredor: todos os custos da "
+"transacción correrán a cargo do acredor. A cargo do debedor: todos os custos "
+"da transacción correrán a cargo do debedor."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__frex
+#, fuzzy
 msgid "Foreign Exchange"
-msgstr ""
+msgstr "Divisas"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__gasb
+#, fuzzy
 msgid "Gas Bill"
-msgstr ""
+msgstr "Factura do gas"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__govi
+#, fuzzy
 msgid "Government Insurance"
-msgstr ""
+msgstr "Seguro do Goberno"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__govt
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__govt
+#, fuzzy
 msgid "Government Payment"
-msgstr ""
+msgstr "Pagamento do Goberno"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__hlti
+#, fuzzy
 msgid "Health Insurance"
-msgstr ""
+msgstr "Seguro de saúde"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__hedg
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__hedg
+#, fuzzy
 msgid "Hedging"
-msgstr ""
+msgstr "Cobertura"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__priority__high
+#, fuzzy
 msgid "High"
-msgstr ""
+msgstr "Alta"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__hltc
+#, fuzzy
 msgid "Home Health Care"
-msgstr ""
+msgstr "Coidado da saúde no fogar"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__hspc
+#, fuzzy
 msgid "Hospital Care"
-msgstr ""
+msgstr "Atención hospitalaria"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__hlrp
+#, fuzzy
 msgid "Housing Loan Repayment"
-msgstr ""
+msgstr "Pagamento de préstamo de vivenda"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__hstx
+#, fuzzy
 msgid "Housing Tax"
-msgstr ""
+msgstr "Imposto sobre a vivenda"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_method__sepa_pain09_address_mode__hybrid
+#, fuzzy
 msgid "Hybrid (City/Country + AdrLine)"
-msgstr ""
+msgstr "Híbrido (City/Country + AdrLine)"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__communication_type__iso
+#, fuzzy
 msgid "ISO"
-msgstr ""
+msgstr "ISO"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_account_payment_method__convert_to_ascii
+#, fuzzy
 msgid ""
 "If active, Odoo will convert each accented character to the corresponding "
 "unaccented character, so that only ASCII characters are used in the "
 "generated PAIN file."
 msgstr ""
+"Se está marcado, Odoo converterá cada carácter acentuado no correspondente "
+"carácter non acentuado, para que só se usen caracteres ASCII no ficheiro "
+"PAIN xerado."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_account_payment_line__category_purpose
 #: model:ir.model.fields,help:account_banking_pain_base.field_account_payment_line__purpose
+#, fuzzy
 msgid ""
 "If neither your bank nor your local regulations oblige you to set the "
 "category purpose, leave the field empty."
 msgstr ""
+"Se nin o seu banco nin as normativas locais lle obrigan a establecer o "
+"propósito da categoría, deixe o campo baleiro."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_account_payment_order__batch_booking
+#, fuzzy
 msgid ""
 "If true, the bank statement will display only one debit line for all the "
 "wire transfers of the SEPA XML file ; if false, the bank statement will "
 "display one debit line per wire transfer of the SEPA XML file."
 msgstr ""
+"Se está marcado, o extracto bancario amosará só unha liña do haber para "
+"todos os adeudos directos do ficheiro SEPA; se non está marcado, entón o "
+"extracto bancario amosará unha liña por cada adeudo directo do ficheiro SEPA."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__intx
+#, fuzzy
 msgid "Income Tax"
-msgstr ""
+msgstr "Imposto sobre o beneficio"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_mode__initiating_party_identifier
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_res_company__initiating_party_identifier
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_res_config_settings__initiating_party_identifier
+#, fuzzy
 msgid "Initiating Party Identifier"
-msgstr ""
+msgstr "Identificador do iniciador da transacción"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_mode__initiating_party_issuer
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_res_company__initiating_party_issuer
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_res_config_settings__initiating_party_issuer
+#, fuzzy
 msgid "Initiating Party Issuer"
-msgstr ""
+msgstr "Emisor da transacción"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_mode__initiating_party_scheme
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_res_company__initiating_party_scheme
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_res_config_settings__initiating_party_scheme
+#, fuzzy
 msgid "Initiating Party Scheme"
-msgstr ""
+msgstr "Réxime da parte iniciadora"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__insm
+#, fuzzy
 msgid "Installment"
-msgstr ""
+msgstr "Entrega"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__ihrp
+#, fuzzy
 msgid "Instalment Hire Purchase Agreement"
-msgstr ""
+msgstr "Acordo de compra a prazos"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__insu
+#, fuzzy
 msgid "Insurance Premium"
-msgstr ""
+msgstr "Prima de seguro"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__inte
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__inte
+#, fuzzy
 msgid "Interest"
-msgstr ""
+msgstr "Xuro"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__icrf
+#, fuzzy
 msgid "Intermediate Care Facility"
-msgstr ""
+msgstr "Centro de coidados intermedios"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__intc
+#, fuzzy
 msgid "Intra Company Payment"
-msgstr ""
+msgstr "Pagamentos intracompañía"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__intc
+#, fuzzy
 msgid "Intra-Company Payment"
-msgstr ""
+msgstr "Pagamentos intra-compañía"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__iccp
+#, fuzzy
 msgid "Irrevocable Credit Card Payment"
-msgstr ""
+msgstr "Pagamento irrevocable con tarxeta de crédito"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__idcp
+#, fuzzy
 msgid "Irrevocable Debit Card Payment"
-msgstr ""
+msgstr "Pagamento irrevocable con tarxeta de débito"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_account_payment_line__communication
+#, fuzzy
 msgid "Label of the payment that will be seen by the destinee"
-msgstr ""
+msgstr "Etiqueta do pagamento que verá o destinatario"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__lbri
+#, fuzzy
 msgid "Labor Insurance"
-msgstr ""
+msgstr "Seguro laboral"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__licf
+#, fuzzy
 msgid "License Fee"
-msgstr ""
+msgstr "Taxa de licenza"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__lifi
+#, fuzzy
 msgid "Life Insurance"
-msgstr ""
+msgstr "Seguro de vida"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__lima
+#, fuzzy
 msgid "Liquidity Management"
-msgstr ""
+msgstr "Xestión de liquidez"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__loan
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__loan
+#, fuzzy
 msgid "Loan"
-msgstr ""
+msgstr "Préstamo"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__loar
+#, fuzzy
 msgid "Loan Repayment"
-msgstr ""
+msgstr "Reembolso do préstamo"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_line__local_instrument
+#, fuzzy
 msgid "Local Instrument"
-msgstr ""
+msgstr "Instrumento local"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__ltcf
+#, fuzzy
 msgid "Long Term Care Facility"
-msgstr ""
+msgstr "Centro de coidados de longa duración"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__mdcs
+#, fuzzy
 msgid "Medical Services"
-msgstr ""
+msgstr "Servizos médicos"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_method__sepa_pain09_address_mode__minimal
+#, fuzzy
 msgid "Minimal (City + Country only)"
-msgstr ""
+msgstr "Mínimo (só cidade + país)"
 
 #. module: account_banking_pain_base
 #. odoo-python
 #: code:addons/account_banking_pain_base/models/account_payment_order.py:0
+#, fuzzy
 msgid ""
 "Missing 'Initiating Party Issuer' and/or 'Initiating Party Identifier' for "
 "the company '%s'. Both fields must have a value."
 msgstr ""
+"Falta o 'Emisor da transacción' e/ou o 'Identificador do iniciador da "
+"transacción' para a empresa '%s'. Os dous campos deben ter un valor."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__msvc
+#, fuzzy
 msgid "Multiple Service Types"
-msgstr ""
+msgstr "Múltiples tipos de servizo"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_res_config_settings__group_pain_multiple_identifier
+#, fuzzy
 msgid "Multiple identifiers"
-msgstr ""
+msgstr "Múltiples identificadores"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__nett
+#, fuzzy
 msgid "Netting"
-msgstr ""
+msgstr "Compensación"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__nwch
+#, fuzzy
 msgid "Network Charge"
-msgstr ""
+msgstr "Taxa de rede"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__nwcm
+#, fuzzy
 msgid "Network Communication"
-msgstr ""
+msgstr "Comunicación en rede"
 
 #. module: account_banking_pain_base
 #. odoo-python
 #: code:addons/account_banking_pain_base/models/account_payment_method.py:0
+#, fuzzy
 msgid "No XSD file path found for payment method '%s'"
-msgstr ""
+msgstr "Non se atopou a ruta do ficheiro XSD para o método de pagamento '%s'"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__priority__norm
+#, fuzzy
 msgid "Normal"
-msgstr ""
+msgstr "Normal"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__nows
+#, fuzzy
 msgid "Not Otherwise Specified"
-msgstr ""
+msgstr "Non especificado"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__ofee
+#, fuzzy
 msgid "Opening Fee"
-msgstr ""
+msgstr "Comisión de apertura"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__othr
+#, fuzzy
 msgid "Other"
-msgstr ""
+msgstr "Outro"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__othr
+#, fuzzy
 msgid "Other Payment"
-msgstr ""
+msgstr "Outro pagamento"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__otlc
+#, fuzzy
 msgid "Other Telecom Related Bill"
-msgstr ""
+msgstr "Outra factura relacionada coas telecomunicacións"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_method__pain_version
+#, fuzzy
 msgid "PAIN Version"
-msgstr ""
+msgstr "Versión PAIN"
 
 #. module: account_banking_pain_base
 #. odoo-python
 #: code:addons/account_banking_pain_base/models/account_payment_order.py:0
+#, fuzzy
 msgid ""
 "PAIN format %(flavor)s requires City (TwnNm). Partner missing City: "
 "%(partner)s. Please set a City or choose an older PAIN format."
 msgstr ""
+"O formato PAIN %(flavor)s esixe a cidade (TwnNm). Falta a cidade do partner: "
+"%(partner)s. Estableza unha cidade ou escolla un formato PAIN máis antigo."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_method__sepa_pain09_address_mode
+#, fuzzy
 msgid "PAIN.001.001.09 Address Mode"
-msgstr ""
+msgstr "Modo de enderezo PAIN.001.001.09"
 
 #. module: account_banking_pain_base
 #. odoo-python
 #: code:addons/account_banking_pain_base/models/account_payment_order.py:0
+#, fuzzy
 msgid "Partner name"
-msgstr ""
+msgstr "Nome do partner"
 
 #. module: account_banking_pain_base
 #. odoo-python
 #: code:addons/account_banking_pain_base/models/account_payment_order.py:0
+#, fuzzy
 msgid "Partner's bank account is '%s'."
-msgstr ""
+msgstr "A conta bancaria do partner é '%s'."
 
 #. module: account_banking_pain_base
 #. odoo-python
 #: code:addons/account_banking_pain_base/models/account_payment_order.py:0
+#, fuzzy
 msgid "Payment Line has reference '%s'."
-msgstr ""
+msgstr "A liña de pagamento ten a referencia '%s'."
 
 #. module: account_banking_pain_base
 #: model:ir.model,name:account_banking_pain_base.model_account_payment_line
+#, fuzzy
 msgid "Payment Lines"
-msgstr ""
+msgstr "Liñas de pagamento"
 
 #. module: account_banking_pain_base
 #: model:ir.model,name:account_banking_pain_base.model_account_payment_method
+#, fuzzy
 msgid "Payment Methods"
-msgstr ""
+msgstr "Métodos de pagamento"
 
 #. module: account_banking_pain_base
 #: model:ir.model,name:account_banking_pain_base.model_account_payment_mode
+#, fuzzy
 msgid "Payment Modes"
-msgstr ""
+msgstr "Modos de pagamento"
 
 #. module: account_banking_pain_base
 #: model:ir.model,name:account_banking_pain_base.model_account_payment_order
+#, fuzzy
 msgid "Payment Order"
-msgstr ""
+msgstr "Orde de pagamento"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__ptsp
+#, fuzzy
 msgid "Payment Terms"
-msgstr ""
+msgstr "Condicións de pagamento"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__pens
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__pens
+#, fuzzy
 msgid "Pension Payment"
-msgstr ""
+msgstr "Pagamento de pensións"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__padd
+#, fuzzy
 msgid "Preauthorized debit"
-msgstr ""
+msgstr "Débito preautorizado"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__prme
+#, fuzzy
 msgid "Precious Metal"
-msgstr ""
+msgstr "Metais preciosos"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__prcp
+#, fuzzy
 msgid "Price Payment"
-msgstr ""
+msgstr "Pagamento SEPA"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_line__priority
+#, fuzzy
 msgid "Priority"
-msgstr ""
+msgstr "Prioridade"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__ppti
+#, fuzzy
 msgid "Property Insurance"
-msgstr ""
+msgstr "Seguro de propiedade"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__gdds
+#, fuzzy
 msgid "Purchase Sale Of Goods"
-msgstr ""
+msgstr "Compravenda de bens"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__scve
+#, fuzzy
 msgid "Purchase Sale Of Services"
-msgstr ""
+msgstr "Compravenda de servizos"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_line__purpose
+#, fuzzy
 msgid "Purpose"
-msgstr ""
+msgstr "Propósito"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__rlwy
+#, fuzzy
 msgid "Railway"
-msgstr ""
+msgstr "Ferrocarril"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__rcpt
+#, fuzzy
 msgid "Receipt Payment"
-msgstr ""
+msgstr "Recibo de pagamento"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__rvpm
+#, fuzzy
 msgid "Receive Against Payment"
-msgstr ""
+msgstr "Recibir contra reembolso"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__rinp
+#, fuzzy
 msgid "Recurring Installment Payment"
-msgstr ""
+msgstr "Pagamento periódico a prazos"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__rent
+#, fuzzy
 msgid "Rent"
-msgstr ""
+msgstr "Aluguer"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__roya
+#, fuzzy
 msgid "Royalties"
-msgstr ""
+msgstr "Cánones"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_order__sepa
+#, fuzzy
 msgid "SEPA Payment"
-msgstr ""
+msgstr "Pagamento SEPA"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_order__sepa_payment_method
+#, fuzzy
 msgid "SEPA Payment Method"
-msgstr ""
+msgstr "Método de pagamento SEPA"
 
 #. module: account_banking_pain_base
 #: model_terms:ir.ui.view,arch_db:account_banking_pain_base.account_payment_order_form
+#, fuzzy
 msgid "SEPA zone"
-msgstr ""
+msgstr "Zona SEPA"
 
 #. module: account_banking_pain_base
 #: model_terms:ir.ui.view,arch_db:account_banking_pain_base.view_account_config_settings
+#, fuzzy
 msgid "SEPA/PAIN"
-msgstr ""
+msgstr "SEPA/PAIN"
 
 #. module: account_banking_pain_base
 #: model:res.groups,name:account_banking_pain_base.group_pain_multiple_identifier
+#, fuzzy
 msgid "SEPA/PAIN Identifiers on Payment Modes"
-msgstr ""
+msgstr "Identificadores SEPA/PAIN nos modos de pagamento"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__sala
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__sala
+#, fuzzy
 msgid "Salary Payment"
-msgstr ""
+msgstr "Pagamento do salario"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__savg
+#, fuzzy
 msgid "Savings"
-msgstr ""
+msgstr "Aforros"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__secu
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__secu
+#, fuzzy
 msgid "Securities"
-msgstr ""
+msgstr "Valores"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_order__charge_bearer__shar
+#, fuzzy
 msgid "Shared"
-msgstr ""
+msgstr "Compartido"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_order__show_warning_not_sepa
+#, fuzzy
 msgid "Show Warning Not Sepa"
-msgstr ""
+msgstr "Mostrar advertencia de non SEPA"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__ssbe
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__ssbe
+#, fuzzy
 msgid "Social Security Benefit"
-msgstr ""
+msgstr "Prestación da Seguridade Social"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__stdy
+#, fuzzy
 msgid "Study"
-msgstr ""
+msgstr "Estudar"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__subs
+#, fuzzy
 msgid "Subscription"
-msgstr ""
+msgstr "Subscrición"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__supp
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__supp
+#, fuzzy
 msgid "Supplier Payment"
-msgstr ""
+msgstr "Pagamento a provedores"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__taxs
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__taxs
+#, fuzzy
 msgid "Tax Payment"
-msgstr ""
+msgstr "Pagamento de impostos"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__phon
+#, fuzzy
 msgid "Telephone Bill"
-msgstr ""
+msgstr "Factura telefónica"
 
 #. module: account_banking_pain_base
 #. odoo-python
 #: code:addons/account_banking_pain_base/models/account_payment_order.py:0
+#, fuzzy
 msgid "The '%s' is empty or 0. It should have a non-null value."
-msgstr ""
+msgstr "'%s' está baleiro ou é 0. Debería ter un valor non nulo."
 
 #. module: account_banking_pain_base
 #. odoo-python
 #: code:addons/account_banking_pain_base/models/res_bank.py:0
+#, fuzzy
 msgid ""
 "The following Bank Identifier Codes (BIC) do not respect the SEPA pattern:\n"
 "{bic_list}\n"
 "\n"
 "SEPA pattern: {sepa_pattern}"
 msgstr ""
+"Os seguintes códigos de identificación bancaria (BIC) non respectan o patrón "
+"SEPA:\n"
+"{bic_list}\n"
+"\n"
+"Patrón SEPA: {sepa_pattern}"
 
 #. module: account_banking_pain_base
 #. odoo-python
 #: code:addons/account_banking_pain_base/models/account_payment_order.py:0
+#, fuzzy
 msgid ""
 "The generated XML file is not valid against the official XML Schema "
 "Definition. The generated XML file and the full error have been written in "
 "the server logs. Here is the error, which may give you an idea on the cause "
 "of the problem : %s"
 msgstr ""
+"O ficheiro XML xerado non se pode validar contra a definición de esquema XML "
+"oficial. O ficheiro XML xerado e o erro completo escribíronse nos rexistros "
+"do servidor. Aquí está o erro, que lle pode dar unha idea da causa do "
+"problema : %s"
 
 #. module: account_banking_pain_base
 #. odoo-python
 #: code:addons/account_banking_pain_base/models/account_payment_order.py:0
+#, fuzzy
 msgid ""
 "The type of the field '%(field)s' is %(value)s. It should be a string or "
 "unicode."
 msgstr ""
+"O tipo do campo '%(field)s' é %(value)s. Debe ser unha cadea ou unicode."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_account_payment_line__priority
+#, fuzzy
 msgid ""
 "This field will be used as 'Instruction Priority' in the generated PAIN "
 "file."
 msgstr ""
+"Este campo usarase como 'Prioridade de instrución' no ficheiro PAIN xerado."
 
 #. module: account_banking_pain_base
 #: model_terms:ir.ui.view,arch_db:account_banking_pain_base.account_payment_order_form
+#, fuzzy
 msgid ""
 "This payment order is <b>not SEPA</b>. If it is not intented, check that all"
 " payment lines are in € and that all bank accounts are valid IBANs with a "
 "country prefix in the"
 msgstr ""
+"Esta orde de pagamento é <b>non SEPA</b>. Se non é a intención, comprobe que "
+"todas as liñas de pagamento están en € e que todas as contas bancarias son "
+"IBAN válidos cun prefixo de país no campo"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_res_company__initiating_party_identifier
 #: model:ir.model.fields,help:account_banking_pain_base.field_res_config_settings__initiating_party_identifier
+#, fuzzy
 msgid ""
 "This will be used as the 'Initiating Party Identifier' in the PAIN files "
 "generated by Odoo."
 msgstr ""
+"Isto usarase como o 'Identificador do iniciador da transacción' nos "
+"ficheiros PAIN xerados por Odoo."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_account_payment_mode__initiating_party_identifier
+#, fuzzy
 msgid ""
 "This will be used as the 'Initiating Party Identifier' in the PAIN files generated by Odoo. If not defined, Initiating Party Identifier from company will be used.\n"
 "Common format (13): \n"
@@ -925,17 +1139,28 @@ msgid ""
 "- Company idenfier (N, VAT)\n"
 "- Service suffix (N, issued by bank)"
 msgstr ""
+"Usarase este campo como 'Identificador do iniciador da transacción' nos "
+"ficheiros PAIN xerados por Odoo. Se non está definido, entón usarase o "
+"'Identificador do iniciador da transacción' definido na empresa.\n"
+"Formato común (13):\n"
+"- Código de país (2, opcional)\n"
+"- Identificador da empresa (N, NIF)\n"
+"- Sufixo de servizo (N, emitido polo banco)"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_res_company__initiating_party_issuer
 #: model:ir.model.fields,help:account_banking_pain_base.field_res_config_settings__initiating_party_issuer
+#, fuzzy
 msgid ""
 "This will be used as the 'Initiating Party Issuer' in the PAIN files "
 "generated by Odoo."
 msgstr ""
+"Este campo usarase como 'Emisor da transacción' nos ficheiros PAIN xerados "
+"por Odoo."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_account_payment_mode__initiating_party_issuer
+#, fuzzy
 msgid ""
 "This will be used as the 'Initiating Party Issuer' in the PAIN files generated by Odoo. If not defined, Initiating Party Issuer from company will be used.\n"
 "Common format (13): \n"
@@ -943,85 +1168,112 @@ msgid ""
 "- Company idenfier (N, VAT)\n"
 "- Service suffix (N, issued by bank)"
 msgstr ""
+"Usarase este campo como 'Emisor da transacción' nos ficheiros PAIN xerados "
+"por Odoo. Se non está definido, entón usarase o 'Emisor da transacción' "
+"definido na empresa.\n"
+"Formato común (13):\n"
+"- Código de país (2, opcional)\n"
+"- Identificador da empresa (N, NIF)\n"
+"- Sufixo de servizo (N, emitido polo banco)"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_res_company__initiating_party_scheme
 #: model:ir.model.fields,help:account_banking_pain_base.field_res_config_settings__initiating_party_scheme
+#, fuzzy
 msgid ""
 "This will be used as the 'Initiating Party Scheme Name' in the PAIN files "
 "generated by Odoo."
 msgstr ""
+"Este campo usarase como 'Emisor da transacción' nos ficheiros PAIN xerados "
+"por Odoo."
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,help:account_banking_pain_base.field_account_payment_mode__initiating_party_scheme
+#, fuzzy
 msgid ""
 "This will be used as the 'Initiating Party Scheme Name' in the PAIN files "
 "generated by Odoo. This value is determined by the financial institution "
 "that will process the file. If not defined, no scheme will be used.\n"
 msgstr ""
+"Isto usarase como o 'Nome do esquema da parte iniciadora' nos ficheiros PAIN "
+"xerados por Odoo. Este valor determínao a institución financeira que "
+"procesará o ficheiro. Se non se define, non se utilizará ningún esquema.\n"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__trad
+#, fuzzy
 msgid "Trade"
-msgstr ""
+msgstr "Comercio"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__trad
+#, fuzzy
 msgid "Trade Services"
-msgstr ""
+msgstr "Servizos comerciais"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__cort
+#, fuzzy
 msgid "Trade Settlement Payment"
-msgstr ""
+msgstr "Pagamento da liquidación comercial"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__trea
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__trea
+#, fuzzy
 msgid "Treasury Payment"
-msgstr ""
+msgstr "Pagamento de tesourería"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__trfd
+#, fuzzy
 msgid "Trust Fund"
-msgstr ""
+msgstr "Fideicomiso"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__bene
+#, fuzzy
 msgid "Unemployment Disability Benefit"
-msgstr ""
+msgstr "Prestación de desemprego por invalidez"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__vatx
+#, fuzzy
 msgid "VAT Payment"
-msgstr ""
+msgstr "Pagamento do IVE"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__vatx
+#, fuzzy
 msgid "Value Added Tax Payment"
-msgstr ""
+msgstr "Pagamento do IVE"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__view
+#, fuzzy
 msgid "Vision Care"
-msgstr ""
+msgstr "Coidado da vista"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields,field_description:account_banking_pain_base.field_account_payment_method__warn_not_sepa
+#, fuzzy
 msgid "Warn If Not SEPA"
-msgstr ""
+msgstr "Avisar se non é SEPA"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__purpose__wter
+#, fuzzy
 msgid "Water Bill"
-msgstr ""
+msgstr "Factura da auga"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__whld
+#, fuzzy
 msgid "WithHolding"
-msgstr ""
+msgstr "Con retención"
 
 #. module: account_banking_pain_base
 #: model:ir.model.fields.selection,name:account_banking_pain_base.selection__account_payment_line__category_purpose__epay
+#, fuzzy
 msgid "ePayment"
-msgstr ""
+msgstr "ePayment"
