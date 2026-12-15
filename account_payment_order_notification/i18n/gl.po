@@ -6,16 +6,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_payment_order_notification
 #: model:mail.template,body_html:account_payment_order_notification.email_account_payment_order_notification
+#, fuzzy
 msgid ""
 "<div style=\"font-family: 'Lucida Grande', Ubuntu, Arial, Verdana, sans-serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; \">\n"
 "                <p>Hello <t t-out=\"object.partner_id.name or ''\">Brandon Freeman</t>,</p>\n"
@@ -62,257 +65,363 @@ msgid ""
 "            </div>\n"
 "        "
 msgstr ""
+"<div style=\"font-family: 'Lucida Grande', Ubuntu, Arial, Verdana, sans-"
+"serif; font-size: 12px; color: rgb(34, 34, 34); background-color: #FFF; \">\n"
+"                <p>Ola <t t-out=\"object.partner_id.name or ''\">Brandon "
+"Freeman</t>,</p>\n"
+"                <t t-if=\"object.order_id.payment_type == 'inbound'\">\n"
+"                    <p>Procesouse unha orde de débito que inclúe polo menos "
+"unha das súas facturas e\n"
+"                        enviouse ao banco.</p>\n"
+"                </t>\n"
+"                <t t-else=\"\">\n"
+"                    <p>Procesouse unha orde de pagamento que inclúe polo "
+"menos unha das súas facturas\n"
+"                        e enviouse ao banco.</p>\n"
+"                </t>\n"
+"                <p>Inclúe as seguintes transaccións:</p>\n"
+"                <table class=\"table table-striped\">\n"
+"                    <thead>\n"
+"                        <tr style=\"height: 15px; background-color: "
+"#d8d8d8;font-size: 13px;font-weight:bold;\" align=\"center\" "
+"valign=\"middle\">\n"
+"                            <td>Número</td>\n"
+"                            <td>Data</td>\n"
+"                            <td>Importe</td>\n"
+"                        </tr>\n"
+"                    </thead>\n"
+"                    <tbody>\n"
+"                        <t t-foreach=\"object.payment_line_ids\" t-"
+"as=\"payment_line\">\n"
+"                            <tr>\n"
+"                                <td>\n"
+"                                    <t t-"
+"if=\"payment_line.move_line_id.move_id.move_type in ('in_invoice', "
+"'in_refund') and payment_line.move_line_id.move_id.ref\">\n"
+"                                        <t t-"
+"out=\"payment_line.move_line_id.move_id.ref or ''\">PY000</t>\n"
+"                                    </t>\n"
+"                                    <t t-else=\"\">\n"
+"                                        <t t-"
+"out=\"payment_line.communication or ''\">Email</t>\n"
+"                                    </t>\n"
+"                                </td>\n"
+"                                <td>\n"
+"                                    <t t-out=\"format_date(payment_line.date)"
+"\"/>\n"
+"                                </td>\n"
+"                                <td>\n"
+"                                    <t t-out=\"format_amount"
+"(payment_line.amount_currency, payment_line.currency_id) or ''\">$\n"
+"                                        1000</t>\n"
+"                                </td>\n"
+"                            </tr>\n"
+"                        </t>\n"
+"                    </tbody>\n"
+"                </table>\n"
+"                <p>Non dubide en contactarnos se ten algunha dúbida.</p>\n"
+"            </div>\n"
+"        "
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: account_payment_order_notification
 #: model_terms:ir.ui.view,arch_db:account_payment_order_notification.wizard_account_payment_order_notification_form
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: account_payment_order_notification
 #: model_terms:ir.ui.view,arch_db:account_payment_order_notification.wizard_account_payment_order_notification_form
+#, fuzzy
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmar"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__create_uid
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_wizard_account_payment_order_notification__create_uid
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_wizard_account_payment_order_notification_line__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__create_date
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_wizard_account_payment_order_notification__create_date
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_wizard_account_payment_order_notification_line__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__display_name
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_wizard_account_payment_order_notification__display_name
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_wizard_account_payment_order_notification_line__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_wizard_account_payment_order_notification_line__email
+#, fuzzy
 msgid "Email"
-msgstr ""
+msgstr "Correo electrónico"
 
 #. module: account_payment_order_notification
 #. odoo-python
 #: code:addons/account_payment_order_notification/models/account_payment_order.py:0
+#, fuzzy
 msgid "Email has been sent to the following partners: %s"
-msgstr ""
+msgstr "Enviouse un correo electrónico ás seguintes empresas: %s"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: account_payment_order_notification
 #: model_terms:ir.ui.view,arch_db:account_payment_order_notification.account_payment_order_notification_search
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__id
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_wizard_account_payment_order_notification__id
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_wizard_account_payment_order_notification_line__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,help:account_payment_order_notification.field_account_payment_order_notification__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,help:account_payment_order_notification.field_account_payment_order_notification__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__write_uid
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_wizard_account_payment_order_notification__write_uid
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_wizard_account_payment_order_notification_line__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__write_date
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_wizard_account_payment_order_notification__write_date
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_wizard_account_payment_order_notification_line__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_wizard_account_payment_order_notification__line_ids
+#, fuzzy
 msgid "Lines"
-msgstr ""
+msgstr "Liñas"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_wizard_account_payment_order_notification__mail_template_id
+#, fuzzy
 msgid "Mail Template"
-msgstr ""
+msgstr "Modelo de correo electrónico"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order__notification_count
+#, fuzzy
 msgid "Notification count"
-msgstr ""
+msgstr "Número de notificacións"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order__notification_ids
 #: model_terms:ir.ui.view,arch_db:account_payment_order_notification.account_payment_order_form
+#, fuzzy
 msgid "Notifications"
-msgstr ""
+msgstr "Notificacións"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,help:account_payment_order_notification.field_account_payment_order_notification__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,help:account_payment_order_notification.field_account_payment_order_notification__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__order_id
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_wizard_account_payment_order_notification__order_id
+#, fuzzy
 msgid "Order"
-msgstr ""
+msgstr "Pedido"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_wizard_account_payment_order_notification_line__parent_id
+#, fuzzy
 msgid "Parent"
-msgstr ""
+msgstr "Pai"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__partner_id
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_wizard_account_payment_order_notification_line__partner_id
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__payment_line_ids
+#, fuzzy
 msgid "Payment Line"
-msgstr ""
+msgstr "Liña de pagamento"
 
 #. module: account_payment_order_notification
 #: model:ir.model,name:account_payment_order_notification.model_account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order_notification.account_payment_order_notification_search
+#, fuzzy
 msgid "Payment Order"
-msgstr ""
+msgstr "Orde de pagamento"
 
 #. module: account_payment_order_notification
 #: model:ir.model,name:account_payment_order_notification.model_account_payment_order_notification
+#, fuzzy
 msgid "Payment Order Notification"
-msgstr ""
+msgstr "Notificación de orde de pagamento"
 
 #. module: account_payment_order_notification
 #: model:mail.template,name:account_payment_order_notification.email_account_payment_order_notification
+#, fuzzy
 msgid "Payment Order Notification: Send by email"
-msgstr ""
+msgstr "Notificación de orde de pagamento: Enviar por correo electrónico"
 
 #. module: account_payment_order_notification
 #: model:ir.actions.act_window,name:account_payment_order_notification.account_payment_order_notification_action
+#, fuzzy
 msgid "Payment Order Notifications"
-msgstr ""
+msgstr "Notificacións de ordes de pagamento"
 
 #. module: account_payment_order_notification
 #: model_terms:ir.ui.view,arch_db:account_payment_order_notification.account_payment_order_form
+#, fuzzy
 msgid "Send mails"
-msgstr ""
+msgstr "Enviar correos electrónicos"
 
 #. module: account_payment_order_notification
 #: model:ir.actions.act_window,name:account_payment_order_notification.wizard_account_payment_order_notification_action
+#, fuzzy
 msgid "Send notifications"
-msgstr ""
+msgstr "Enviar notificacións"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_wizard_account_payment_order_notification_line__to_send
+#, fuzzy
 msgid "To send"
-msgstr ""
+msgstr "A enviar"
 
 #. module: account_payment_order_notification
 #: model_terms:ir.ui.view,arch_db:account_payment_order_notification.account_payment_order_notification_form
+#, fuzzy
 msgid "Transactions"
-msgstr ""
+msgstr "Transaccións"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,field_description:account_payment_order_notification.field_account_payment_order_notification__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: account_payment_order_notification
 #: model:ir.model.fields,help:account_payment_order_notification.field_account_payment_order_notification__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: account_payment_order_notification
 #: model:ir.model,name:account_payment_order_notification.model_wizard_account_payment_order_notification
+#, fuzzy
 msgid "Wizard Account Payment Order Notification"
-msgstr ""
+msgstr "Asistente de notificación de orde de pagamento"
 
 #. module: account_payment_order_notification
 #: model:ir.model,name:account_payment_order_notification.model_wizard_account_payment_order_notification_line
+#, fuzzy
 msgid "Wizard Account Payment Order Notification Line"
-msgstr ""
+msgstr "Asistente de notificación de liña de orde de pagamento"
 
 #. module: account_payment_order_notification
 #: model:mail.template,subject:account_payment_order_notification.email_account_payment_order_notification
+#, fuzzy
 msgid ""
 "{{ object.company_id.name }} Payment Order (Ref {{ object.order_id.name or "
 "'n/a' }})"
 msgstr ""
+"{{ object.company_id.name }} Orde de pagamento (Ref {{ object.order_id.name "
+"or 'n/a' }})"
