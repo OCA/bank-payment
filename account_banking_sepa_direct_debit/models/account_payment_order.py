@@ -2,15 +2,49 @@
 # Copyright 2018-2022 Tecnativa - Pedro M. Baeza
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from lxml import etree
-from markupsafe import Markup
+from collections import defaultdict
 
-from odoo import _, exceptions, fields, models
+from lxml import etree
+from markupsafe import Markup, escape
+
+from odoo import _, api, exceptions, fields, models
 from odoo.exceptions import UserError
 
 
 class AccountPaymentOrder(models.Model):
     _inherit = "account.payment.order"
+
+    sepa_mixed_schemes_msg = fields.Html(
+        compute="_compute_sepa_mixed_schemes_msg",
+    )
+
+    @api.depends("payment_method_id.code", "payment_line_ids.mandate_id.scheme")
+    def _compute_sepa_mixed_schemes_msg(self):
+        """The SEPA rules don't allow to mix direct debits of different schemes
+        (Local Instrument CORE or B2B) in the same message, but a bank can accept
+        more than the rules require, so only warn about it.
+        """
+        scheme_labels = dict(
+            self.env["account.banking.mandate"]
+            ._fields["scheme"]
+            ._description_selection(self.env)
+        )
+        for order in self:
+            lines_per_scheme = defaultdict(list)
+            if order.payment_method_id.code == "sepa_direct_debit":
+                for line in order.payment_line_ids.filtered("mandate_id"):
+                    lines_per_scheme[line.mandate_id.scheme].append(
+                        escape(f"{line.partner_id.name} ({line.communication})")
+                    )
+            order.sepa_mixed_schemes_msg = (
+                Markup("<br/>").join(
+                    Markup("<b>%s</b>: %s")
+                    % (scheme_labels.get(scheme, scheme), Markup(", ").join(lines))
+                    for scheme, lines in lines_per_scheme.items()
+                )
+                if len(lines_per_scheme) > 1
+                else False
+            )
 
     def generate_payment_file(self):
         """Creates the SEPA Direct Debit file. That's the important code !"""

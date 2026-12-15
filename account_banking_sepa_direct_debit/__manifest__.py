@@ -22,6 +22,8 @@
         "views/account_banking_mandate_view.xml",
         "views/res_config_settings.xml",
         "views/account_payment_mode.xml",
+        "views/account_payment_order_view.xml",
+        "views/account_payment_line_create_view.xml",
         "data/mandate_expire_cron.xml",
         "data/account_payment_method.xml",
         "data/report_paperformat.xml",

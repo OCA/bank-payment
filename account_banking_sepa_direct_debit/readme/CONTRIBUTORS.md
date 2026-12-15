@@ -10,4 +10,5 @@
   - Sergio Teruel
   - Carlos Roca
   - Carolina Fernandez
+  - Carlos Dauden
 - Manuel Regidor \<<manuel.regidor@sygel.es>\>
