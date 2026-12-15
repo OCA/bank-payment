@@ -982,8 +982,8 @@ msgstr "Número de mensaxes con erro de envío"
 #: code:addons/account_payment_order/models/account_payment_order.py:0
 #, fuzzy
 msgid ""
-"On payment order %(porder)s, the Payment Execution Date is in the past "
-"(%(exedate)s)."
+"On payment order %(porder)s, the Payment Execution Date is in the past (%"
+"(exedate)s)."
 msgstr ""
 "Na orde de pagamento %(porder)s, a data de execución do pagamento xa pasou (%"
 "(exedate)s)."
@@ -1327,6 +1327,14 @@ msgstr ""
 
 #. module: account_payment_order
 #. odoo-python
+#: code:addons/account_payment_order/models/account_payment.py:0
+msgid ""
+"The amount, currency, partner and bank account of payment %(payment)s must "
+"match its payment order lines."
+msgstr ""
+
+#. module: account_payment_order
+#. odoo-python
 #: code:addons/account_payment_order/models/account_move.py:0
 #, fuzzy
 msgid ""
@@ -1489,6 +1497,13 @@ msgstr "Historial de comunicación do sitio web"
 #, fuzzy
 msgid "Wizard to create payment lines"
 msgstr "Asistente para crear liñas de pagamento"
+
+#. module: account_payment_order
+#. odoo-python
+#: code:addons/account_payment_order/models/account_payment.py:0
+msgid ""
+"You cannot change the payment reference after generating the payment order."
+msgstr ""
 
 #. module: account_payment_order
 #. odoo-python

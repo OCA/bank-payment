@@ -27,8 +27,8 @@ msgid ""
 "data-oe-model=account.payment.order data-oe-id=%(order_id)d>%(name)s</a>."
 msgstr ""
 "S'han afegit %(count)d línies de pagament a l'ordre de pagament en esborrany "
-"existent <a href=# data-oe-model=account.payment.order data-oe-id=%(order_id)"
-"d>%(name)s</a>."
+"existent <a href=# data-oe-model=account.payment.order data-oe-id=%"
+"(order_id)d>%(name)s</a>."
 
 #. module: account_payment_order
 #. odoo-python
@@ -853,8 +853,8 @@ msgstr "Número de missatges amb error de lliurament"
 #. odoo-python
 #: code:addons/account_payment_order/models/account_payment_order.py:0
 msgid ""
-"On payment order %(porder)s, the Payment Execution Date is in the past "
-"(%(exedate)s)."
+"On payment order %(porder)s, the Payment Execution Date is in the past (%"
+"(exedate)s)."
 msgstr ""
 "A l'ordre de pagament %(porder)s, la data d'execució del pagament és en el "
 "passat (%(exedate)s)."
@@ -1144,7 +1144,16 @@ msgstr "Model tècnic per a imprimir ordre de pagament"
 #: code:addons/account_payment_order/models/account_payment_order.py:0
 msgid ""
 "The amount for Partner '%(partner)s' is negative or null (%(amount).2f) !"
-msgstr "L'import per al contacte '%(partner)s' és negatiu o nul (%(amount).2f)!"
+msgstr ""
+"L'import per al contacte '%(partner)s' és negatiu o nul (%(amount).2f)!"
+
+#. module: account_payment_order
+#. odoo-python
+#: code:addons/account_payment_order/models/account_payment.py:0
+msgid ""
+"The amount, currency, partner and bank account of payment %(payment)s must "
+"match its payment order lines."
+msgstr ""
 
 #. module: account_payment_order
 #. odoo-python
@@ -1289,6 +1298,13 @@ msgstr "Historial de comunicacions del lloc web"
 #: model:ir.model,name:account_payment_order.model_account_payment_line_create
 msgid "Wizard to create payment lines"
 msgstr "Assistent per crear línies de pagament"
+
+#. module: account_payment_order
+#. odoo-python
+#: code:addons/account_payment_order/models/account_payment.py:0
+msgid ""
+"You cannot change the payment reference after generating the payment order."
+msgstr ""
 
 #. module: account_payment_order
 #. odoo-python

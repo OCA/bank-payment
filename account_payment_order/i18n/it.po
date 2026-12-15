@@ -27,8 +27,8 @@ msgid ""
 "data-oe-model=account.payment.order data-oe-id=%(order_id)d>%(name)s</a>."
 msgstr ""
 "%(count)d righe di pagamento aggiunte all'ordine di pagamento esistente in "
-"bozza <a href=# data-oe-model=account.payment.order data-oe-"
-"id=%(order_id)d>%(name)s</a>."
+"bozza <a href=# data-oe-model=account.payment.order data-oe-id=%(order_id)d>%"
+"(name)s</a>."
 
 #. module: account_payment_order
 #. odoo-python
@@ -39,8 +39,8 @@ msgid ""
 "has been automatically created."
 msgstr ""
 "%(count)d righe di pagamento aggiunte al nuovo ordine di pagamento in bozza "
-"<a href=# data-oe-model=account.payment.order data-oe-"
-"id=%(order_id)d>%(name)s</a> che è stato creato automaticamente."
+"<a href=# data-oe-model=account.payment.order data-oe-id=%(order_id)d>%"
+"(name)s</a> che è stato creato automaticamente."
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.print_account_payment_order_document
@@ -852,8 +852,8 @@ msgstr "Numero di messaggi con errore di consegna"
 #. odoo-python
 #: code:addons/account_payment_order/models/account_payment_order.py:0
 msgid ""
-"On payment order %(porder)s, the Payment Execution Date is in the past "
-"(%(exedate)s)."
+"On payment order %(porder)s, the Payment Execution Date is in the past (%"
+"(exedate)s)."
 msgstr ""
 "Nell'ordine di pagamento %(porder)s, la data di esecuzione del pagamento è "
 "passata (%(exedate)s)."
@@ -1148,6 +1148,14 @@ msgstr ""
 
 #. module: account_payment_order
 #. odoo-python
+#: code:addons/account_payment_order/models/account_payment.py:0
+msgid ""
+"The amount, currency, partner and bank account of payment %(payment)s must "
+"match its payment order lines."
+msgstr ""
+
+#. module: account_payment_order
+#. odoo-python
 #: code:addons/account_payment_order/models/account_move.py:0
 msgid ""
 "The invoice %(move)s is already added in the payment order(s) %(order)s."
@@ -1170,8 +1178,8 @@ msgid ""
 msgstr ""
 "La modalità di pagamento '%(pmode)s' ha l'opzione 'Non consentire l'addebito "
 "prima della data di scadenza'. La riga pagamento %(pline)s ha una data di "
-"scadenza %(mdate)s che è successiva alla data di pagamento calcolata "
-"%(pdate)s."
+"scadenza %(mdate)s che è successiva alla data di pagamento calcolata %"
+"(pdate)s."
 
 #. module: account_payment_order
 #. odoo-python
@@ -1291,6 +1299,13 @@ msgstr "Cronologia comunicazioni sito web"
 #: model:ir.model,name:account_payment_order.model_account_payment_line_create
 msgid "Wizard to create payment lines"
 msgstr "Procedura guidata creazione righe di pagamento"
+
+#. module: account_payment_order
+#. odoo-python
+#: code:addons/account_payment_order/models/account_payment.py:0
+msgid ""
+"You cannot change the payment reference after generating the payment order."
+msgstr ""
 
 #. module: account_payment_order
 #. odoo-python

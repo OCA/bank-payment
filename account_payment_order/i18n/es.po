@@ -851,8 +851,8 @@ msgstr "Número de mensajes con error de envío"
 #. odoo-python
 #: code:addons/account_payment_order/models/account_payment_order.py:0
 msgid ""
-"On payment order %(porder)s, the Payment Execution Date is in the past "
-"(%(exedate)s)."
+"On payment order %(porder)s, the Payment Execution Date is in the past (%"
+"(exedate)s)."
 msgstr ""
 "En la orden de pago %(porder)s, la Fecha de Ejecución del Pago ya ha pasado "
 "(%(exedate)s)."
@@ -1147,6 +1147,14 @@ msgstr ""
 
 #. module: account_payment_order
 #. odoo-python
+#: code:addons/account_payment_order/models/account_payment.py:0
+msgid ""
+"The amount, currency, partner and bank account of payment %(payment)s must "
+"match its payment order lines."
+msgstr ""
+
+#. module: account_payment_order
+#. odoo-python
 #: code:addons/account_payment_order/models/account_move.py:0
 msgid ""
 "The invoice %(move)s is already added in the payment order(s) %(order)s."
@@ -1169,8 +1177,8 @@ msgid ""
 msgstr ""
 "El modo de pago '%(pmode)s' tiene la opción 'No permitir débito antes de la "
 "fecha de vencimiento'. La línea de pago %(pline)s tiene una fecha de "
-"vencimiento %(mdate)s que es posterior a la fecha de pago calculada "
-"%(pdate)s."
+"vencimiento %(mdate)s que es posterior a la fecha de pago calculada %"
+"(pdate)s."
 
 #. module: account_payment_order
 #. odoo-python
@@ -1289,6 +1297,13 @@ msgstr "Historial de comunicaciones del sitio web"
 #: model:ir.model,name:account_payment_order.model_account_payment_line_create
 msgid "Wizard to create payment lines"
 msgstr "Asistente para crear líneas de pago"
+
+#. module: account_payment_order
+#. odoo-python
+#: code:addons/account_payment_order/models/account_payment.py:0
+msgid ""
+"You cannot change the payment reference after generating the payment order."
+msgstr ""
 
 #. module: account_payment_order
 #. odoo-python

@@ -27,8 +27,8 @@ msgid ""
 "data-oe-model=account.payment.order data-oe-id=%(order_id)d>%(name)s</a>."
 msgstr ""
 "%(count)d lignes de paiement ajoutées à l'ordre de paiement brouillon "
-"existant <a href=# data-oe-model=account.payment.order data-oe-"
-"id=%(order_id)d>%(name)s</a>."
+"existant <a href=# data-oe-model=account.payment.order data-oe-id=%"
+"(order_id)d>%(name)s</a>."
 
 #. module: account_payment_order
 #. odoo-python
@@ -39,8 +39,8 @@ msgid ""
 "has been automatically created."
 msgstr ""
 "%(count)d lignes de paiement ajoutées au nouvel ordre de paiement en "
-"brouillon<a href=# data-oe-model=account.payment.order data-oe-"
-"id=%(order_id)d>%(name)s</a>, qui a été automatiquement créé."
+"brouillon<a href=# data-oe-model=account.payment.order data-oe-id=%"
+"(order_id)d>%(name)s</a>, qui a été automatiquement créé."
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.print_account_payment_order_document
@@ -853,8 +853,8 @@ msgstr "Nombre de messages avec des erreurs d'envoi"
 #. odoo-python
 #: code:addons/account_payment_order/models/account_payment_order.py:0
 msgid ""
-"On payment order %(porder)s, the Payment Execution Date is in the past "
-"(%(exedate)s)."
+"On payment order %(porder)s, the Payment Execution Date is in the past (%"
+"(exedate)s)."
 msgstr ""
 "Sur l'ordre de paiement %(porder)s, la date d'éxécution du paiement est dans "
 "le passé (%(exedate)s)."
@@ -1145,8 +1145,16 @@ msgstr "Modèle technique pour imprimer un order de paiement"
 msgid ""
 "The amount for Partner '%(partner)s' is negative or null (%(amount).2f) !"
 msgstr ""
-"Le montant pour le partenaire '%(partner)s' est négatif ou nul "
-"(%(amount).2f) !"
+"Le montant pour le partenaire '%(partner)s' est négatif ou nul (%"
+"(amount).2f) !"
+
+#. module: account_payment_order
+#. odoo-python
+#: code:addons/account_payment_order/models/account_payment.py:0
+msgid ""
+"The amount, currency, partner and bank account of payment %(payment)s must "
+"match its payment order lines."
+msgstr ""
 
 #. module: account_payment_order
 #. odoo-python
@@ -1154,8 +1162,8 @@ msgstr ""
 msgid ""
 "The invoice %(move)s is already added in the payment order(s) %(order)s."
 msgstr ""
-"La facture %(move)s a déjà été ajoutée à l'(aux) ordre(s) de paiement "
-"%(order)s."
+"La facture %(move)s a déjà été ajoutée à l'(aux) ordre(s) de paiement %"
+"(order)s."
 
 #. module: account_payment_order
 #. odoo-python
@@ -1292,6 +1300,13 @@ msgstr "Historique des échanges sur le site Web"
 #: model:ir.model,name:account_payment_order.model_account_payment_line_create
 msgid "Wizard to create payment lines"
 msgstr "Assistant pour créer des lignes de paiement"
+
+#. module: account_payment_order
+#. odoo-python
+#: code:addons/account_payment_order/models/account_payment.py:0
+msgid ""
+"You cannot change the payment reference after generating the payment order."
+msgstr ""
 
 #. module: account_payment_order
 #. odoo-python

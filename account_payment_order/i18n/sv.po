@@ -24,8 +24,8 @@ msgid ""
 "data-oe-model=account.payment.order data-oe-id=%(order_id)d>%(name)s</a>."
 msgstr ""
 "%(count)d betalningsrader som läggs till i det befintliga utkastet till "
-"betalningsorder <a href=# data-oe-model=account.payment.order data-oe-"
-"id=%(order_id)d>%(name)s</a>."
+"betalningsorder <a href=# data-oe-model=account.payment.order data-oe-id=%"
+"(order_id)d>%(name)s</a>."
 
 #. module: account_payment_order
 #. odoo-python
@@ -36,8 +36,8 @@ msgid ""
 "has been automatically created."
 msgstr ""
 "%(count)d betalningsrader läggs till i det nya utkastet till betalningsorder "
-"<a href=# data-oe-model=account.payment.order data-oe-"
-"id=%(order_id)d>%(name)s</a>, som har skapats automatiskt."
+"<a href=# data-oe-model=account.payment.order data-oe-id=%(order_id)d>%"
+"(name)s</a>, som har skapats automatiskt."
 
 #. module: account_payment_order
 #: model_terms:ir.ui.view,arch_db:account_payment_order.print_account_payment_order_document
@@ -845,8 +845,8 @@ msgstr "Antal meddelanden med leveransfel"
 #. odoo-python
 #: code:addons/account_payment_order/models/account_payment_order.py:0
 msgid ""
-"On payment order %(porder)s, the Payment Execution Date is in the past "
-"(%(exedate)s)."
+"On payment order %(porder)s, the Payment Execution Date is in the past (%"
+"(exedate)s)."
 msgstr ""
 "För betalningsorder %(porder)s ligger Betalningens genomförandedag i det "
 "förflutna (%(exedate)s)."
@@ -1141,12 +1141,20 @@ msgstr ""
 
 #. module: account_payment_order
 #. odoo-python
+#: code:addons/account_payment_order/models/account_payment.py:0
+msgid ""
+"The amount, currency, partner and bank account of payment %(payment)s must "
+"match its payment order lines."
+msgstr ""
+
+#. module: account_payment_order
+#. odoo-python
 #: code:addons/account_payment_order/models/account_move.py:0
 msgid ""
 "The invoice %(move)s is already added in the payment order(s) %(order)s."
 msgstr ""
-"Fakturan %(move)s är redan tillagd i betalningsordern/betalningsordrarna "
-"%(order)s."
+"Fakturan %(move)s är redan tillagd i betalningsordern/betalningsordrarna %"
+"(order)s."
 
 #. module: account_payment_order
 #. odoo-python
@@ -1282,6 +1290,13 @@ msgstr "Webbplatsens kommunikationshistorik"
 #: model:ir.model,name:account_payment_order.model_account_payment_line_create
 msgid "Wizard to create payment lines"
 msgstr "Guide för att skapa betalningsrader"
+
+#. module: account_payment_order
+#. odoo-python
+#: code:addons/account_payment_order/models/account_payment.py:0
+msgid ""
+"You cannot change the payment reference after generating the payment order."
+msgstr ""
 
 #. module: account_payment_order
 #. odoo-python
