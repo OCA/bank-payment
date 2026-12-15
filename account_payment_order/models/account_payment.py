@@ -5,6 +5,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import api, fields, models
+from odoo.exceptions import ValidationError
 
 
 class AccountPayment(models.Model):
@@ -61,6 +62,40 @@ class AccountPayment(models.Model):
             # 'payment_reference' defined, so that we can easily identify them later
             return [("reference", self.payment_reference)]
         return super()._get_aml_default_display_name_list()
+
+    @api.constrains("amount", "currency_id", "partner_id", "partner_bank_id")
+    def _check_payment_order_lines(self):
+        for payment in self:
+            if payment.order_state not in ("open", "generated", "uploaded"):
+                continue
+            lines = payment.payment_line_ids
+            currency = payment.currency_id
+            if (
+                payment.partner_id != lines.partner_id
+                or payment.partner_bank_id != lines.partner_bank_id
+                or currency != lines.currency_id
+                or currency.compare_amounts(
+                    payment.amount, sum(lines.mapped("amount_currency"))
+                )
+            ):
+                raise ValidationError(
+                    self.env._(
+                        "The amount, currency, partner and bank account of payment "
+                        "%(payment)s must match its payment order lines.",
+                        payment=payment.display_name,
+                    )
+                )
+
+    @api.constrains("payment_reference")
+    def _check_payment_order_reference(self):
+        for payment in self:
+            if payment.order_state in ("generated", "uploaded"):
+                raise ValidationError(
+                    self.env._(
+                        "You cannot change the payment reference after generating "
+                        "the payment order."
+                    )
+                )
 
     def update_payment_reference(self):
         view = self.env.ref("account_payment_order.account_payment_update_view_form")

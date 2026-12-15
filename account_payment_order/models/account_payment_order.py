@@ -393,6 +393,7 @@ class AccountPaymentOrder(models.Model):
 
     def open2generated(self):
         self.ensure_one()
+        self.payment_ids._check_payment_order_lines()
         payment_file_str, filename = self.generate_payment_file()
         action = {}
         if payment_file_str and filename:

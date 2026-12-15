@@ -246,9 +246,32 @@ class TestPaymentOrderOutbound(TestPaymentOrderOutboundBase):
         # Open payment order
         payment_order.draft2open()
         self.assertEqual(payment_order.payment_count, 1)
-        # Generate and upload
+        payment = payment_order.payment_ids
+        amount = payment.amount
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            payment.amount = amount - 1
+        payment.payment_reference = "Updated reference"
         payment_order.open2generated()
+        bank = self.env["res.partner.bank"].create(
+            {"partner_id": self.partner.id, "acc_number": "123456789"}
+        )
+        other_currency = self.env.ref("base.EUR")
+        if payment.currency_id == other_currency:
+            other_currency = self.env.ref("base.USD")
+        for vals in (
+            {"amount": amount - 1},
+            {"currency_id": other_currency.id},
+            {"partner_id": self.company.partner_id.id},
+            {"partner_bank_id": bank.id},
+            {"payment_reference": "Too late"},
+        ):
+            with self.assertRaises(ValidationError), self.cr.savepoint():
+                payment.write(vals)
+        self.assertEqual(payment.payment_reference, "Updated reference")
+        payment.write({"amount": amount, "currency_id": payment.currency_id.id})
         payment_order.generated2uploaded()
+        self.assertEqual(payment.amount, amount)
+        self.assertEqual(self.invoice.amount_residual, 0.0)
 
         self.assertEqual(payment_order.state, "uploaded")
         with self.assertRaises(UserError):
