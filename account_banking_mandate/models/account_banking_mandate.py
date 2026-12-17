@@ -16,7 +16,7 @@ class AccountBankingMandate(models.Model):
 
     _name = "account.banking.mandate"
     _description = "A generic banking mandate"
-    _inherit = ("mail.thread", "mail.activity.mixin")
+    _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "signature_date desc"
     _check_company_auto = True
     _rec_names_search = (
@@ -35,17 +35,17 @@ class AccountBankingMandate(models.Model):
         default="basic",
         required=True,
         string="Mandate Format",
-        tracking=20,
+        tracking=True,
     )
     type = fields.Selection(
         [("generic", "Generic Mandate")],
         string="Type of Mandate",
-        tracking=30,
+        tracking=True,
     )
     partner_bank_id = fields.Many2one(
         comodel_name="res.partner.bank",
         string="Bank Account",
-        tracking=40,
+        tracking=True,
         domain=lambda self: self._get_default_partner_bank_id_domain(),
         ondelete="restrict",
         index="btree",
@@ -62,10 +62,10 @@ class AccountBankingMandate(models.Model):
         required=True,
         default=lambda self: self.env.company,
     )
-    unique_mandate_reference = fields.Char(tracking=10, copy=False, default="/")
+    unique_mandate_reference = fields.Char(tracking=True, copy=False, default="/")
     signature_date = fields.Date(
         string="Date of Signature of the Mandate",
-        tracking=50,
+        tracking=True,
     )
     scan = fields.Binary(string="Scan of the Mandate")
     last_debit_date = fields.Date(string="Date of the Last Debit", readonly=True)
@@ -78,7 +78,7 @@ class AccountBankingMandate(models.Model):
         ],
         string="Status",
         default="draft",
-        tracking=60,
+        tracking=True,
         help="Only valid mandates can be used in a payment line. A cancelled "
         "mandate is a mandate that has been cancelled by the customer.",
     )

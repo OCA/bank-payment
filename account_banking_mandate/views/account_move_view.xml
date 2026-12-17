@@ -17,7 +17,6 @@
                     invisible="not mandate_required or move_type not in ('out_invoice', 'out_refund')"
                     readonly="has_reconciled_items"
                 />
-                <field name="mandate_required" invisible="1" />
             </field>
         </field>
     </record>

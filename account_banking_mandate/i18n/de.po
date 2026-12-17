@@ -604,23 +604,3 @@ msgid ""
 "You should set a mandate back to draft only if you cancelled it by mistake. "
 "Do you want to continue?"
 msgstr ""
-
-#~ msgid "Last Modified on"
-#~ msgstr "Zuletzt geändert am"
-
-#~ msgid "Bank Payment Lines"
-#~ msgstr "Bankzahlungszeilen"
-
-#, fuzzy
-#~ msgid "Number of unread messages"
-#~ msgstr "Anzahl der Mandate"
-
-#, fuzzy
-#~ msgid "Journal Entries"
-#~ msgstr "Logbuch Eintrag"
-
-#~ msgid "Invoice"
-#~ msgstr "Rechnung"
-
-#~ msgid "Sepa Mandate"
-#~ msgstr "Sepa Mandat"

@@ -597,6 +597,3 @@ msgid ""
 "You should set a mandate back to draft only if you cancelled it by mistake. "
 "Do you want to continue?"
 msgstr ""
-
-#~ msgid "Last Modified on"
-#~ msgstr "Viimeksi muokattu"

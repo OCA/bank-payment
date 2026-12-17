@@ -3,9 +3,10 @@
 
 from unittest.mock import patch
 
-from odoo import fields
+from odoo import Command, fields
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged
+from odoo.tools import mute_logger
 
 from odoo.addons.account.models.account_payment_method import AccountPaymentMethod
 
@@ -14,6 +15,66 @@ from .common import AccountBankingMandateCommon
 
 @tagged("post_install", "-at_install")
 class TestInvoiceMandate(AccountBankingMandateCommon):
+    _test_user_groups = (
+        "base.group_partner_manager",
+        "account.group_account_manager",
+        "account_payment_order.group_account_payment",
+    )
+
+    @classmethod
+    def collect_company_accounting_data(cls, company):
+        company_data = super().collect_company_accounting_data(company)
+        payment_method_manual_in = cls.env.ref(
+            "account.account_payment_method_manual_in"
+        )
+        payment_method_manual_out = cls.env.ref(
+            "account.account_payment_method_manual_out"
+        )
+        journal_bank = company_data["default_journal_bank"]
+        company_data.update(
+            {
+                "payment_method_manual_in": payment_method_manual_in,
+                "payment_method_manual_out": payment_method_manual_out,
+                "payment_mode_inbound": cls.env["account.payment.mode"].create(
+                    {
+                        "name": "Inbound Credit ACME Bank",
+                        "company_id": company.id,
+                        "bank_account_link": "variable",
+                        "payment_method_id": payment_method_manual_in.id,
+                        "variable_journal_ids": [Command.set(journal_bank.ids)],
+                        "payment_order_ok": True,
+                    }
+                ),
+                "payment_mode_outbound": cls.env["account.payment.mode"].create(
+                    {
+                        "name": "Outbound supplier payment",
+                        "company_id": company.id,
+                        "bank_account_link": "variable",
+                        "payment_method_id": payment_method_manual_out.id,
+                        "variable_journal_ids": [Command.set(journal_bank.ids)],
+                        "payment_order_ok": True,
+                    }
+                ),
+            }
+        )
+        return company_data
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.mandate.validate()
+        cls.mode_inbound_acme = cls.company_data["payment_mode_inbound"]
+        cls.mode_inbound_acme.payment_method_id.mandate_required = True
+        cls.payment_mode_outbound = cls.company_data["payment_mode_outbound"]
+        cls.partner.customer_payment_mode_id = cls.mode_inbound_acme
+        cls.invoice = cls._create_invoice_one_line(
+            partner_id=cls.partner, product_id=cls.service_product
+        )
+        cls.invoice_account = cls.invoice.invoice_line_ids.account_id
+
+    def _create_res_partner(self, name):
+        return self.env["res.partner"].create({"name": name})
+
     def test_01_post_invoice_propagates_mandate_to_remittance(self):
         self.assertEqual(self.invoice.mandate_id, self.mandate)
 
@@ -44,7 +105,7 @@ class TestInvoiceMandate(AccountBankingMandateCommon):
         partner_2 = self._create_res_partner("Jane with ACME Bank")
         partner_2.customer_payment_mode_id = self.mode_inbound_acme
         bank_account = self._create_partner_bank(
-            self.env, partner_2, "0023032234211", self.company_2
+            partner_2, "0023032234211", self.company_2
         )
 
         mandate_2 = self.env["account.banking.mandate"].create(
@@ -59,13 +120,13 @@ class TestInvoiceMandate(AccountBankingMandateCommon):
         self.assertEqual(self.invoice.mandate_id, self.mandate)
         self.invoice.action_post()
 
-        payable_move_lines = self.invoice.line_ids.filtered(
+        payable_move_line = self.invoice.line_ids.filtered(
             lambda s: s.account_id == self.invoice_account
-        )
-        if payable_move_lines:
-            with self.assertRaises(UserError):
-                payable_move_lines[0].move_id.mandate_id = mandate_2
+        )[0]
+        with self.assertRaises(UserError):
+            payable_move_line[0].move_id.mandate_id = mandate_2
 
+    @mute_logger("odoo.models.unlink")
     def test_03_post_invoice_and_refund_keep_mandate(self):
         self.invoice.action_post()
         self.assertEqual(self.invoice.mandate_id, self.mandate)
@@ -88,7 +149,7 @@ class TestInvoiceMandate(AccountBankingMandateCommon):
         partner_2 = self._create_res_partner("Jane with ACME Bank")
         partner_2.customer_payment_mode_id = self.mode_inbound_acme
         bank_account = self._create_partner_bank(
-            self.env, partner_2, "0023032234211", self.company
+            partner_2, "0023032234211", self.company
         )
 
         mandate_2 = self.env["account.banking.mandate"].create(
@@ -158,13 +219,13 @@ class TestInvoiceMandate(AccountBankingMandateCommon):
         )
 
         invoice.payment_mode_id = mode_inbound_acme_2
-        self.assertEqual(invoice.mandate_id, self.env["account.banking.mandate"])
+        self.assertFalse(invoice.mandate_id)
 
     def test_07_invoice_rejects_mandate_from_another_company(self):
         partner_2 = self._create_res_partner("Jane with ACME Bank")
         partner_2.customer_payment_mode_id = self.mode_inbound_acme
         bank_account = self._create_partner_bank(
-            self.env, partner_2, "0023032234211", self.company_2
+            partner_2, "0023032234211", self.company_2
         )
 
         mandate_2 = self.env["account.banking.mandate"].create(
@@ -209,50 +270,16 @@ class TestInvoiceMandate(AccountBankingMandateCommon):
             payment_line.partner_bank_id = self.alternative_bank_account
 
     def test_10_supplier_payment_does_not_require_mandate(self):
-        supplier_mode = self.env["account.payment.mode"].create(
-            {
-                "name": "Outbound supplier payment",
-                "company_id": self.company.id,
-                "bank_account_link": "variable",
-                "payment_method_id": self.env.ref(
-                    "account.account_payment_method_manual_out"
-                ).id,
-                "payment_order_ok": True,
-            }
-        )
-        supplier_mode.variable_journal_ids = self.env["account.journal"].search(
-            [("type", "=", "bank"), ("company_id", "=", self.company.id)],
-            limit=1,
-        )
+        supplier_mode = self.payment_mode_outbound
         supplier = self._create_res_partner("Supplier without mandate")
         supplier.supplier_payment_mode_id = supplier_mode
-        bill = self.env["account.move"].create(
-            {
-                "partner_id": supplier.id,
-                "move_type": "in_invoice",
-                "company_id": self.company.id,
-                "invoice_date": fields.Date.today(),
-                "journal_id": self.env["account.journal"]
-                .search(
-                    [("type", "=", "purchase"), ("company_id", "=", self.company.id)],
-                    limit=1,
-                )
-                .id,
-                "payment_mode_id": supplier_mode.id,
-                "invoice_line_ids": [
-                    (
-                        0,
-                        0,
-                        {
-                            "product_id": self.product.id,
-                            "quantity": 1.0,
-                            "account_id": self.invoice_line_account.id,
-                            "price_unit": 200.00,
-                        },
-                    )
-                ],
-            }
+        bill = self._create_invoice_one_line(
+            partner_id=supplier,
+            move_type="in_invoice",
+            product_id=self.service_product,
+            price_unit=200,
         )
+        self.assertEqual(bill.payment_mode_id, supplier_mode)
         bill.action_post()
         self.env["account.invoice.payment.line.multi"].with_context(
             active_model="account.move", active_ids=bill.ids
@@ -264,82 +291,3 @@ class TestInvoiceMandate(AccountBankingMandateCommon):
         payment_order.payment_mode_id_change()
         payment_order.payment_line_ids.communication = bill.name
         payment_order.draft2open()
-
-    def _create_res_partner(self, name):
-        return self.env["res.partner"].create({"name": name})
-
-    @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
-        cls.mandate.validate()
-
-        cls.mode_inbound_acme = cls.env["account.payment.mode"].create(
-            {
-                "name": "Inbound Credit ACME Bank",
-                "company_id": cls.company.id,
-                "bank_account_link": "variable",
-                "payment_method_id": cls.env.ref(
-                    "account.account_payment_method_manual_in"
-                ).id,
-            }
-        )
-        bank_journal = cls.env["account.journal"].search(
-            [
-                ("type", "=", "bank"),
-                ("company_id", "=", cls.company.id),
-            ],
-            limit=1,
-        )
-        cls.mode_inbound_acme.variable_journal_ids = bank_journal
-        cls.mode_inbound_acme.payment_method_id.mandate_required = True
-        cls.mode_inbound_acme.payment_order_ok = True
-
-        cls.partner.customer_payment_mode_id = cls.mode_inbound_acme
-
-        cls.invoice_account = cls.env["account.account"].search(
-            [
-                ("account_type", "=", "asset_receivable"),
-                ("company_ids", "in", [cls.company.id]),
-            ],
-            limit=1,
-        )
-        cls.invoice_line_account = cls.env["account.account"].search(
-            [
-                ("account_type", "=", "expense"),
-                ("company_ids", "in", [cls.company.id]),
-            ],
-            limit=1,
-        )
-        cls.product = cls.env["product.product"].create(
-            {
-                "name": "Test product",
-                "type": "service",
-            }
-        )
-        invoice_vals = [
-            (
-                0,
-                0,
-                {
-                    "product_id": cls.product.id,
-                    "quantity": 1.0,
-                    "account_id": cls.invoice_line_account.id,
-                    "price_unit": 200.00,
-                },
-            )
-        ]
-
-        cls.invoice = cls.env["account.move"].create(
-            {
-                "partner_id": cls.partner.id,
-                "move_type": "out_invoice",
-                "company_id": cls.company.id,
-                "journal_id": cls.env["account.journal"]
-                .search(
-                    [("type", "=", "sale"), ("company_id", "=", cls.company.id)],
-                    limit=1,
-                )
-                .id,
-                "invoice_line_ids": invoice_vals,
-            }
-        )

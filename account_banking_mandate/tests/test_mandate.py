@@ -3,15 +3,22 @@
 
 from datetime import timedelta
 
-from odoo import fields
+from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
+from odoo.tests.common import new_test_user
 
 from .common import AccountBankingMandateCommon
 
 
 @tagged("post_install", "-at_install")
 class TestMandate(AccountBankingMandateCommon):
+    _test_user_groups = (
+        "base.group_partner_manager",
+        "account.group_account_manager",
+        "account_payment_order.group_account_payment",
+    )
+
     def test_01_mandate_lifecycle(self):
         self.assertEqual(self.mandate.state, "draft")
         self.mandate.validate()
@@ -44,7 +51,7 @@ class TestMandate(AccountBankingMandateCommon):
             }
         )
         bank_account_2 = self._create_partner_bank(
-            self.env, partner, "FR66 1212 1212 1212 1212 1212 121", self.company
+            partner, "FR66 1212 1212 1212 1212 1212 121", self.company
         )
         self.mandate.partner_bank_id = bank_account_2
         self.mandate.mandate_partner_bank_change()
@@ -72,7 +79,7 @@ class TestMandate(AccountBankingMandateCommon):
         )
         with self.assertRaises(UserError):
             self.other_company_bank_account.write(
-                {"mandate_ids": [(6, 0, mandate.ids)]}
+                {"mandate_ids": [Command.set(mandate.ids)]}
             )
 
     def test_10_signature_date_is_required_to_validate(self):
@@ -104,11 +111,8 @@ class TestMandate(AccountBankingMandateCommon):
             )
 
     def test_13_read_only_access_and_company_isolation(self):
-        mandate_model = (
-            self.env["account.banking.mandate"]
-            .with_user(self.readonly_user)
-            .with_context(allowed_company_ids=[self.company.id])
-        )
+        readonly_user = new_test_user(self.env, login="mandate_read_only_user")
+        mandate_model = self.env["account.banking.mandate"].with_user(readonly_user)
         mandates = mandate_model.search([])
         self.assertIn(self.mandate.id, mandates.ids)
         self.assertNotIn(self.other_company_mandate.id, mandates.ids)
