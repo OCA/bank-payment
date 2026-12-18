@@ -23,6 +23,10 @@
                         <field name="date" readonly="1" force_save="1" />
                         <field name="ml_maturity_date" readonly="1" />
                         <field name="amount_currency" />
+                        <field
+                            name="early_payment_discount"
+                            invisible="not early_payment_discount"
+                        />
                         <field name="currency_id" />
                         <field name="partner_id" />
                         <field
@@ -84,6 +88,11 @@
                 <field name="ml_maturity_date" optional="show" />
                 <field name="date" />
                 <field name="amount_currency" string="Amount" sum="Total amount" />
+                <field
+                    name="early_payment_discount"
+                    sum="Total early payment discount"
+                    optional="hide"
+                />
                 <field name="currency_id" column_invisible="1" />
                 <field name="name" optional="show" />
 

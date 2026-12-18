@@ -2,6 +2,7 @@
 # © 2011-2013 Therp BV (<https://therp.nl>)
 # © 2014-2016 Serv. Tecnol. Avanzados - Pedro M. Baeza
 # © 2016 Akretion (Alexis de Lattre <alexis.delattre@akretion.com>)
+# Copyright 2026 Michael Tietz (MT Software) <mtietz@mt-software.de>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
 from odoo import api, fields, models
@@ -22,6 +23,14 @@ class AccountPaymentMode(models.Model):
         "you will have an error message when you confirm a debit order "
         "that has a payment line with a payment date before the maturity "
         "date.",
+    )
+    early_payment_discount = fields.Boolean(
+        string="Apply Early Payment Discounts",
+        help="If you activate this option, the early payment discounts of the "
+        "payment terms are applied in the payment orders: the journal items "
+        "are proposed and scheduled until their discount date, and the "
+        "discounted amount is paid as long as the payment date is not after "
+        "the discount date.",
     )
     # Default options for the "payment.order.create" wizard
     default_payment_mode = fields.Selection(
