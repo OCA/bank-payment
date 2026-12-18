@@ -20,9 +20,9 @@ class TestAccountPayment(AccountTestInvoicingCommon):
 
         def _get_payment_method_information(self):
             res = Method_get_payment_method_information(self)
-            res["IN"] = {"mode": "multi", "domain": [("type", "=", "bank")]}
-            res["IN2"] = {"mode": "multi", "domain": [("type", "=", "bank")]}
-            res["OUT"] = {"mode": "multi", "domain": [("type", "=", "bank")]}
+            res["IN"] = {"mode": "multi", "type": ("bank",)}
+            res["IN2"] = {"mode": "multi", "type": ("bank",)}
+            res["OUT"] = {"mode": "multi", "type": ("bank",)}
             return res
 
         cls.company = cls.company_data["company"]
