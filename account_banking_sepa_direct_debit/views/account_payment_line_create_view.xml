@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Tecnativa - Carlos Dauden
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="account_payment_line_create_form" model="ir.ui.view">
+        <field name="model">account.payment.line.create</field>
+        <field
+            name="inherit_id"
+            ref="account_payment_order.account_payment_line_create_form"
+        />
+        <field name="arch" type="xml">
+            <field name="payment_mode" position="after">
+                <field name="payment_method_code" invisible="1" />
+                <field
+                    name="sepa_scheme"
+                    invisible="payment_method_code != 'sepa_direct_debit'"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>
