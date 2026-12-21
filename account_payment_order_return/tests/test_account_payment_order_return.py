@@ -11,18 +11,18 @@ from odoo.tests import Form
 from odoo.tests.common import tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
-from odoo.addons.base.tests.common import DISABLED_MAIL_CONTEXT
 
 
 @tagged("post_install", "-at_install")
 class TestAccountPaymentOrderReturn(AccountTestInvoicingCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
         cls.env.user.group_ids |= cls.env.ref(
             "account_payment_order.group_account_payment"
         )
-        cls.env = cls.env(context=dict(cls.env.context, **DISABLED_MAIL_CONTEXT))
         cls.bank_journal = cls.env["account.journal"].create(
             {"name": "Test Bank Journal", "type": "bank"}
         )
