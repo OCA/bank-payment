@@ -8,9 +8,7 @@ from .common import CommonTestCase
 
 @tagged("post_install", "-at_install")
 class TestSaleOrder(CommonTestCase):
-    @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
+    _test_user_groups = None
 
     def create_sale_order(self, payment_mode=None):
         with Form(self.env["sale.order"]) as sale_form:

@@ -37,6 +37,3 @@ msgstr ""
 #, fuzzy
 msgid "Sales Order"
 msgstr "销售订单"
-
-#~ msgid "Sales Advance Payment Invoice"
-#~ msgstr "销售预付款发票"

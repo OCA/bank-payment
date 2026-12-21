@@ -2,7 +2,7 @@
 <odoo>
     <template id="report_sale_payment_mode" inherit_id="sale.report_saleorder_document">
         <xpath
-            expr="//p[@t-if='not is_html_empty(doc.payment_term_id.note)']"
+            expr="//div[@t-if='not is_html_empty(doc.payment_term_id.note)']"
             position="after"
         >
             <p

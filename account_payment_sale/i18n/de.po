@@ -38,6 +38,3 @@ msgstr ""
 #: model:ir.model,name:account_payment_sale.model_sale_order
 msgid "Sales Order"
 msgstr ""
-
-#~ msgid "Sales Advance Payment Invoice"
-#~ msgstr "Verkaufsanzahlungsrechnung"

@@ -39,15 +39,3 @@ msgstr "Informe d’anàlisi de vendes"
 #: model:ir.model,name:account_payment_sale.model_sale_order
 msgid "Sales Order"
 msgstr "Comanda de venda"
-
-#~ msgid "Display Name"
-#~ msgstr "Nom de visualització"
-
-#~ msgid "ID"
-#~ msgstr "ID"
-
-#~ msgid "Last Modified on"
-#~ msgstr "Última modificació el"
-
-#~ msgid "Sales Advance Payment Invoice"
-#~ msgstr "Factura d'avançament de venda"

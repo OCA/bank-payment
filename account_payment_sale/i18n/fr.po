@@ -40,12 +40,3 @@ msgstr "Rapport d'analyse des ventes"
 #: model:ir.model,name:account_payment_sale.model_sale_order
 msgid "Sales Order"
 msgstr "Bon de commande"
-
-#~ msgid "Journal Entries"
-#~ msgstr "Pièces comptables"
-
-#~ msgid "Sales Advance Payment Invoice"
-#~ msgstr "Facture d'acompte"
-
-#~ msgid "Quotation"
-#~ msgstr "Devis"
