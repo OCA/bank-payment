@@ -204,6 +204,13 @@ msgstr "Mandatos de adeudo directo"
 
 #. module: account_banking_mandate
 #: model:ir.model.fields,field_description:account_banking_mandate.field_account_banking_mandate__display_name
+#: model:ir.model.fields,field_description:account_banking_mandate.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_banking_mandate.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:account_banking_mandate.field_account_payment__display_name
+#: model:ir.model.fields,field_description:account_banking_mandate.field_account_payment_line__display_name
+#: model:ir.model.fields,field_description:account_banking_mandate.field_account_payment_method__display_name
+#: model:ir.model.fields,field_description:account_banking_mandate.field_res_partner__display_name
+#: model:ir.model.fields,field_description:account_banking_mandate.field_res_partner_bank__display_name
 msgid "Display Name"
 msgstr "Nombre mostrado"
 
@@ -253,17 +260,19 @@ msgid "Generic Mandate"
 msgstr "Mandato Genérico"
 
 #. module: account_banking_mandate
-#: model_terms:ir.ui.view,arch_db:account_banking_mandate.view_mandate_search
-msgid "Group By"
-msgstr "Agrupar por"
-
-#. module: account_banking_mandate
 #: model:ir.model.fields,field_description:account_banking_mandate.field_account_banking_mandate__has_message
 msgid "Has Message"
 msgstr "Tiene Mensaje"
 
 #. module: account_banking_mandate
 #: model:ir.model.fields,field_description:account_banking_mandate.field_account_banking_mandate__id
+#: model:ir.model.fields,field_description:account_banking_mandate.field_account_move__id
+#: model:ir.model.fields,field_description:account_banking_mandate.field_account_move_line__id
+#: model:ir.model.fields,field_description:account_banking_mandate.field_account_payment__id
+#: model:ir.model.fields,field_description:account_banking_mandate.field_account_payment_line__id
+#: model:ir.model.fields,field_description:account_banking_mandate.field_account_payment_method__id
+#: model:ir.model.fields,field_description:account_banking_mandate.field_res_partner__id
+#: model:ir.model.fields,field_description:account_banking_mandate.field_res_partner_bank__id
 msgid "ID"
 msgstr "ID"
 
@@ -541,24 +550,18 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_banking_mandate/models/account_payment_line.py:0
 msgid ""
-"The payment line number {line_number} a different company than that of the "
-"linked mandate {mandate})."
+"The payment line number %(line_number)s has a different company than that of "
+"the linked mandate %(mandate)s."
 msgstr ""
-"El número de línea de pago {line_number} una compañía diferente a la del "
-"mandato vinculado {mandate})."
 
 #. module: account_banking_mandate
 #. odoo-python
 #: code:addons/account_banking_mandate/models/account_payment_line.py:0
 msgid ""
-"The payment line number {line_number} has the bank account  "
-"'{line_bank_account}' which is not attached to the mandate "
-"'{mandate_ref}' (this mandate is attached to the bank account "
-"'{mandate_bank_account}')."
+"The payment line number %(line_number)s has the bank account '%"
+"(line_bank_account)s' which is not attached to the mandate '%(mandate_ref)s' "
+"(this mandate is attached to the bank account '%(mandate_bank_account)s')."
 msgstr ""
-"La línea de pago número {line_number} tiene la cuenta bancaria   "
-"'{line_bank_account}' que no está asociada al mandato '{mandate_ref}' (este "
-"mandato está asociado a la cuenta bancaria '{mandate_bank_account}')."
 
 #. module: account_banking_mandate
 #: model_terms:ir.ui.view,arch_db:account_banking_mandate.view_mandate_form
@@ -621,6 +624,27 @@ msgid ""
 msgstr ""
 "Debe establecer un mandato de vuelta a borrador sólo si lo cancelo por "
 "error. ¿Desea continuar?"
+
+#~ msgid "Group By"
+#~ msgstr "Agrupar por"
+
+#~ msgid ""
+#~ "The payment line number {line_number} a different company than that of "
+#~ "the linked mandate {mandate})."
+#~ msgstr ""
+#~ "El número de línea de pago {line_number} una compañía diferente a la del "
+#~ "mandato vinculado {mandate})."
+
+#~ msgid ""
+#~ "The payment line number {line_number} has the bank account  "
+#~ "'{line_bank_account}' which is not attached to the mandate "
+#~ "'{mandate_ref}' (this mandate is attached to the bank account "
+#~ "'{mandate_bank_account}')."
+#~ msgstr ""
+#~ "La línea de pago número {line_number} tiene la cuenta bancaria   "
+#~ "'{line_bank_account}' que no está asociada al mandato '{mandate_ref}' "
+#~ "(este mandato está asociado a la cuenta bancaria "
+#~ "'{mandate_bank_account}')."
 
 #~ msgid "SMS Delivery error"
 #~ msgstr "Error de entrega de SMS"
