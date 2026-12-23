@@ -599,9 +599,3 @@ msgid ""
 "You should set a mandate back to draft only if you cancelled it by mistake. "
 "Do you want to continue?"
 msgstr ""
-
-#. module: account_banking_mandate
-#. odoo-python
-#: code:addons/account_banking_mandate/models/account_banking_mandate.py:0
-msgid "mandate_id"
-msgstr ""
