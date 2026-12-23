@@ -1,6 +1,6 @@
 [project]
 name = "odoo-addons-oca-bank-payment"
-version = "19.0.20260616.0"
+version = "19.0.20261223.0"
 dependencies = [
     "odoo-addon-account_banking_mandate==19.0.*",
     "odoo-addon-account_banking_mandate_contact==19.0.*",
@@ -12,6 +12,7 @@ dependencies = [
     "odoo-addon-account_payment_order==19.0.*",
     "odoo-addon-account_payment_order_grouped_output==19.0.*",
     "odoo-addon-account_payment_order_notification==19.0.*",
+    "odoo-addon-account_payment_order_return==19.0.*",
     "odoo-addon-account_payment_purchase==19.0.*",
     "odoo-addon-account_payment_purchase_stock==19.0.*",
     "odoo-addon-account_payment_sale==19.0.*",
