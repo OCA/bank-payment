@@ -9,7 +9,7 @@
 
 {
     "name": "Account Payment Order",
-    "version": "18.0.1.2.11",
+    "version": "18.0.1.2.12",
     "license": "AGPL-3",
     "author": "ACSONE SA/NV, "
     "Therp BV, "

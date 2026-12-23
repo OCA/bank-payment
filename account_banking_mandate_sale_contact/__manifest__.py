@@ -3,7 +3,7 @@
 {
     "name": "Account Banking Mandate Sale Contact",
     "summary": "Add a specific contact mandate to sale orders",
-    "version": "18.0.1.0.1",
+    "version": "18.0.1.0.2",
     "development_status": "Beta",
     "category": "Banking addons",
     "website": "https://github.com/OCA/bank-payment",

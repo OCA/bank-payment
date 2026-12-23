@@ -7,7 +7,7 @@
 {
     "name": "Account Banking SEPA Credit Transfer",
     "summary": "Create SEPA XML files for Credit Transfers",
-    "version": "18.0.1.1.2",
+    "version": "18.0.1.1.3",
     "license": "AGPL-3",
     "author": "Akretion, Tecnativa, Therp BV, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/bank-payment",
