@@ -2,6 +2,7 @@
 # Copyright 2022 Tecnativa - Pedro M. Baeza
 # Copyright 2023 Noviat
 # Copyright 2024 Tecnativa - Víctor Martínez
+# Copyright 2026 Michael Tietz (MT Software) <mtietz@mt-software.de>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import api, fields, models
@@ -142,3 +143,18 @@ class AccountPayment(models.Model):
             if payment.payment_order_id and payment.move_id:
                 payment.move_id.payment_order_id = payment.payment_order_id
         return res
+
+    def action_post(self):
+        """Book the early payment discounts of the payment lines in the journal
+        entry, as the "Register Payment" wizard does. The entry is only created
+        when posting, so that the payment stays a plain draft until then.
+        """
+        for payment in self.filtered(lambda x: not x.move_id and x.payment_line_ids):
+            write_off_line_vals = (
+                payment.payment_line_ids._prepare_early_payment_discount_write_off_vals(
+                    payment.date
+                )
+            )
+            if write_off_line_vals:
+                payment._generate_journal_entry(write_off_line_vals=write_off_line_vals)
+        return super().action_post()
