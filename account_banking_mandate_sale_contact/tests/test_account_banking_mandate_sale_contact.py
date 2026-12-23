@@ -102,10 +102,7 @@ class TestAccountBankingMandateSaleContact(TransactionCase):
 
         def _get_payment_method_information(cls):
             res = method_get_payment_method_information(cls)
-            res[payment_method_vals["code"]] = {
-                "mode": "multi",
-                "domain": [("type", "=", "bank")],
-            }
+            res[payment_method_vals["code"]] = {"mode": "multi", "type": ("bank",)}
             return res
 
         with patch.object(
