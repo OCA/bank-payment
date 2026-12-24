@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Tecnativa - Carlos Dauden
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="account_payment_order_form" model="ir.ui.view">
+        <field name="model">account.payment.order</field>
+        <field
+            name="inherit_id"
+            ref="account_payment_order.account_payment_order_form"
+        />
+        <field name="arch" type="xml">
+            <header position="after">
+                <div
+                    class="alert alert-warning"
+                    role="alert"
+                    invisible="not sepa_mixed_schemes_msg"
+                >
+                    This order mixes direct debits of different SEPA schemes in the same file. The SEPA rules don't allow it and many banks reject the file, so move the lines of one scheme to another order unless your bank has agreed to accept such files.
+                    <field name="sepa_mixed_schemes_msg" readonly="1" />
+                </div>
+            </header>
+        </field>
+    </record>
+</odoo>
