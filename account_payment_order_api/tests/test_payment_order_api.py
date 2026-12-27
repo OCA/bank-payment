@@ -369,6 +369,27 @@ class TestPaymentOrderApi(AccountTestInvoicingCommon):
         self._api_line(bill)._api_apply({"state": "cancelled"})
         self.assertTrue(self._register(bill))
 
+    def test_same_item_twice_in_the_same_order(self):
+        bill = self.init_invoice(
+            "in_invoice", amounts=[100.0], post=True, partner=self.partner_a
+        )
+        order = self.env["account.payment.order"].create(
+            {"payment_mode_id": self.mode.id, "payment_type": "outbound"}
+        )
+        payable = bill.line_ids.filtered(lambda x: x.display_type == "payment_term")
+        for _count in range(2):
+            payable.create_payment_line_from_move_line(order)
+        paylines = order.payment_line_ids
+        paylines.communication = bill.name
+        with self.assertRaisesRegex(UserError, bill.name):
+            order.draft2open()
+        self.assertEqual(order.state, "draft")
+        # Two lines that share the open amount are a split, not a repetition.
+        paylines[0].amount_currency = 60.0
+        paylines[1].amount_currency = 40.0
+        order.draft2open()
+        self.assertEqual(order.state, "open")
+
     def test_other_installment_can_still_be_paid(self):
         bill = self.init_invoice("in_invoice", amounts=[100.0], partner=self.partner_a)
         bill.invoice_payment_term_id = self.env["account.payment.term"].create(
