@@ -1,7 +1,9 @@
 # Copyright 2026 KMEE
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import _, fields, models
+import json
+
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import format_amount
 
@@ -62,6 +64,12 @@ class AccountPaymentApiLine(models.Model):
     settled_elsewhere = fields.Boolean(
         readonly=True,
         help="The bill was settled in another way while the bank had this payment.",
+    )
+    receipt_id = fields.Many2one(
+        comodel_name="ir.attachment",
+        copy=False,
+        readonly=True,
+        help="Payment receipt created when the bank statement shows the payment.",
     )
 
     def _compute_payment_id(self):
@@ -160,6 +168,63 @@ class AccountPaymentApiLine(models.Model):
                 lambda x: x.account_id == payment.destination_account_id
             )
         ).reconcile()
+
+    def _api_statement_codes(self):
+        """Codes that identify the payment in the bank statement."""
+        self.ensure_one()
+        return {self.authentication} - {False}
+
+    @api.model
+    def _api_transaction_details(self, statement_line):
+        """Data the statement import left in the standard ``transaction_details``.
+
+        Keys used here and in the receipt: id, datetime, name, vat and bank (the
+        last three of the other party). Enterprise keeps the field as JSON text.
+        """
+        details = statement_line.transaction_details or {}
+        return json.loads(details) if isinstance(details, str) else details
+
+    def _api_match_statement(self):
+        """Reconcile the payment with the bank transaction that carries its code."""
+        self.ensure_one()
+        payment = self.payment_id
+        codes = self._api_statement_codes()
+        if not payment.is_matched and codes:
+            transaction = (
+                self.env["account.bank.statement.line"]
+                .search(
+                    [
+                        ("journal_id", "=", payment.journal_id.id),
+                        ("amount", "=", -payment.amount),
+                        ("is_reconciled", "=", False),
+                    ]
+                )
+                .filtered(lambda x: self._api_transaction_details(x).get("id") in codes)
+            )
+            outstanding = payment.move_id.line_ids.filtered(
+                lambda x: x.account_id == payment.outstanding_account_id
+            )
+            if len(transaction) == 1 and outstanding:
+                _liquidity, suspense, _other = transaction._seek_for_lines()
+                suspense.write(
+                    {
+                        "account_id": outstanding.account_id.id,
+                        "partner_id": payment.partner_id.id,
+                    }
+                )
+                (suspense + outstanding).reconcile()
+        if payment.is_matched:
+            pdf, _type = self.env["ir.actions.report"]._render_qweb_pdf(
+                "account.action_report_payment_receipt", payment.ids
+            )
+            self.sudo().receipt_id = self.env["ir.attachment"].create(
+                {
+                    "name": _("Receipt %s.pdf", payment.name.replace("/", "-")),
+                    "raw": pdf,
+                    "res_model": payment._name,
+                    "res_id": payment.id,
+                }
+            )
 
     def _api_release_payment(self):
         for payment in self.payment_id.filtered(lambda p: p.state != "canceled"):

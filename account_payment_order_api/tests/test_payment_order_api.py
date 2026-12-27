@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 import base64
+import json
 import time
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -133,6 +134,66 @@ class TestPaymentOrderApi(AccountTestInvoicingCommon):
     def test_no_payment_file(self):
         with self.assertRaises(UserError):
             self.order.open2generated()
+
+    def _statement_line(self, amount, code=None):
+        return self.env["account.bank.statement.line"].create(
+            {
+                "journal_id": self.mode.fixed_journal_id.id,
+                "date": fields.Date.today(),
+                "payment_ref": "Payment sent",
+                "amount": amount,
+                "transaction_details": code
+                and json.dumps(
+                    {
+                        "id": code,
+                        "datetime": "2026-12-27 10:40:05",
+                        "name": "Fictitious Supplier",
+                        "vat": "FICTITIOUS-VAT",
+                        "bank": "Fictitious Bank",
+                    }
+                ),
+            }
+        )
+
+    def test_statement_reconciles_by_code_and_leaves_the_receipt(self):
+        self.order.action_api_send()
+        first, second = (self._api_line(bill) for bill in self.bills)
+        self.bank.query_answer = {
+            first.id: {"state": "paid", "authentication": "CODE1"},
+            second.id: {"state": "paid", "authentication": "CODE2"},
+        }
+        cron = self.env["account.payment.api.batch"]._cron_api_check
+        cron()
+        payment = first.payment_id
+        self.assertFalse(first.receipt_id)
+
+        # Another code, no code or another amount: left for a person.
+        others = self._statement_line(-payment.amount, "OTHER")
+        others |= self._statement_line(-payment.amount)
+        others |= self._statement_line(-payment.amount - 1, "CODE1")
+        cron()
+        self.assertFalse(any(others.mapped("is_reconciled")))
+        self.assertFalse(first.receipt_id)
+
+        transaction = self._statement_line(-payment.amount, "CODE1")
+        cron()
+        self.assertTrue(transaction.is_reconciled)
+        self.assertEqual(payment.reconciled_statement_line_ids, transaction)
+        self.assertRecordValues(payment, [{"state": "paid", "is_matched": True}])
+        self.assertRecordValues(
+            first.receipt_id, [{"res_model": "account.payment", "res_id": payment.id}]
+        )
+        self.assertFalse(second.receipt_id)
+        html = self.env["ir.actions.report"]._render_qweb_html(
+            "account.report_payment_receipt", payment.ids
+        )[0]
+        for text in (b"CODE1", b"Fictitious Bank", b"12/27/2026 10:40:05"):
+            self.assertIn(text, html)
+
+        # One receipt per payment.
+        receipt = first.receipt_id
+        cron()
+        self.assertEqual(first.receipt_id, receipt)
 
     def test_send_reserves_first_and_posts_only_when_paid(self):
         self.assertEqual(len(self.order.payment_ids), 2)
