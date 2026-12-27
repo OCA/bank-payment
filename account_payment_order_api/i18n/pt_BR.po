@@ -6,15 +6,44 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 22:54+0000\n"
+"POT-Creation-Date: 2026-12-27 14:22+0000\n"
 "PO-Revision-Date: 2026-11-20 22:54+0000\n"
 "Last-Translator: \n"
 "Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Language: pt_BR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_order.py:0
+msgid "%(move)s was already paid in another way: cancel payment order %(order)s and remove it."
+msgstr "%(move)s já foi paga de outra forma: cancele a ordem de pagamento %(order)s e retire a conta dela."
+
+#. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_api_line.py:0
+msgid "%(move)s was settled in another way, but its payment of %(amount)s is still at the bank. Refuse or cancel it there, or it will be paid twice."
+msgstr "%(move)s já foi baixada de outra forma, mas o pagamento de %(amount)s continua no banco. Recuse ou cancele no banco, senão será paga duas vezes."
+
+#. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_move_line.py:0
+msgid "%(moves)s is already being paid by payment order %(orders)s. Wait for the answer of the bank, or cancel the payment there first."
+msgstr "%(moves)s já está sendo paga pela ordem de pagamento %(orders)s. Aguarde a resposta do banco ou cancele antes o pagamento na ordem."
+
+#. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_move.py:0
+msgid "%(order)s, %(amount)s, %(journal)s: %(status)s"
+msgstr "%(order)s, %(amount)s, %(journal)s: %(status)s"
+
+#. module: account_payment_order_api
+#: model_terms:ir.ui.view,arch_db:account_payment_order_api.view_move_form
+msgid "<strong>This document is already being paid. Do not pay it at the bank or in any other way.</strong>"
+msgstr "<strong>Este documento já está sendo pago. Não pague no banco nem de outra forma.</strong>"
 
 #. module: account_payment_order_api
 #: model:ir.model.fields.selection,name:account_payment_order_api.selection__account_payment_api_line__state__accepted
@@ -40,6 +69,16 @@ msgstr "API Pode Enviar"
 #: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_order__api_confirmed_user_id
 msgid "Api Confirmed User"
 msgstr "Usuário que Confirmou na API"
+
+#. module: account_payment_order_api
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_line__api_in_progress
+msgid "Api In Progress"
+msgstr "Em Andamento no Banco"
+
+#. module: account_payment_order_api
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_line__api_line_ids
+msgid "Api Line"
+msgstr "Linhas Enviadas ao Banco"
 
 #. module: account_payment_order_api
 #: model:ir.model.fields.selection,name:account_payment_order_api.selection__account_payment_order__api_state__open
@@ -82,9 +121,7 @@ msgid "Bank"
 msgstr "Banco"
 
 #. module: account_payment_order_api
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__provider
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_mode__api_provider
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_order__api_provider
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__provider model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_mode__api_provider model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_order__api_provider
 msgid "Bank API Provider"
 msgstr "Provedor de API do banco"
 
@@ -106,8 +143,7 @@ msgid "Bank Batches"
 msgstr "Lotes do Banco"
 
 #. module: account_payment_order_api
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__bank_reference
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__bank_reference
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__bank_reference model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__bank_reference
 msgid "Bank Reference"
 msgstr "Referência do Banco"
 
@@ -127,6 +163,18 @@ msgid "Batch Key"
 msgstr "Chave do Lote"
 
 #. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_api_line.py:0
+msgid "Bill already paid: stop the payment at the bank"
+msgstr "Conta já paga: recuse o pagamento no banco"
+
+#. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_api_line.py:0
+msgid "Bill paid twice"
+msgstr "Conta paga duas vezes"
+
+#. module: account_payment_order_api
 #: model_terms:ir.ui.view,arch_db:account_payment_order_api.account_payment_api_second_factor_form
 msgid "Cancel"
 msgstr "Cancelar"
@@ -137,8 +185,7 @@ msgid "Cancel at the Bank"
 msgstr "Cancelar no Banco"
 
 #. module: account_payment_order_api
-#: model:ir.model.fields.selection,name:account_payment_order_api.selection__account_payment_api_line__state__cancelled
-#: model:ir.model.fields.selection,name:account_payment_order_api.selection__account_payment_order__api_state__cancel
+#: model:ir.model.fields.selection,name:account_payment_order_api.selection__account_payment_api_line__state__cancelled model:ir.model.fields.selection,name:account_payment_order_api.selection__account_payment_order__api_state__cancel
 msgid "Cancelled"
 msgstr "Cancelado"
 
@@ -153,8 +200,7 @@ msgid "Companies"
 msgstr "Empresas"
 
 #. module: account_payment_order_api
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__company_id
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__company_id
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__company_id model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__company_id
 msgid "Company"
 msgstr "Empresa"
 
@@ -175,18 +221,18 @@ msgid "Confirm with Your Authenticator"
 msgstr "Confirme com o Seu Autenticador"
 
 #. module: account_payment_order_api
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__create_uid
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__create_uid
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor__create_uid
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor_state__create_uid
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_move.py:0
+msgid "Confirmed, not sent yet"
+msgstr "Confirmada, ainda não enviada ao banco"
+
+#. module: account_payment_order_api
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__create_uid model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__create_uid model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor__create_uid model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor_state__create_uid
 msgid "Created by"
 msgstr "Criado por"
 
 #. module: account_payment_order_api
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__create_date
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__create_date
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor__create_date
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor_state__create_date
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__create_date model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__create_date model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor__create_date model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor_state__create_date
 msgid "Created on"
 msgstr "Criado em"
 
@@ -211,10 +257,7 @@ msgid "Date Sent"
 msgstr "Data do Envio"
 
 #. module: account_payment_order_api
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__display_name
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__display_name
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor__display_name
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor_state__display_name
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__display_name model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__display_name model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor__display_name model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor_state__display_name
 msgid "Display Name"
 msgstr "Nome de Exibição"
 
@@ -224,16 +267,13 @@ msgid "Done"
 msgstr "Concluído"
 
 #. module: account_payment_order_api
-#: model:ir.model.fields.selection,name:account_payment_order_api.selection__account_payment_api_batch__state__draft
-#: model:ir.model.fields.selection,name:account_payment_order_api.selection__account_payment_order__api_state__draft
+#: model:ir.model.fields.selection,name:account_payment_order_api.selection__account_payment_api_batch__state__draft model:ir.model.fields.selection,name:account_payment_order_api.selection__account_payment_order__api_state__draft
 msgid "Draft"
 msgstr "Rascunho"
 
 #. module: account_payment_order_api
 #: model:ir.model.fields,help:account_payment_order_api.field_account_payment_api_line__payment_id
-msgid ""
-"Draft payment created when the order was confirmed; it is only posted when "
-"the bank reports the line as paid."
+msgid "Draft payment created when the order was confirmed; it is only posted when the bank reports the line as paid."
 msgstr "Pagamento em rascunho criado quando a ordem foi confirmada; só é lançado quando o banco informa a linha como paga."
 
 #. module: account_payment_order_api
@@ -252,10 +292,7 @@ msgid "Failures"
 msgstr "Falhas"
 
 #. module: account_payment_order_api
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__id
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__id
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor__id
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor_state__id
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__id model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__id model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor__id model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor_state__id
 msgid "ID"
 msgstr "ID"
 
@@ -270,7 +307,12 @@ msgid "Identifier of the line at the bank"
 msgstr "Identificador da linha no banco"
 
 #. module: account_payment_order_api
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__move_line_id
+#: model:ir.model,name:account_payment_order_api.model_account_move
+msgid "Journal Entry"
+msgstr "Lançamento de Diário"
+
+#. module: account_payment_order_api
+#: model:ir.model,name:account_payment_order_api.model_account_move_line model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__move_line_id
 msgid "Journal Item"
 msgstr "Item do Diário"
 
@@ -285,18 +327,12 @@ msgid "Last Failure"
 msgstr "Última Falha"
 
 #. module: account_payment_order_api
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__write_uid
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__write_uid
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor__write_uid
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor_state__write_uid
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__write_uid model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__write_uid model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor__write_uid model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor_state__write_uid
 msgid "Last Updated by"
 msgstr "Última atualização por"
 
 #. module: account_payment_order_api
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__write_date
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__write_date
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor__write_date
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor_state__write_date
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__write_date model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__write_date model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor__write_date model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_second_factor_state__write_date
 msgid "Last Updated on"
 msgstr "Última atualização em"
 
@@ -342,8 +378,7 @@ msgid "Only lines the bank has not executed yet can be cancelled."
 msgstr "Somente linhas que o banco ainda não executou podem ser canceladas."
 
 #. module: account_payment_order_api
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__order_id
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__order_id
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__order_id model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__order_id
 msgid "Order"
 msgstr "Ordem"
 
@@ -367,6 +402,11 @@ msgstr "Pago"
 #: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__partner_id
 msgid "Partner"
 msgstr "Parceiro"
+
+#. module: account_payment_order_api
+#: model:ir.model,name:account_payment_order_api.model_account_payment_register
+msgid "Pay"
+msgstr "Pagar"
 
 #. module: account_payment_order_api
 #: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__payment_id
@@ -415,26 +455,31 @@ msgstr "Ordens de Pagamento: consultar lotes da API do banco"
 
 #. module: account_payment_order_api
 #. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_api_batch.py:0
+msgid "Payment batch %s is being sent to the bank right now."
+msgstr "O lote de pagamento %s está sendo enviado ao banco neste momento."
+
+#. module: account_payment_order_api
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_bank_statement_line__api_payment_info model:ir.model.fields,field_description:account_payment_order_api.field_account_move__api_payment_info
+msgid "Payment in Progress at the Bank"
+msgstr "Pagamento em Andamento no Banco"
+
+#. module: account_payment_order_api
+#. odoo-python
 #: code:addons/account_payment_order_api/models/account_payment_mode.py:0
-msgid ""
-"Payment mode %s sends through a bank API: the bank answers line by line, so "
-"payment lines cannot be grouped."
+msgid "Payment mode %s sends through a bank API: the bank answers line by line, so payment lines cannot be grouped."
 msgstr "O modo de pagamento %s envia por uma API do banco: o banco responde linha a linha, então as linhas de pagamento não podem ser agrupadas."
 
 #. module: account_payment_order_api
 #. odoo-python
 #: code:addons/account_payment_order_api/wizard/account_payment_api_second_factor.py:0
-msgid ""
-"Payment order %(order)s needs a second person: the code must be entered by a"
-" user other than the one who confirmed the order (%(user)s)."
+msgid "Payment order %(order)s needs a second person: the code must be entered by a user other than the one who confirmed the order (%(user)s)."
 msgstr "A ordem de pagamento %(order)s precisa de uma segunda pessoa: o código deve ser informado por um usuário diferente do que confirmou a ordem (%(user)s)."
 
 #. module: account_payment_order_api
 #. odoo-python
 #: code:addons/account_payment_order_api/models/account_payment_order.py:0
-msgid ""
-"Payment order %s has lines without a draft payment: cancel it and confirm it"
-" again."
+msgid "Payment order %s has lines without a draft payment: cancel it and confirm it again."
 msgstr "A ordem de pagamento %s tem linhas sem pagamento em rascunho: cancele-a e confirme-a novamente."
 
 #. module: account_payment_order_api
@@ -446,10 +491,14 @@ msgstr "A ordem de pagamento %s não tem nada para enviar ao banco."
 #. module: account_payment_order_api
 #. odoo-python
 #: code:addons/account_payment_order_api/models/account_payment_order.py:0
-msgid ""
-"Payment order %s is already confirmed: a bank API order cannot change its "
-"payment mode or bank journal."
+msgid "Payment order %s is already confirmed: a bank API order cannot change its payment mode or bank journal."
 msgstr "A ordem de pagamento %s já está confirmada: uma ordem de API do banco não pode mudar o modo de pagamento nem o diário bancário."
+
+#. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_order.py:0
+msgid "Payment order %s is being sent to the bank right now."
+msgstr "A ordem de pagamento %s está sendo enviada ao banco neste momento."
 
 #. module: account_payment_order_api
 #. odoo-python
@@ -460,27 +509,30 @@ msgstr "A ordem de pagamento %s não está em rascunho: suas linhas de pagamento
 #. module: account_payment_order_api
 #. odoo-python
 #: code:addons/account_payment_order_api/models/account_payment_mode.py:0
-msgid ""
-"Payment order %s is still open with this payment mode: finish or cancel it "
-"before changing the bank API settings."
+msgid "Payment order %s is still open with this payment mode: finish or cancel it before changing the bank API settings."
 msgstr "A ordem de pagamento %s ainda está em aberto com este modo de pagamento: conclua ou cancele-a antes de alterar as configurações da API do banco."
 
 #. module: account_payment_order_api
 #. odoo-python
 #: code:addons/account_payment_order_api/models/account_payment_order.py:0
-msgid ""
-"Payment order %s was already sent to the bank: cancel its lines at the bank "
-"instead."
+msgid "Payment order %s was already sent to the bank: cancel its lines at the bank instead."
 msgstr "A ordem de pagamento %s já foi enviada ao banco: cancele as linhas dela no banco."
 
 #. module: account_payment_order_api
-#: model:ir.model.fields,help:account_payment_order_api.field_account_payment_api_batch__provider
-#: model:ir.model.fields,help:account_payment_order_api.field_account_payment_mode__api_provider
-#: model:ir.model.fields,help:account_payment_order_api.field_account_payment_order__api_provider
-msgid ""
-"Payment orders of this mode are sent to the bank through this provider "
-"instead of a payment file. Each provider module adds its value."
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_order.py:0
+msgid "Payment order %s was sent to the bank in the meantime, by another user or session: reload it."
+msgstr "A ordem de pagamento %s foi enviada ao banco nesse meio tempo, por outro usuário ou sessão: recarregue a página."
+
+#. module: account_payment_order_api
+#: model:ir.model.fields,help:account_payment_order_api.field_account_payment_api_batch__provider model:ir.model.fields,help:account_payment_order_api.field_account_payment_mode__api_provider model:ir.model.fields,help:account_payment_order_api.field_account_payment_order__api_provider
+msgid "Payment orders of this mode are sent to the bank through this provider instead of a payment file. Each provider module adds its value."
 msgstr "As ordens de pagamento deste modo são enviadas ao banco por este provedor, em vez de um arquivo de pagamento. Cada módulo de provedor adiciona o seu valor."
+
+#. module: account_payment_order_api
+#: model:ir.model.fields,help:account_payment_order_api.field_account_bank_statement_line__api_payment_info model:ir.model.fields,help:account_payment_order_api.field_account_move__api_payment_info
+msgid "Payment orders that are already paying this document through the bank API, with the status given by the bank."
+msgstr "Ordens de pagamento que já estão pagando este documento pela API do banco, com a situação informada pelo banco."
 
 #. module: account_payment_order_api
 #: model:ir.model.fields.selection,name:account_payment_order_api.selection__account_payment_api_line__state__pending
@@ -494,9 +546,7 @@ msgstr "Processando"
 
 #. module: account_payment_order_api
 #: model:ir.model.fields,help:account_payment_order_api.field_account_payment_api_batch__batch_key
-msgid ""
-"Provider key grouping the lines of one bank batch (for instance, the kind of"
-" payment)"
+msgid "Provider key grouping the lines of one bank batch (for instance, the kind of payment)"
 msgstr "Chave do provedor que agrupa as linhas de um lote do banco (por exemplo, o tipo de pagamento)"
 
 #. module: account_payment_order_api
@@ -550,8 +600,7 @@ msgid "Second Factor for a Bank API Action"
 msgstr "Segundo Fator para uma Ação da API do Banco"
 
 #. module: account_payment_order_api
-#: model:ir.model.fields,field_description:account_payment_order_api.field_res_company__api_second_person_required
-#: model:ir.model.fields,field_description:account_payment_order_api.field_res_config_settings__api_second_person_required
+#: model:ir.model.fields,field_description:account_payment_order_api.field_res_company__api_second_person_required model:ir.model.fields,field_description:account_payment_order_api.field_res_config_settings__api_second_person_required
 msgid "Second Person for the Bank Second Factor"
 msgstr "Segunda Pessoa para o Segundo Fator do Banco"
 
@@ -563,9 +612,7 @@ msgstr "Segundo fator confirmado por %(user)s para %(method)s."
 
 #. module: account_payment_order_api
 #: model_terms:ir.ui.view,arch_db:account_payment_order_api.account_payment_order_form
-msgid ""
-"Send these payments to the bank? Releasing the money may still be required "
-"at the bank."
+msgid "Send these payments to the bank? Releasing the money may still be required at the bank."
 msgstr "Enviar estes pagamentos ao banco? Ainda pode ser necessário liberar o dinheiro no banco."
 
 #. module: account_payment_order_api
@@ -574,16 +621,13 @@ msgid "Send to Bank"
 msgstr "Enviar ao banco"
 
 #. module: account_payment_order_api
-#: model:ir.model.fields.selection,name:account_payment_order_api.selection__account_payment_api_batch__state__sending
-#: model:ir.model.fields.selection,name:account_payment_order_api.selection__account_payment_order__api_state__sending
+#: model:ir.model.fields.selection,name:account_payment_order_api.selection__account_payment_api_batch__state__sending model:ir.model.fields.selection,name:account_payment_order_api.selection__account_payment_order__api_state__sending
 msgid "Sending"
 msgstr "Enviando"
 
 #. module: account_payment_order_api
 #: model:ir.model.fields,help:account_payment_order_api.field_account_payment_mode__api_require_second_factor
-msgid ""
-"Sending to the bank asks for a code from the user's authenticator app, once "
-"per action."
+msgid "Sending to the bank asks for a code from the user's authenticator app, once per action."
 msgstr "O envio ao banco pede um código do aplicativo autenticador do usuário, uma vez por ação."
 
 #. module: account_payment_order_api
@@ -592,17 +636,34 @@ msgid "Sent"
 msgstr "Enviado"
 
 #. module: account_payment_order_api
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__state
-#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__state
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__settled_elsewhere
+msgid "Settled Elsewhere"
+msgstr "Baixada de Outra Forma"
+
+#. module: account_payment_order_api
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__state model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__state
 msgid "State"
 msgstr "Situação"
 
 #. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_api_line.py:0
+msgid "The bank paid %(amount)s for %(move)s, which was already settled in another way. Payment %(payment)s stays open on the account of %(partner)s: ask for the money back or use it on another bill."
+msgstr "O banco pagou %(amount)s de %(move)s, que já tinha sido baixada de outra forma. O pagamento %(payment)s fica em aberto na conta de %(partner)s: peça a devolução ou use em outra conta."
+
+#. module: account_payment_order_api
+#: model:ir.model.fields,help:account_payment_order_api.field_account_payment_api_line__settled_elsewhere
+msgid "The bill was settled in another way while the bank had this payment."
+msgstr "A conta foi baixada de outra forma enquanto o pagamento estava no banco."
+
+#. module: account_payment_order_api
+#: model:ir.model.fields,help:account_payment_order_api.field_account_payment_line__api_in_progress
+msgid "The order is confirmed and the bank did not give a final answer yet: the journal item cannot be paid in another way."
+msgstr "A ordem está confirmada e o banco ainda não deu a resposta final: o item não pode ser pago de outra forma."
+
+#. module: account_payment_order_api
 #: model_terms:ir.ui.view,arch_db:account_payment_order_api.res_config_settings_view_form
-msgid ""
-"The user who enters the authenticator code must differ from the user who "
-"confirmed the payment order. Applies to the payment modes that require the "
-"code."
+msgid "The user who enters the authenticator code must differ from the user who confirmed the payment order. Applies to the payment modes that require the code."
 msgstr "O usuário que informa o código do autenticador deve ser diferente do usuário que confirmou a ordem de pagamento. Vale para os modos de pagamento que exigem o código."
 
 #. module: account_payment_order_api
@@ -620,9 +681,7 @@ msgstr "Esta ação não pode ser confirmada com um segundo fator."
 #. module: account_payment_order_api
 #. odoo-python
 #: code:addons/account_payment_order_api/wizard/account_payment_api_second_factor.py:0
-msgid ""
-"This action requires two-factor authentication: enable it in the Account "
-"Security tab of your user profile."
+msgid "This action requires two-factor authentication: enable it in the Account Security tab of your user profile."
 msgstr "Esta ação exige autenticação em dois fatores: ative-a na aba Segurança da Conta do seu perfil de usuário."
 
 #. module: account_payment_order_api
@@ -687,22 +746,7 @@ msgstr "desconhecido"
 
 #. module: account_payment_order_api
 #. odoo-python
-#: code:addons/account_payment_order_api/models/account_payment_api_batch.py:0
-msgid "Payment batch %s is being sent to the bank right now."
-msgstr "O lote de pagamento %s está sendo enviado ao banco neste momento."
-
-#. module: account_payment_order_api
-#. odoo-python
 #: code:addons/account_payment_order_api/models/account_payment_order.py:0
-msgid "Payment order %s is being sent to the bank right now."
-msgstr "A ordem de pagamento %s está sendo enviada ao banco neste momento."
-
-#. module: account_payment_order_api
-#. odoo-python
-#: code:addons/account_payment_order_api/models/account_payment_order.py:0
-msgid ""
-"Payment order %s was sent to the bank in the meantime, by another user or "
-"session: reload it."
-msgstr ""
-"A ordem de pagamento %s foi enviada ao banco nesse meio tempo, por outro "
-"usuário ou sessão: recarregue a página."
+#, python-format
+msgid "%(move)s is %(count)s times in payment order %(order)s, for more than its open amount. Remove the repeated lines."
+msgstr "%(move)s está %(count)s vezes na ordem de pagamento %(order)s, com valor maior que o saldo em aberto. Remova as linhas repetidas."

@@ -6,14 +6,51 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 22:54+0000\n"
-"PO-Revision-Date: 2026-11-20 22:54+0000\n"
+"POT-Creation-Date: 2026-12-27 14:22+0000\n"
+"PO-Revision-Date: 2026-12-27 14:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_order.py:0
+msgid ""
+"%(move)s was already paid in another way: cancel payment order %(order)s and"
+" remove it."
+msgstr ""
+
+#. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_api_line.py:0
+msgid ""
+"%(move)s was settled in another way, but its payment of %(amount)s is still "
+"at the bank. Refuse or cancel it there, or it will be paid twice."
+msgstr ""
+
+#. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_move_line.py:0
+msgid ""
+"%(moves)s is already being paid by payment order %(orders)s. Wait for the "
+"answer of the bank, or cancel the payment there first."
+msgstr ""
+
+#. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_move.py:0
+msgid "%(order)s, %(amount)s, %(journal)s: %(status)s"
+msgstr ""
+
+#. module: account_payment_order_api
+#: model_terms:ir.ui.view,arch_db:account_payment_order_api.view_move_form
+msgid ""
+"<strong>This document is already being paid. Do not pay it at the bank or in"
+" any other way.</strong>"
+msgstr ""
 
 #. module: account_payment_order_api
 #: model:ir.model.fields.selection,name:account_payment_order_api.selection__account_payment_api_line__state__accepted
@@ -38,6 +75,16 @@ msgstr ""
 #. module: account_payment_order_api
 #: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_order__api_confirmed_user_id
 msgid "Api Confirmed User"
+msgstr ""
+
+#. module: account_payment_order_api
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_line__api_in_progress
+msgid "Api In Progress"
+msgstr ""
+
+#. module: account_payment_order_api
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_line__api_line_ids
+msgid "Api Line"
 msgstr ""
 
 #. module: account_payment_order_api
@@ -126,6 +173,18 @@ msgid "Batch Key"
 msgstr ""
 
 #. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_api_line.py:0
+msgid "Bill already paid: stop the payment at the bank"
+msgstr ""
+
+#. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_api_line.py:0
+msgid "Bill paid twice"
+msgstr ""
+
+#. module: account_payment_order_api
 #: model_terms:ir.ui.view,arch_db:account_payment_order_api.account_payment_api_second_factor_form
 msgid "Cancel"
 msgstr ""
@@ -171,6 +230,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_payment_order_api/wizard/account_payment_api_second_factor.py:0
 msgid "Confirm with Your Authenticator"
+msgstr ""
+
+#. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_move.py:0
+msgid "Confirmed, not sent yet"
 msgstr ""
 
 #. module: account_payment_order_api
@@ -269,6 +334,12 @@ msgid "Identifier of the line at the bank"
 msgstr ""
 
 #. module: account_payment_order_api
+#: model:ir.model,name:account_payment_order_api.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: account_payment_order_api
+#: model:ir.model,name:account_payment_order_api.model_account_move_line
 #: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__move_line_id
 msgid "Journal Item"
 msgstr ""
@@ -368,6 +439,11 @@ msgid "Partner"
 msgstr ""
 
 #. module: account_payment_order_api
+#: model:ir.model,name:account_payment_order_api.model_account_payment_register
+msgid "Pay"
+msgstr ""
+
+#. module: account_payment_order_api
 #: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__payment_id
 msgid "Payment"
 msgstr ""
@@ -414,6 +490,18 @@ msgstr ""
 
 #. module: account_payment_order_api
 #. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_api_batch.py:0
+msgid "Payment batch %s is being sent to the bank right now."
+msgstr ""
+
+#. module: account_payment_order_api
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_bank_statement_line__api_payment_info
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_move__api_payment_info
+msgid "Payment in Progress at the Bank"
+msgstr ""
+
+#. module: account_payment_order_api
+#. odoo-python
 #: code:addons/account_payment_order_api/models/account_payment_mode.py:0
 msgid ""
 "Payment mode %s sends through a bank API: the bank answers line by line, so "
@@ -453,6 +541,12 @@ msgstr ""
 #. module: account_payment_order_api
 #. odoo-python
 #: code:addons/account_payment_order_api/models/account_payment_order.py:0
+msgid "Payment order %s is being sent to the bank right now."
+msgstr ""
+
+#. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_order.py:0
 msgid "Payment order %s is not in draft: its payment lines cannot change."
 msgstr ""
 
@@ -473,12 +567,28 @@ msgid ""
 msgstr ""
 
 #. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_order.py:0
+msgid ""
+"Payment order %s was sent to the bank in the meantime, by another user or "
+"session: reload it."
+msgstr ""
+
+#. module: account_payment_order_api
 #: model:ir.model.fields,help:account_payment_order_api.field_account_payment_api_batch__provider
 #: model:ir.model.fields,help:account_payment_order_api.field_account_payment_mode__api_provider
 #: model:ir.model.fields,help:account_payment_order_api.field_account_payment_order__api_provider
 msgid ""
 "Payment orders of this mode are sent to the bank through this provider "
 "instead of a payment file. Each provider module adds its value."
+msgstr ""
+
+#. module: account_payment_order_api
+#: model:ir.model.fields,help:account_payment_order_api.field_account_bank_statement_line__api_payment_info
+#: model:ir.model.fields,help:account_payment_order_api.field_account_move__api_payment_info
+msgid ""
+"Payment orders that are already paying this document through the bank API, "
+"with the status given by the bank."
 msgstr ""
 
 #. module: account_payment_order_api
@@ -591,9 +701,35 @@ msgid "Sent"
 msgstr ""
 
 #. module: account_payment_order_api
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__settled_elsewhere
+msgid "Settled Elsewhere"
+msgstr ""
+
+#. module: account_payment_order_api
 #: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_batch__state
 #: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__state
 msgid "State"
+msgstr ""
+
+#. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_api_line.py:0
+msgid ""
+"The bank paid %(amount)s for %(move)s, which was already settled in another "
+"way. Payment %(payment)s stays open on the account of %(partner)s: ask for "
+"the money back or use it on another bill."
+msgstr ""
+
+#. module: account_payment_order_api
+#: model:ir.model.fields,help:account_payment_order_api.field_account_payment_api_line__settled_elsewhere
+msgid "The bill was settled in another way while the bank had this payment."
+msgstr ""
+
+#. module: account_payment_order_api
+#: model:ir.model.fields,help:account_payment_order_api.field_account_payment_line__api_in_progress
+msgid ""
+"The order is confirmed and the bank did not give a final answer yet: the "
+"journal item cannot be paid in another way."
 msgstr ""
 
 #. module: account_payment_order_api
@@ -686,20 +822,7 @@ msgstr ""
 
 #. module: account_payment_order_api
 #. odoo-python
-#: code:addons/account_payment_order_api/models/account_payment_api_batch.py:0
-msgid "Payment batch %s is being sent to the bank right now."
-msgstr ""
-
-#. module: account_payment_order_api
-#. odoo-python
 #: code:addons/account_payment_order_api/models/account_payment_order.py:0
-msgid "Payment order %s is being sent to the bank right now."
-msgstr ""
-
-#. module: account_payment_order_api
-#. odoo-python
-#: code:addons/account_payment_order_api/models/account_payment_order.py:0
-msgid ""
-"Payment order %s was sent to the bank in the meantime, by another user or "
-"session: reload it."
+#, python-format
+msgid "%(move)s is %(count)s times in payment order %(order)s, for more than its open amount. Remove the repeated lines."
 msgstr ""
