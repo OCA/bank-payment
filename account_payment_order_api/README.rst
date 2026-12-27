@@ -54,6 +54,8 @@ This module adds that path to outbound payment orders:
   and its status at the bank, and Odoo refuses to pay it in another way:
   registering a payment, another payment order, an outstanding debit,
   resetting or reversing the bill;
+- an order that holds the same bill more than once, for more than its
+  open amount, is not confirmed;
 - when the bill was paid outside Odoo in the meantime, whoever created
   and confirmed the order gets an activity to stop the payment at the
   bank; if the bank pays it anyway, the second debit is recorded, open

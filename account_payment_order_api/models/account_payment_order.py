@@ -121,7 +121,30 @@ class AccountPaymentOrder(models.Model):
                     )
                 )
 
+    def _api_check_repeated_items(self):
+        """Refuse to pay a journal item more than once in the same order."""
+        for order in self.filtered("api_provider"):
+            for item, paylines in order.payment_line_ids.grouped(
+                "move_line_id"
+            ).items():
+                if not item or len(paylines) == 1:
+                    continue
+                total = abs(sum(paylines.mapped("amount_currency")))
+                residual = abs(item.amount_residual_currency)
+                if item.currency_id.compare_amounts(total, residual) > 0:
+                    raise UserError(
+                        _(
+                            "%(move)s is %(count)s times in payment order %(order)s, "
+                            "for more than its open amount. Remove the repeated "
+                            "lines.",
+                            move=item.move_id.display_name,
+                            count=len(paylines),
+                            order=order.name,
+                        )
+                    )
+
     def draft2open(self):
+        self._api_check_repeated_items()
         for order in self:
             other_lines = order.payment_line_ids.move_line_id.payment_line_ids
             (other_lines - order.payment_line_ids).filtered(
