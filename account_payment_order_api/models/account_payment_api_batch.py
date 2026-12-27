@@ -218,3 +218,12 @@ class AccountPaymentApiBatch(models.Model):
             except Exception:  # pylint: disable=broad-except
                 # Each check runs in its own cursor: the others must go on.
                 _logger.exception("Payment batch %s check failed", batch.id)
+        paid_lines = self.env["account.payment.api.line"].search(
+            [("state", "=", "paid"), ("receipt_id", "=", False)]
+        )
+        for line in paid_lines:
+            try:
+                with self.env.cr.savepoint():
+                    line._api_match_statement()
+            except Exception:  # pylint: disable=broad-except
+                _logger.exception("Payment line %s: no receipt", line.id)

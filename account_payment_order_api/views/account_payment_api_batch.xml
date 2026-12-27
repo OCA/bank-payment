@@ -24,6 +24,7 @@
                 <field name="bank_reference" optional="hide" />
                 <field name="authentication" optional="hide" />
                 <field name="date_paid" optional="show" />
+                <field name="receipt_id" optional="show" />
                 <button
                     name="action_api_cancel"
                     type="object"

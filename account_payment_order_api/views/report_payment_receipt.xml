@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 KMEE
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <template
+        id="report_payment_receipt_document"
+        inherit_id="account.report_payment_receipt_document"
+    >
+        <!-- The method of the mode is manual, even when the bank API pays. -->
+        <xpath expr="//div[@name='payment_method']" position="attributes">
+            <attribute name="t-if" add="(not o.payment_order_id)" separator=" and " />
+        </xpath>
+        <xpath expr="//table[@name='invoices']" position="before">
+            <t
+                t-set="transaction"
+                t-value="o.env['account.payment.api.line']._api_transaction_details(o.reconciled_statement_line_ids[:1])"
+            />
+            <div t-if="transaction.get('id')" name="bank_transaction" class="mb-4">
+                <div class="row">
+                    <div class="col-6">
+                        <strong>Paid by</strong>
+                        <div t-field="o.company_id.name" />
+                        <div t-field="o.company_id.vat" />
+                        <div t-field="o.journal_id.bank_id.name" />
+                    </div>
+                    <div class="col-6">
+                        <strong>Paid to</strong>
+                        <div t-out="transaction.get('name')" />
+                        <div t-out="transaction.get('vat')" />
+                        <div t-out="transaction.get('bank')" />
+                    </div>
+                </div>
+                <div class="mt-3">
+                    Transaction ID: <span t-out="transaction['id']" />
+                </div>
+                <!-- The bank gives its local time: shown as it came. -->
+                <div t-if="transaction.get('datetime')">
+                    Date and time: <span
+                    t-out="transaction['datetime']"
+                    t-options="{'widget': 'datetime', 'tz_name': 'UTC'}"
+                />
+                </div>
+                <div class="mt-3 text-muted">
+                    Issued by <span t-field="o.company_id.name" /> with data given by
+                    the bank. It does not replace the receipt issued by the bank.
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

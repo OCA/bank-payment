@@ -7,6 +7,8 @@
 4. A scheduled action checks the batches every 10 minutes; **Check Bank Now**
    checks them at once. Paid lines are posted and reconciled, refused ones are
    freed, and the order is done when every line has a final status.
+   When the bank statement brings the transaction with the code of the payment,
+   the same action reconciles both and attaches a receipt to the payment.
 5. Lines the bank has not executed yet can be cancelled from the **Bank** tab.
    That is also the way to pay a bill differently once its order is confirmed.
 

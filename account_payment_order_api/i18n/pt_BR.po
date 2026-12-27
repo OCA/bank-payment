@@ -750,3 +750,51 @@ msgstr "desconhecido"
 #, python-format
 msgid "%(move)s is %(count)s times in payment order %(order)s, for more than its open amount. Remove the repeated lines."
 msgstr "%(move)s está %(count)s vezes na ordem de pagamento %(order)s, com valor maior que o saldo em aberto. Remova as linhas repetidas."
+
+#. module: account_payment_order_api
+#: model_terms:ir.ui.view,arch_db:account_payment_order_api.report_payment_receipt_document
+msgid "<strong>Paid by</strong>"
+msgstr "<strong>Quem pagou</strong>"
+
+#. module: account_payment_order_api
+#: model_terms:ir.ui.view,arch_db:account_payment_order_api.report_payment_receipt_document
+msgid "<strong>Paid to</strong>"
+msgstr "<strong>Quem recebeu</strong>"
+
+#. module: account_payment_order_api
+#: model_terms:ir.ui.view,arch_db:account_payment_order_api.report_payment_receipt_document
+msgid "Date and time:"
+msgstr "Data e hora:"
+
+#. module: account_payment_order_api
+#: model_terms:ir.ui.view,arch_db:account_payment_order_api.report_payment_receipt_document
+msgid "Issued by"
+msgstr "Emitido por"
+
+#. module: account_payment_order_api
+#: model:ir.model.fields,help:account_payment_order_api.field_account_payment_api_line__receipt_id
+msgid "Payment receipt created when the bank statement shows the payment."
+msgstr "Recibo criado quando o pagamento aparece no extrato do banco."
+
+#. module: account_payment_order_api
+#: model:ir.model.fields,field_description:account_payment_order_api.field_account_payment_api_line__receipt_id
+msgid "Receipt"
+msgstr "Recibo"
+
+#. module: account_payment_order_api
+#. odoo-python
+#: code:addons/account_payment_order_api/models/account_payment_api_line.py:0
+msgid "Receipt %s.pdf"
+msgstr "Recibo %s.pdf"
+
+#. module: account_payment_order_api
+#: model_terms:ir.ui.view,arch_db:account_payment_order_api.report_payment_receipt_document
+msgid "Transaction ID:"
+msgstr "ID da transação:"
+
+#. module: account_payment_order_api
+#: model_terms:ir.ui.view,arch_db:account_payment_order_api.report_payment_receipt_document
+msgid ""
+"with data given by\n"
+"                    the bank. It does not replace the receipt issued by the bank."
+msgstr "com os dados informados pelo banco. Não substitui o comprovante emitido pelo banco."
