@@ -213,4 +213,8 @@ class AccountPaymentApiBatch(models.Model):
                 state in FINAL_STATES for state in batch.line_ids.mapped("state")
             ):
                 continue
-            batch._api_check()
+            try:
+                batch._api_check()
+            except Exception:  # pylint: disable=broad-except
+                # Each check runs in its own cursor: the others must go on.
+                _logger.exception("Payment batch %s check failed", batch.id)

@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from freezegun import freeze_time
 
-from odoo import fields
+from odoo import SUPERUSER_ID, fields
 from odoo.api import call_kw
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import new_test_user, tagged
@@ -257,6 +257,212 @@ class TestPaymentOrderApi(AccountTestInvoicingCommon):
         line._api_apply({"state": "returned", "reason": "closed account"})
         self.assertEqual(line.payment_id.state, "canceled")
         self.assertEqual(self.bills[0].payment_state, "not_paid")
+
+    # One bill, one payment -------------------------------------------------
+
+    def _payable(self, bill):
+        return self.payables.filtered(lambda x: x.move_id == bill)
+
+    def _register(self, bill):
+        wizard = (
+            self.env["account.payment.register"]
+            .with_context(active_model="account.move", active_ids=bill.ids)
+            .create({})
+        )
+        return wizard._create_payments()
+
+    def _settle_outside_odoo(self, bill):
+        """The bill was paid at another bank and its entry came from there."""
+        payable = self._payable(bill)
+        journal = self.company_data["default_journal_bank"]
+        entry = self.env["account.move"].create(
+            {
+                "journal_id": journal.id,
+                "line_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "account_id": payable.account_id.id,
+                            "partner_id": bill.partner_id.id,
+                            "debit": bill.amount_total,
+                        },
+                    ),
+                    (
+                        0,
+                        0,
+                        {
+                            "account_id": journal.default_account_id.id,
+                            "credit": bill.amount_total,
+                        },
+                    ),
+                ],
+            }
+        )
+        entry.action_post()
+        (payable + entry.line_ids.filtered("debit")).reconcile()
+
+    def test_bill_shows_it_is_being_paid(self):
+        bill = self.bills[0]
+        self.assertEqual(bill.payment_state, "in_payment")
+        self.assertEqual(bill.amount_residual, bill.amount_total)
+        self.assertIn(self.order.name, bill.api_payment_info)
+        self.assertIn("not sent yet", bill.api_payment_info)
+        self.bank.send_answer = "awaiting_release"
+        self.order.action_api_send()
+        self.assertIn("Awaiting Release at the Bank", bill.api_payment_info)
+        # Whoever opens the bill sees it, with or without access to the orders.
+        reader = new_test_user(
+            self.env,
+            "bill_reader",
+            groups="account.group_account_invoice",
+            company_id=self.env.company.id,
+        )
+        self.assertIn(self.order.name, bill.with_user(reader).api_payment_info)
+        self._api_line(bill)._api_apply({"state": "refused", "reason": "no funds"})
+        self.assertEqual(bill.payment_state, "not_paid")
+        self.assertFalse(bill.api_payment_info)
+
+    def test_cancelled_order_frees_the_bill(self):
+        self.order.action_cancel()
+        self.assertEqual(set(self.bills.mapped("payment_state")), {"not_paid"})
+        self.assertFalse(any(self.bills.mapped("api_payment_info")))
+        self.assertTrue(self._register(self.bills[0]))
+
+    def test_no_second_way_of_paying(self):
+        self.bank.send_answer = "awaiting_release"
+        self.order.action_api_send()
+        bill = self.bills[0]
+        other = self.env["account.payment.order"].create(
+            {"payment_mode_id": self.mode.id, "payment_type": "outbound"}
+        )
+        self._payable(bill).create_payment_line_from_move_line(other)
+        advance = self.env["account.payment"].create(
+            {
+                "amount": 100.0,
+                "payment_type": "outbound",
+                "partner_type": "supplier",
+                "partner_id": bill.partner_id.id,
+                "journal_id": self.company_data["default_journal_bank"].id,
+            }
+        )
+        advance.action_post()
+        advance_line = advance.move_id.line_ids.filtered(
+            lambda x: x.account_id == self._payable(bill).account_id
+        )
+        reversal = (
+            self.env["account.move.reversal"]
+            .with_context(active_model="account.move", active_ids=bill.ids)
+            .create({"journal_id": bill.journal_id.id})
+        )
+        for action in (
+            lambda: self._register(bill),
+            other.draft2open,
+            bill.button_draft,
+            bill.button_cancel,
+            reversal.modify_moves,
+            lambda: bill.js_assign_outstanding_line(advance_line.id),
+        ):
+            with self.assertRaisesRegex(UserError, self.order.name):
+                action()
+        self.assertEqual(bill.state, "posted")
+        self._api_line(bill)._api_apply({"state": "cancelled"})
+        self.assertTrue(self._register(bill))
+
+    def test_other_installment_can_still_be_paid(self):
+        bill = self.init_invoice("in_invoice", amounts=[100.0], partner=self.partner_a)
+        bill.invoice_payment_term_id = self.env["account.payment.term"].create(
+            {
+                "name": "Two installments",
+                "line_ids": [
+                    (0, 0, {"value": "percent", "value_amount": 50, "nb_days": days})
+                    for days in (0, 30)
+                ],
+            }
+        )
+        bill.action_post()
+        first, second = bill.line_ids.filtered(
+            lambda x: x.display_type == "payment_term"
+        ).sorted("date_maturity")
+        order = self.env["account.payment.order"].create(
+            {"payment_mode_id": self.mode.id, "payment_type": "outbound"}
+        )
+        first.create_payment_line_from_move_line(order)
+        order.payment_line_ids.communication = bill.name
+        order.draft2open()
+        self.assertEqual(bill.payment_state, "not_paid")
+        self.assertIn(order.name, bill.api_payment_info)
+        self._register(bill)
+        self.assertTrue(second.reconciled)
+        self.assertFalse(first.reconciled)
+        self.assertEqual(bill.payment_state, "in_payment")
+
+    def test_settled_elsewhere_before_sending(self):
+        self._settle_outside_odoo(self.bills[0])
+        with self.assertRaisesRegex(UserError, "already paid"):
+            self.order.action_api_send()
+        self.assertFalse(self.bank.calls)
+
+    def test_settled_elsewhere_warns_and_records_the_second_debit(self):
+        self.bank.send_answer = "awaiting_release"
+        self.order.action_api_send()
+        bill = self.bills[0]
+        line = self._api_line(bill)
+        self._settle_outside_odoo(bill)
+        self.bank.query_answer = {line.id: {"state": "awaiting_release"}}
+        batch_model = self.env["account.payment.api.batch"]
+        batch_model._cron_api_check()
+        batch_model._cron_api_check()
+        self.assertTrue(line.settled_elsewhere)
+        self.assertEqual(len(self.order.activity_ids), 1)
+        self.assertIn("stop the payment", self.order.activity_ids.summary)
+        self.assertIn(self.order.name, bill.api_payment_info)
+
+        self.bank.query_answer = {line.id: {"state": "paid"}}
+        batch_model._cron_api_check()
+        self.assertEqual(line.state, "paid")
+        self.assertIn(line.payment_id.state, ("in_process", "paid"))
+        payable = line.payment_id.move_id.line_ids.filtered(
+            lambda x: x.account_id == self._payable(bill).account_id
+        )
+        self.assertFalse(payable.reconciled)
+        self.assertEqual(payable.amount_residual, bill.amount_total)
+        self.assertIn("Bill paid twice", self.order.activity_ids.mapped("summary"))
+        self.assertFalse(bill.api_payment_info)
+
+    def test_alert_reaches_someone_when_the_order_has_no_person(self):
+        self.assertEqual(self.order._api_alert_users(), self.env.user)
+        self.env.flush_all()
+        self.env.cr.execute(
+            "UPDATE account_payment_order SET create_uid = %s, "
+            "api_confirmed_user_id = NULL WHERE id = %s",
+            (SUPERUSER_ID, self.order.id),
+        )
+        self.env.invalidate_all()
+        self.assertIn(self.env.user, self.order._api_alert_users())
+        self.assertTrue(all(self.order._api_alert_users().mapped("active")))
+
+    def test_reason_of_the_previous_status_is_cleared(self):
+        self.order.action_api_send()
+        line = self._api_line(self.bills[0])
+        line._api_apply({"state": "awaiting_release", "reason": "approve it"})
+        line._api_apply({"state": "awaiting_release"})
+        self.assertEqual(line.reason, "approve it")
+        line._api_apply({"state": "paid"})
+        self.assertFalse(line.reason)
+
+    @mute_logger(
+        "odoo.addons.account_payment_order_api.models.account_payment_api_batch"
+    )
+    def test_one_failing_check_does_not_stop_the_others(self):
+        self.order.action_api_send()
+        batch_class = type(self.env["account.payment.api.batch"])
+        with patch.object(
+            batch_class, "_api_apply_answer", side_effect=UserError("broken")
+        ) as apply:
+            self.env["account.payment.api.batch"]._cron_api_check()
+        apply.assert_called_once()
+        self.assertEqual(self.order.api_state, "tracking")
 
     # Second factor ---------------------------------------------------------
 

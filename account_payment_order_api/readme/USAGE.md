@@ -8,6 +8,7 @@
    checks them at once. Paid lines are posted and reconciled, refused ones are
    freed, and the order is done when every line has a final status.
 5. Lines the bank has not executed yet can be cancelled from the **Bank** tab.
+   That is also the way to pay a bill differently once its order is confirmed.
 
 With **Require Second Factor** on the payment mode, **Send to Bank** asks for a
 code from the authenticator app of the user, who enables two-factor

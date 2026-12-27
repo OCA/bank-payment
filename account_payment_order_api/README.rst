@@ -48,7 +48,16 @@ This module adds that path to outbound payment orders:
   reports it as paid, with the payment date given by the bank; refused
   or rejected lines cancel their draft payment and the bill can be paid
   by another order right away; a returned payment is cancelled and the
-  bill is open again.
+  bill is open again;
+- from the confirmation of the order to the final answer of the bank,
+  the bill shows as **In Payment**, with a warning that names the order
+  and its status at the bank, and Odoo refuses to pay it in another way:
+  registering a payment, another payment order, an outstanding debit,
+  resetting or reversing the bill;
+- when the bill was paid outside Odoo in the meantime, whoever created
+  and confirmed the order gets an activity to stop the payment at the
+  bank; if the bank pays it anyway, the second debit is recorded, open
+  on the account of the partner.
 
 This module contains no bank: provider modules implement the calls.
 
@@ -72,7 +81,8 @@ Usage
    refused ones are freed, and the order is done when every line has a
    final status.
 5. Lines the bank has not executed yet can be cancelled from the
-   **Bank** tab.
+   **Bank** tab. That is also the way to pay a bill differently once its
+   order is confirmed.
 
 With **Require Second Factor** on the payment mode, **Send to Bank**
 asks for a code from the authenticator app of the user, who enables

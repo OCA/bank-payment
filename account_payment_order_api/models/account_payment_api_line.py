@@ -3,6 +3,7 @@
 
 from odoo import _, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import format_amount
 
 LINE_STATES = [
     ("pending", "Pending"),
@@ -58,6 +59,10 @@ class AccountPaymentApiLine(models.Model):
     authentication = fields.Char(help="Authentication code given by the bank")
     date_paid = fields.Date(readonly=True)
     amount_paid = fields.Monetary(readonly=True)
+    settled_elsewhere = fields.Boolean(
+        readonly=True,
+        help="The bill was settled in another way while the bank had this payment.",
+    )
 
     def _compute_payment_id(self):
         for line in self:
@@ -94,15 +99,36 @@ class AccountPaymentApiLine(models.Model):
             for key in ("bank_reference", "reason", "authentication")
             if result.get(key)
         }
+        if new_state != self.state:
+            # The reason given for the previous status no longer applies.
+            vals.setdefault("reason", False)
         if new_state == "paid" and self.state != "paid":
             vals["date_paid"] = result.get("date") or fields.Date.context_today(self)
             vals["amount_paid"] = result.get("amount") or self.amount
             self._api_post_payment(vals["date_paid"])
         elif new_state in RELEASED_STATES and self.state != new_state:
             self._api_release_payment()
+        elif new_state not in FINAL_STATES:
+            self._api_check_settled_elsewhere()
         vals["state"] = new_state
         self.sudo().write(vals)
         return True
+
+    def _api_check_settled_elsewhere(self):
+        """Warn once, while the payment can still be stopped at the bank."""
+        if self.settled_elsewhere or not self.move_line_id.reconciled:
+            return
+        self.sudo().settled_elsewhere = True
+        self.order_id._api_alert(
+            _("Bill already paid: stop the payment at the bank"),
+            _(
+                "%(move)s was settled in another way, but its payment of %(amount)s "
+                "is still at the bank. Refuse or cancel it there, or it will be "
+                "paid twice.",
+                move=self.move_line_id.move_id.display_name,
+                amount=format_amount(self.env, self.amount, self.currency_id),
+            ),
+        )
 
     def _api_post_payment(self, date):
         payment = self.payment_id
@@ -110,6 +136,24 @@ class AccountPaymentApiLine(models.Model):
             return
         payment.date = date
         payment.action_post()
+        if self.move_line_id.reconciled:
+            # The money left the bank account anyway: keep the payment, open on
+            # the partner account, and tell someone.
+            self.sudo().settled_elsewhere = True
+            self.order_id._api_alert(
+                _("Bill paid twice"),
+                _(
+                    "The bank paid %(amount)s for %(move)s, which was already "
+                    "settled in another way. Payment %(payment)s stays open on the "
+                    "account of %(partner)s: ask for the money back or use it on "
+                    "another bill.",
+                    amount=format_amount(self.env, self.amount, self.currency_id),
+                    move=self.move_line_id.move_id.display_name,
+                    payment=payment.display_name,
+                    partner=self.partner_id.display_name,
+                ),
+            )
+            return
         (
             self.move_line_id
             + payment.move_id.line_ids.filtered(

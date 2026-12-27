@@ -121,6 +121,14 @@ class AccountPaymentOrder(models.Model):
                     )
                 )
 
+    def draft2open(self):
+        for order in self:
+            other_lines = order.payment_line_ids.move_line_id.payment_line_ids
+            (other_lines - order.payment_line_ids).filtered(
+                "api_in_progress"
+            ).move_line_id._api_check_not_in_progress()
+        return super().draft2open()
+
     def open2generated(self):
         self._check_not_api()
         return super().open2generated()
@@ -153,6 +161,15 @@ class AccountPaymentOrder(models.Model):
                 )
             sent = order.api_batch_ids.filtered(lambda b: b.state != "draft")
             for payline in order.payment_line_ids - sent.line_ids.payment_line_id:
+                if payline.move_line_id.reconciled:
+                    raise UserError(
+                        _(
+                            "%(move)s was already paid in another way: cancel "
+                            "payment order %(order)s and remove it.",
+                            move=payline.move_line_id.move_id.display_name,
+                            order=order.name,
+                        )
+                    )
                 if "draft" not in payline.payment_ids.mapped("state"):
                     raise UserError(
                         _(
@@ -252,6 +269,35 @@ class AccountPaymentOrder(models.Model):
             ]
         self.env.invalidate_all()
         return batch_ids
+
+    def _api_alert_users(self):
+        """Who created and who confirmed the order or, when that was no person
+        still able to see it, everyone who handles payment orders."""
+        self.ensure_one()
+
+        def reachable(users):
+            return users.filtered(
+                lambda u: u.active and self.with_user(u).has_access("read")
+            )
+
+        order = self.sudo()
+        return reachable(order.create_uid | order.api_confirmed_user_id) or reachable(
+            self.env.ref("account_payment_order.group_account_payment")
+            .sudo()
+            .users.filtered(lambda u: order.company_id in u.company_ids)
+        )
+
+    def _api_alert(self, summary, note):
+        self.ensure_one()
+        order = self.sudo()
+        order.message_post(body=note)
+        for user in self._api_alert_users():
+            order.activity_schedule(
+                "mail.mail_activity_data_warning",
+                summary=summary,
+                note=note,
+                user_id=user.id,
+            )
 
     def _api_update_state(self):
         """Close the order once the bank gave a final answer for every line."""
