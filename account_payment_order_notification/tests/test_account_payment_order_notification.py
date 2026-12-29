@@ -7,6 +7,13 @@ from odoo.addons.base.tests.common import BaseCommon
 
 @tagged("post_install", "-at_install")
 class TestAccountPaymentOrderNotification(BaseCommon):
+    # BaseCommon now runs tests as a restricted user; this case needs accounting
+    # and payment order rights to create invoices and send partner notifications.
+    _test_user_groups = (
+        "account.group_account_manager",
+        "account_payment_order.group_account_payment",
+    )
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()

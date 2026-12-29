@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<data>
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
     <record id="email_account_payment_order_notification" model="mail.template">
         <field name="name">Payment Order Notification: Send by email</field>
         <field
@@ -80,4 +80,4 @@
         <field name="lang">{{object.partner_id.lang}}</field>
         <field name="auto_delete" eval="True" />
     </record>
-</data>
+</odoo>

@@ -41,7 +41,7 @@ class WizardAccountPaymentOrderNotification(models.TransientModel):
                         {
                             "partner_id": partner.id,
                             "email": partner.email,
-                            "to_send": True if partner.email else False,
+                            "to_send": bool(partner.email),
                         }
                     )
                 ]
@@ -62,8 +62,9 @@ class WizardAccountPaymentOrderNotification(models.TransientModel):
         notifications = []
         for item in self.line_ids.filtered("to_send"):
             payment_line_ids = self.order_id.payment_line_ids.filtered(
-                lambda x, item=item: x.partner_id
-                == item.partner_id.commercial_partner_id
+                lambda x, item=item: (
+                    x.partner_id == item.partner_id.commercial_partner_id
+                )
             )
             data = {
                 "partner_id": item.partner_id.id,
@@ -84,8 +85,6 @@ class WizardAccountPaymentOrderNotificationLine(models.TransientModel):
         ondelete="cascade",
         index=True,
     )
-    partner_id = fields.Many2one(
-        comodel_name="res.partner", required=True, string="Partner"
-    )
+    partner_id = fields.Many2one(comodel_name="res.partner", required=True)
     email = fields.Char()
     to_send = fields.Boolean(string="To send")
