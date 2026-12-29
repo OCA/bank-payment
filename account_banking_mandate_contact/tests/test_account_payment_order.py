@@ -9,9 +9,24 @@ from odoo.addons.base.tests.common import BaseCommon
 
 @tagged("post_install", "-at_install")
 class TestAccountPaymentOrder(BaseCommon):
+    _test_user_groups = (
+        "account.group_account_manager",
+        "account_payment_order.group_account_payment",
+        "base.group_partner_manager",
+    )
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        if not cls.env.company.chart_template:
+            chart = cls.env["account.chart.template"]._guess_chart_template(
+                cls.env.company.country_id
+            )
+            cls.env["account.chart.template"].try_loading(
+                chart or "generic_coa",
+                company=cls.env.company,
+                install_demo=False,
+            )
         cls.product = cls.env["product.product"].create({"name": "Test product"})
         cls.partner_bank_core = cls._create_res_partner_bank("N-CORE")
         cls.mandate_core = cls._create_mandate(cls.partner_bank_core, "CORE")
@@ -65,18 +80,24 @@ class TestAccountPaymentOrder(BaseCommon):
         cls.payment_order = payment_order_form.save()
 
     @classmethod
-    def _create_res_partner_bank(cls, acc_number):
-        res_partner_bank_form = Form(cls.env["res.partner.bank"])
-        res_partner_bank_form.partner_id = cls.partner
-        res_partner_bank_form.acc_number = acc_number
-        return res_partner_bank_form.save()
+    def _create_res_partner_bank(cls, account_number):
+        # partner_id is invisible on the 20.0 bank form unless defaulted, so
+        # create the account directly instead of through Form.
+        return cls.env["res.partner.bank"].create(
+            {
+                "partner_id": cls.partner.id,
+                "account_number": account_number,
+            }
+        )
 
     @classmethod
     def _create_mandate(cls, partner_bank, scheme):
-        mandate_form = Form(cls.env["account.banking.mandate"])
-        mandate_form.partner_bank_id = partner_bank
-        mandate_form.signature_date = fields.Date.from_string("2021-01-01")
-        mandate = mandate_form.save()
+        mandate = cls.env["account.banking.mandate"].create(
+            {
+                "partner_bank_id": partner_bank.id,
+                "signature_date": fields.Date.from_string("2021-01-01"),
+            }
+        )
         mandate.validate()
         return mandate
 
@@ -100,9 +121,7 @@ class TestAccountPaymentOrder(BaseCommon):
     def test_invoice_payment_mode(self):
         self.assertEqual(self.invoice.state, "posted")
         self.assertEqual(self.invoice.payment_mode_id, self.payment_core)
-        self.assertEqual(
-            self.invoice.invoice_date_due, fields.Date.context_today(self.env.user)
-        )
+        self.assertEqual(self.invoice.invoice_date_due, self.invoice.invoice_date)
 
     def test_account_payment_order_core(self):
         line_create_form = Form(
