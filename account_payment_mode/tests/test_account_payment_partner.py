@@ -546,9 +546,6 @@ class TestAccountPaymentPartner(BaseCommon):
             }
         )
         self.assertEqual(in_invoice.payment_mode_filter_type_domain, "outbound")
-        self.assertEqual(
-            in_invoice.partner_bank_filter_type_domain, in_invoice.commercial_partner_id
-        )
         out_refund = self.move_model.create(
             {
                 "partner_id": self.customer.id,
@@ -557,9 +554,6 @@ class TestAccountPaymentPartner(BaseCommon):
             }
         )
         self.assertEqual(out_refund.payment_mode_filter_type_domain, "outbound")
-        self.assertEqual(
-            out_refund.partner_bank_filter_type_domain, out_refund.commercial_partner_id
-        )
         in_refund = self.move_model.create(
             {
                 "partner_id": self.supplier.id,
@@ -568,9 +562,6 @@ class TestAccountPaymentPartner(BaseCommon):
             }
         )
         self.assertEqual(in_refund.payment_mode_filter_type_domain, "inbound")
-        self.assertEqual(
-            in_refund.partner_bank_filter_type_domain, in_refund.bank_partner_id
-        )
         out_invoice = self.move_model.create(
             {
                 "partner_id": self.customer.id,
@@ -579,9 +570,6 @@ class TestAccountPaymentPartner(BaseCommon):
             }
         )
         self.assertEqual(out_invoice.payment_mode_filter_type_domain, "inbound")
-        self.assertEqual(
-            out_invoice.partner_bank_filter_type_domain, out_invoice.bank_partner_id
-        )
 
     def test_account_move_payment_mode_id_default(self):
         payment_mode = self.env["account.payment.mode"].create(

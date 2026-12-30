@@ -36,28 +36,9 @@
                 expr="//group[@id='header_right_group']//field[@name='partner_bank_id']"
                 position="attributes"
             >
-                <attribute name="context">
-                    {'default_partner_id':commercial_partner_id}
-                </attribute>
-                <attribute name="domain">
-                    [('partner_id', '=', partner_bank_filter_type_domain),
-                    '|',('company_id', '=', company_id),('company_id', '=', False)]
-                </attribute>
                 <attribute
                     name="required"
                 >bank_account_required and move_type in ['in_invoice', 'in_refund']</attribute>
-            </xpath>
-            <xpath
-                expr="//page[@id='other_tab']//field[@name='partner_bank_id'][@invisible=&quot;move_type != 'out_invoice'&quot;]"
-                position="attributes"
-            >
-                <attribute name="context">
-                    {'default_partner_id':commercial_partner_id}
-                </attribute>
-                <attribute name="domain">
-                    [('partner_id', '=', partner_bank_filter_type_domain),
-                    '|',('company_id', '=', company_id),('company_id', '=', False)]
-                </attribute>
             </xpath>
         </field>
     </record>
