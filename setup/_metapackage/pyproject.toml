@@ -1,0 +1,11 @@
+[project]
+name = "odoo-addons-oca-bank-payment"
+version = "20.0.20261230.0"
+dependencies = [
+    "odoo-addon-account_payment_mode==20.0.*",
+]
+classifiers=[
+    "Programming Language :: Python",
+    "Framework :: Odoo",
+    "Framework :: Odoo :: 20.0",
+]
