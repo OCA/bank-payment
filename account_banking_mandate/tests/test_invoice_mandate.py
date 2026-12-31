@@ -124,7 +124,7 @@ class TestInvoiceMandate(BaseCommon):
 
         def _get_payment_method_information(self):
             res = Method_get_payment_method_information(self)
-            res["test"] = {"mode": "multi", "domain": [("type", "=", "bank")]}
+            res["test"] = {"mode": "multi", "type": ("bank",)}
             return res
 
         invoice = self.env["account.move"].new(
