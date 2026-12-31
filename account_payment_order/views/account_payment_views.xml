@@ -24,8 +24,64 @@
         <field name="model">account.payment</field>
         <field name="inherit_id" ref="account.view_account_payment_form" />
         <field name="arch" type="xml">
+            <field name="amount" position="attributes">
+                <attribute
+                    name="readonly"
+                    add="order_state in ('open', 'generated', 'uploaded')"
+                    separator=" or "
+                />
+            </field>
+            <xpath
+                expr="//div[@name='amount_div']/field[@name='currency_id']"
+                position="attributes"
+            >
+                <attribute
+                    name="readonly"
+                    add="order_state in ('open', 'generated', 'uploaded')"
+                    separator=" or "
+                />
+            </xpath>
+            <xpath expr="//field[@name='partner_id'][1]" position="attributes">
+                <attribute
+                    name="readonly"
+                    add="order_state in ('open', 'generated', 'uploaded')"
+                    separator=" or "
+                />
+            </xpath>
+            <xpath expr="//field[@name='partner_id'][2]" position="attributes">
+                <attribute
+                    name="readonly"
+                    add="order_state in ('open', 'generated', 'uploaded')"
+                    separator=" or "
+                />
+            </xpath>
+            <xpath expr="//field[@name='partner_bank_id'][1]" position="attributes">
+                <attribute
+                    name="readonly"
+                    add="order_state in ('open', 'generated', 'uploaded')"
+                    separator=" or "
+                />
+            </xpath>
+            <xpath expr="//field[@name='partner_bank_id'][2]" position="attributes">
+                <attribute
+                    name="readonly"
+                    add="order_state in ('open', 'generated', 'uploaded')"
+                    separator=" or "
+                />
+            </xpath>
+            <xpath expr="//field[@name='partner_bank_id'][3]" position="attributes">
+                <attribute
+                    name="readonly"
+                    add="order_state in ('open', 'generated', 'uploaded')"
+                    separator=" or "
+                />
+            </xpath>
             <field name="memo" position="after">
-                <field name="payment_reference" invisible="not payment_reference" />
+                <field
+                    name="payment_reference"
+                    invisible="not payment_reference"
+                    readonly="order_state in ('generated', 'uploaded')"
+                />
             </field>
         </field>
     </record>
